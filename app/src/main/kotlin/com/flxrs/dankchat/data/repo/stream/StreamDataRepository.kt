@@ -124,12 +124,13 @@ class StreamDataRepository(
                             ?.takeIf { currentSettings.showStreamCategory }
                             ?.ifBlank { null }
                     val formatted = dankChatPreferenceStore.formatViewersString(it.viewerCount, uptime, category)
-                    val formattedCompact = dankChatPreferenceStore.formatViewersStringCompact(it.viewerCount, uptime, category)
+                    val formattedShort = dankChatPreferenceStore.formatViewersStringShort(it.viewerCount, uptime, category)
 
                     StreamData(
                         channel = it.userLogin,
                         formattedData = formatted,
-                        formattedDataCompact = formattedCompact,
+                        formattedDataShort = formattedShort,
+                        compactData = CompactStreamData(viewerCount = it.viewerCount, category = category, uptime = uptime),
                         viewerCount = it.viewerCount,
                         startedAt = it.startedAt,
                         category = it.category,

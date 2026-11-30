@@ -181,7 +181,7 @@ class ChatInputViewModel(
             val data = streamData.find { it.channel == activeChannel }
             when {
                 data == null || !streamInfoEnabled -> null
-                else -> StreamInfoText(full = data.formattedData, compact = data.formattedDataCompact)
+                else -> StreamInfoText(full = data.formattedData, short = data.formattedDataShort, compact = data.compactData)
             }
         }.distinctUntilChanged()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)

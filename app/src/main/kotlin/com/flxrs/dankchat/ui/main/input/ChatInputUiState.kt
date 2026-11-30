@@ -3,6 +3,7 @@ package com.flxrs.dankchat.ui.main.input
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import com.flxrs.dankchat.data.UserName
+import com.flxrs.dankchat.data.repo.stream.CompactStreamData
 import com.flxrs.dankchat.data.twitch.chat.ConnectionState
 import com.flxrs.dankchat.preferences.chat.UserLongClickBehavior
 import com.flxrs.dankchat.ui.main.InputState
@@ -73,5 +74,6 @@ data class HelperText(
 @Immutable
 data class StreamInfoText(
     val full: String,
-    val compact: String,
+    val short: String,
+    val compact: CompactStreamData,
 )

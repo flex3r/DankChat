@@ -884,6 +884,13 @@ Le service stocke temporairement les messages pour les chaînes que vous (et les
         <item quantity="many">En direct avec %1$d de spectateurs sur %2$s depuis %3$s</item>
         <item quantity="other">En direct avec %1$d spectateurs sur %2$s depuis %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d spectateur</item>
+        <item quantity="many">%1$d de spectateurs</item>
+        <item quantity="other">%1$d spectateurs</item>
+    </plurals>
+    <string name="stream_info_viewers">Spectateurs</string>
+    <string name="stream_info_uptime">Temps de diffusion</string>
     <string name="preference_streaminfo_category_title">Montrer la catégorie du live</string>
     <string name="preference_streaminfo_category_summary">Montrer également la catégorie du live</string>
     <string name="toggle_input">Activer/désactiver la saisie</string>

@@ -851,6 +851,12 @@
         <item quantity="one">Live with %1$d viewer in %2$s for %3$s</item>
         <item quantity="other">Live with %1$d viewers in %2$s for %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d viewer</item>
+        <item quantity="other">%1$d viewers</item>
+    </plurals>
+    <string name="stream_info_viewers">Viewers</string>
+    <string name="stream_info_uptime">Uptime</string>
     <string name="preference_streaminfo_category_title">Show stream category</string>
     <string name="preference_streaminfo_category_summary">Also display stream category</string>
     <string name="toggle_input">Toggle input</string>

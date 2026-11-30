@@ -893,6 +893,14 @@
         <item quantity="many">У эфіры з %1$d гледачамі ў %2$s на працягу %3$s</item>
         <item quantity="other">У эфіры з %1$d гледачамі ў %2$s на працягу %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d глядач</item>
+        <item quantity="few">%1$d гледачы</item>
+        <item quantity="many">%1$d гледачоў</item>
+        <item quantity="other">%1$d гледача</item>
+    </plurals>
+    <string name="stream_info_viewers">Гледачы</string>
+    <string name="stream_info_uptime">Час у эфіры</string>
     <string name="preference_streaminfo_category_title">Паказваць катэгорыю трансляцыі</string>
     <string name="preference_streaminfo_category_summary">Таксама паказваць катэгорыю трансляцыі</string>
     <string name="toggle_input">Пераключыць радок уводу</string>

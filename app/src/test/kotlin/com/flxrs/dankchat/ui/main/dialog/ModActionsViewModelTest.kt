@@ -5,6 +5,7 @@ import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.auth.AuthDataStore
 import com.flxrs.dankchat.data.repo.ShieldModeRepository
 import com.flxrs.dankchat.data.repo.channel.ChannelRepository
+import com.flxrs.dankchat.data.repo.stream.CompactStreamData
 import com.flxrs.dankchat.data.repo.stream.StreamData
 import com.flxrs.dankchat.data.repo.stream.StreamDataRepository
 import com.flxrs.dankchat.data.twitch.message.RoomState
@@ -120,12 +121,12 @@ internal class ModActionsViewModelTest {
 
     @Test
     fun `channel is not live while only another channel streams`() = runTest(testDispatcher) {
-        streamData.value = persistentListOf(StreamData(UserName("other"), formattedData = "", formattedDataCompact = ""))
+        streamData.value = persistentListOf(StreamData(UserName("other"), formattedData = "", formattedDataShort = "", compactData = CompactStreamData(viewerCount = 0, category = null, uptime = "")))
 
         viewModel.show(channel)
         assertFalse(viewModel.state.value!!.isLive)
 
-        streamData.value = persistentListOf(StreamData(channel, formattedData = "", formattedDataCompact = ""))
+        streamData.value = persistentListOf(StreamData(channel, formattedData = "", formattedDataShort = "", compactData = CompactStreamData(viewerCount = 0, category = null, uptime = "")))
         assertTrue(viewModel.state.value!!.isLive)
     }
 

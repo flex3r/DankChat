@@ -865,6 +865,12 @@
         <item quantity="one">Élőben %1$d nézővel a %2$s %3$s időre</item>
         <item quantity="other">Élőben %1$d nézővel a %2$s %3$s időre</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d néző</item>
+        <item quantity="other">%1$d néző</item>
+    </plurals>
+    <string name="stream_info_viewers">Nézők</string>
+    <string name="stream_info_uptime">Adásidő</string>
     <string name="preference_streaminfo_category_title">Stream kategória mutatása</string>
     <string name="preference_streaminfo_category_summary">Stream kategória megjelenítése</string>
     <string name="toggle_input">Beviteli mező kapcsolása</string>

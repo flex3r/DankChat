@@ -879,6 +879,13 @@
         <item quantity="many">Em direto com %1$d de espectadores em %2$s durante %3$s</item>
         <item quantity="other">Em direto com %1$d espectadores em %2$s durante %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d espectador</item>
+        <item quantity="many">%1$d de espectadores</item>
+        <item quantity="other">%1$d espectadores</item>
+    </plurals>
+    <string name="stream_info_viewers">Espectadores</string>
+    <string name="stream_info_uptime">Tempo no ar</string>
     <string name="preference_streaminfo_category_title">Mostrar categoria da transmissão</string>
     <string name="preference_streaminfo_category_summary">Mostrar também a categoria da transmissão</string>
     <string name="badge_broadcaster">Transmissor</string>

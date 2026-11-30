@@ -772,6 +772,12 @@
         <item quantity="one">%2$s ରେ %1$d ଦର୍ଶକ ସହିତ %3$s ପାଇଁ ଲାଇଭ୍</item>
         <item quantity="other">%2$s ରେ %1$d ଦର୍ଶକ ସହିତ %3$s ପାଇଁ ଲାଇଭ୍</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d ଦର୍ଶକ</item>
+        <item quantity="other">%1$d ଦର୍ଶକ</item>
+    </plurals>
+    <string name="stream_info_viewers">ଦର୍ଶକ</string>
+    <string name="stream_info_uptime">ଅପ୍‌ଟାଇମ୍</string>
     <string name="preference_streaminfo_category_title">ଷ୍ଟ୍ରିମ୍ ବର୍ଗ ଦେଖାନ୍ତୁ</string>
     <string name="preference_streaminfo_category_summary">ଷ୍ଟ୍ରିମ୍ ବର୍ଗ ମଧ୍ୟ ପ୍ରଦର୍ଶନ କରନ୍ତୁ</string>
     <string name="toggle_input">ଇନପୁଟ୍ ଟୋଗଲ୍ କରନ୍ତୁ</string>

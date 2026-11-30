@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -41,7 +42,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -62,6 +65,8 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.VoiceOverOff
 import androidx.compose.material.icons.outlined.EmojiEmotions
 import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.PersonOutline
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material.icons.outlined.VideocamOff
@@ -111,7 +116,11 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -119,10 +128,12 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flxrs.dankchat.R
+import com.flxrs.dankchat.data.repo.stream.CompactStreamData
 import com.flxrs.dankchat.preferences.appearance.InputAction
 import com.flxrs.dankchat.ui.main.InputState
 import com.flxrs.dankchat.ui.main.QuickActionsMenu
@@ -1335,10 +1346,16 @@ internal fun ExpandableHelperText(
 ) {
     val resolvedRoomState = helperText.roomStateParts.map { it.resolve() }
     val roomStateText = resolvedRoomState.joinToString(separator = ", ")
-    val compactRoomStateText = resolvedRoomState.joinToString(separator = " · ")
-    val streamInfoText = helperText.streamInfo?.full
-    val fullText = listOfNotNull(roomStateText.ifEmpty { null }, streamInfoText).joinToString(separator = " - ")
-    val compactText = listOfNotNull(compactRoomStateText.ifEmpty { null }, helperText.streamInfo?.compact).joinToString(separator = " · ")
+    val streamInfo = helperText.streamInfo
+    val fullText = listOfNotNull(roomStateText.ifEmpty { null }, streamInfo?.full).joinToString(separator = " - ")
+    val shortText = listOfNotNull(roomStateText.ifEmpty { null }, streamInfo?.short).joinToString(separator = " - ")
+    val compactText =
+        compactHelperText(
+            roomStateParts = resolvedRoomState,
+            streamInfo = streamInfo?.compact,
+            viewersDescription = stringResource(R.string.stream_info_viewers),
+            uptimeDescription = stringResource(R.string.stream_info_uptime),
+        )
     val style = MaterialTheme.typography.labelSmall
 
     when {
@@ -1347,6 +1364,7 @@ internal fun ExpandableHelperText(
                 text = compactText,
                 style = style,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                inlineContent = StreamInfoInlineContent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = modifier.fillMaxWidth(),
@@ -1356,8 +1374,9 @@ internal fun ExpandableHelperText(
         else -> {
             TwoLineExpandableHelperText(
                 roomStateText = roomStateText,
-                streamInfoText = streamInfoText,
+                streamInfoText = streamInfo?.full,
                 fullText = fullText,
+                shortText = shortText,
                 compactText = compactText,
                 style = style,
                 modifier = modifier,
@@ -1366,13 +1385,67 @@ internal fun ExpandableHelperText(
     }
 }
 
-// Shows the full text when it fits, otherwise the compact text, which expands to the full text on two lines on tap
+private enum class HelperTextLevel {
+    Full,
+    Short,
+    Compact,
+}
+
+private const val VIEWERS_ICON_ID = "viewers"
+private const val UPTIME_ICON_ID = "uptime"
+private const val COMPACT_SEPARATOR = " · "
+private const val NARROW_SPACE = "\u202F"
+
+private val StreamInfoInlineContent =
+    mapOf(
+        VIEWERS_ICON_ID to streamInfoIcon(Icons.Outlined.PersonOutline),
+        UPTIME_ICON_ID to streamInfoIcon(Icons.Outlined.Schedule),
+    )
+
+private fun streamInfoIcon(icon: ImageVector): InlineTextContent = InlineTextContent(
+    placeholder = Placeholder(width = 1.em, height = 1.em, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
+) {
+    Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.fillMaxSize(),
+    )
+}
+
+private fun compactHelperText(
+    roomStateParts: List<String>,
+    streamInfo: CompactStreamData?,
+    viewersDescription: String,
+    uptimeDescription: String,
+): AnnotatedString = buildAnnotatedString {
+    append(roomStateParts.joinToString(separator = COMPACT_SEPARATOR))
+    streamInfo?.let { info ->
+        if (length > 0) {
+            append(COMPACT_SEPARATOR)
+        }
+        appendInlineContent(VIEWERS_ICON_ID, viewersDescription)
+        append(NARROW_SPACE)
+        append(info.viewerCount.toString())
+        info.category?.let { category ->
+            append(COMPACT_SEPARATOR)
+            append(category)
+        }
+        append(COMPACT_SEPARATOR)
+        appendInlineContent(UPTIME_ICON_ID, uptimeDescription)
+        append(NARROW_SPACE)
+        append(info.uptime)
+    }
+}
+
+// Shows the longest text that fits on one line, a shortened one expands to the full text on two lines on tap
 @Composable
 private fun TwoLineExpandableHelperText(
     roomStateText: String,
     streamInfoText: String?,
     fullText: String,
-    compactText: String,
+    shortText: String,
+    compactText: AnnotatedString,
     style: TextStyle,
     modifier: Modifier = Modifier,
 ) {
@@ -1386,11 +1459,15 @@ private fun TwoLineExpandableHelperText(
                 .fillMaxWidth(),
     ) {
         val maxWidthPx = with(density) { maxWidth.roundToPx() }
-        val fitsOnOneLine =
-            remember(fullText, style, maxWidthPx) {
-                textMeasurer.measure(fullText, style).size.width <= maxWidthPx
+        val level =
+            remember(fullText, shortText, style, maxWidthPx) {
+                when {
+                    textMeasurer.measure(fullText, style).size.width <= maxWidthPx -> HelperTextLevel.Full
+                    textMeasurer.measure(shortText, style).size.width <= maxWidthPx -> HelperTextLevel.Short
+                    else -> HelperTextLevel.Compact
+                }
             }
-        val canExpand = !fitsOnOneLine && streamInfoText != null && roomStateText.isNotEmpty()
+        val canExpand = level != HelperTextLevel.Full && streamInfoText != null && roomStateText.isNotEmpty()
         val showTwoLines = expanded && canExpand
         val contentModifier =
             when {
@@ -1423,12 +1500,14 @@ private fun TwoLineExpandableHelperText(
                 else -> {
                     Text(
                         text =
-                            when {
-                                fitsOnOneLine -> fullText
-                                else -> compactText
+                            when (level) {
+                                HelperTextLevel.Full -> AnnotatedString(fullText)
+                                HelperTextLevel.Short -> AnnotatedString(shortText)
+                                HelperTextLevel.Compact -> compactText
                             },
                         style = style,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        inlineContent = StreamInfoInlineContent,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth(),

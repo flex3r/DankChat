@@ -898,6 +898,14 @@ Aby zapewnić tą usługę, wspomniany serwis tymczasowo przechowuje wiadomości
         <item quantity="many">Na żywo z %1$d widzami w %2$s od %3$s</item>
         <item quantity="other">Na żywo z %1$d widzami w %2$s od %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d widz</item>
+        <item quantity="few">%1$d widzów</item>
+        <item quantity="many">%1$d widzów</item>
+        <item quantity="other">%1$d widza</item>
+    </plurals>
+    <string name="stream_info_viewers">Widzowie</string>
+    <string name="stream_info_uptime">Czas nadawania</string>
     <string name="preference_streaminfo_category_title">Pokaż kategorię transmisji</string>
     <string name="preference_streaminfo_category_summary">Wyświetlaj również kategorię transmisji</string>
     <string name="toggle_input">Przełącz pole wprowadzania</string>

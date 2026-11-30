@@ -858,6 +858,11 @@
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
         <item quantity="other">現有%1$d位觀眾 類別為%2$s 實況了%3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="other">%1$d位觀眾</item>
+    </plurals>
+    <string name="stream_info_viewers">觀眾</string>
+    <string name="stream_info_uptime">已直播時間</string>
     <string name="preference_streaminfo_category_title">顯示實況類別</string>
     <string name="preference_streaminfo_category_summary">同時也顯示實況類別</string>
     <string name="toggle_input">開關輸入框</string>

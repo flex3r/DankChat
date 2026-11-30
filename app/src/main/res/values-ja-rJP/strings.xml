@@ -851,6 +851,11 @@
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
         <item quantity="other">%2$sで%1$d人の視聴者と%3$s配信中</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="other">視聴者%1$d人</item>
+    </plurals>
+    <string name="stream_info_viewers">視聴者</string>
+    <string name="stream_info_uptime">配信時間</string>
     <string name="preference_streaminfo_category_title">配信カテゴリを表示</string>
     <string name="preference_streaminfo_category_summary">配信カテゴリも表示する</string>
     <string name="badge_broadcaster">配信者</string>
