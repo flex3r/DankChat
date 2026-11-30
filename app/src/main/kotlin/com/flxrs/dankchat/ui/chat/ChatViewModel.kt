@@ -40,14 +40,14 @@ private val logger = KotlinLogging.logger("ChatViewModel")
 
 @KoinViewModel
 class ChatViewModel(
-    @InjectedParam private val channel: UserName,
+    @InjectedParam channel: UserName,
     private val chatMessageRepository: ChatMessageRepository,
     chatMessageMapper: ChatMessageMapper,
     private val helixApiClient: HelixApiClient,
     private val authDataStore: AuthDataStore,
-    private val preferenceStore: DankChatPreferenceStore,
     private val appearanceSettingsDataStore: AppearanceSettingsDataStore,
     chatSettingsDataStore: ChatSettingsDataStore,
+    preferenceStore: DankChatPreferenceStore,
     dispatchersProvider: DispatchersProvider,
 ) : ViewModel() {
     val chatDisplaySettings: StateFlow<ChatDisplaySettings> =

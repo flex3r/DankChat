@@ -114,9 +114,9 @@ class UsersRepository(
         }
     }
 
-    fun getCachedUserColor(userName: UserName): Int? = userColors.get(userName)
+    fun getCachedUserColor(userName: UserName): Int? = userColors[userName]
 
-    fun getCachedUserId(userName: UserName): UserId? = userIds.get(userName)
+    fun getCachedUserId(userName: UserName): UserId? = userIds[userName]
 
     companion object {
         private const val USER_CACHE_SIZE = 5000

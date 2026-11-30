@@ -1,14 +1,21 @@
 package com.flxrs.dankchat.data.notification
 
 import android.app.Application
+import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import com.flxrs.dankchat.R
+import com.flxrs.dankchat.data.UserName
+import com.flxrs.dankchat.data.chat.ChatItem
 import com.flxrs.dankchat.data.repo.chat.ChatChannelProvider
 import com.flxrs.dankchat.data.repo.chat.ChatNotificationRepository
 import com.flxrs.dankchat.data.repo.chat.UsersRepository
+import com.flxrs.dankchat.data.toDisplayName
+import com.flxrs.dankchat.data.toUserName
+import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
+import com.flxrs.dankchat.preferences.tools.TTSMessageFormat
 import com.flxrs.dankchat.preferences.tools.ToolsSettings
 import com.flxrs.dankchat.preferences.tools.ToolsSettingsDataStore
 import io.mockk.coEvery
@@ -42,6 +49,8 @@ class ChatTTSPlayerTest {
     private val dispatcher = StandardTestDispatcher(scheduler)
     private val context = RuntimeEnvironment.getApplication()
     private val settings = MutableStateFlow(ToolsSettings(ttsEnabled = true))
+    private val messageUpdates = MutableSharedFlow<List<ChatItem>>(extraBufferCapacity = 1)
+    private val activeChannel = MutableStateFlow<UserName?>(null)
 
     private val chatNotificationRepository: ChatNotificationRepository = mockk()
     private val chatChannelProvider: ChatChannelProvider = mockk()
@@ -54,8 +63,8 @@ class ChatTTSPlayerTest {
 
     @Before
     fun setup() {
-        every { chatNotificationRepository.messageUpdates } returns MutableSharedFlow()
-        every { chatChannelProvider.activeChannel } returns MutableStateFlow(null)
+        every { chatNotificationRepository.messageUpdates } returns messageUpdates
+        every { chatChannelProvider.activeChannel } returns activeChannel
         every { toolsSettingsDataStore.settings } returns settings
         every { toolsSettingsDataStore.current() } answers { settings.value }
         coEvery { toolsSettingsDataStore.update(any()) } coAnswers {
@@ -123,6 +132,24 @@ class ChatTTSPlayerTest {
         assertTrue(settings.value.ttsEnabled)
     }
 
+    @Test
+    fun `ignored urls are not spoken`() {
+        val engine = startSpeakingEngine(ToolsSettings(ttsEnabled = true, ttsForceEnglish = true, ttsIgnoreUrls = true, ttsMessageFormat = TTSMessageFormat.Message))
+
+        receive("check https://www.example.com/path?page=1 out")
+
+        assertEquals(expected = "check  out", actual = shadowOf(engine).lastSpokenText)
+    }
+
+    @Test
+    fun `ignored emotes drop unicode symbols but keep text`() {
+        val engine = startSpeakingEngine(ToolsSettings(ttsEnabled = true, ttsForceEnglish = true, ttsIgnoreEmotes = true, ttsMessageFormat = TTSMessageFormat.Message))
+
+        receive("nice \u2665 \u20AC5 \u00B1 ok")
+
+        assertEquals(expected = "nice  5  ok", actual = shadowOf(engine).lastSpokenText)
+    }
+
     private fun startEngine(): TextToSpeech {
         player.start()
         scheduler.advanceUntilIdle()
@@ -134,7 +161,25 @@ class ChatTTSPlayerTest {
         scheduler.advanceUntilIdle()
     }
 
+    private fun startSpeakingEngine(toolsSettings: ToolsSettings): TextToSpeech {
+        // Muted output is skipped, the test device starts with the music stream at zero
+        context.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_MUSIC, 5, 0)
+        ShadowTextToSpeech.addVoice(ENGLISH_VOICE)
+        settings.value = toolsSettings
+        activeChannel.value = CHANNEL
+        val engine = startEngine()
+        engine.reportInit(TextToSpeech.SUCCESS)
+        return engine
+    }
+
+    private fun receive(text: String) {
+        val message = PrivMessage(channel = CHANNEL, sourceChannel = null, name = "chatter".toUserName(), displayName = "Chatter".toDisplayName(), message = text, tags = emptyMap())
+        messageUpdates.tryEmit(listOf(ChatItem(message)))
+        scheduler.advanceUntilIdle()
+    }
+
     private companion object {
+        val CHANNEL = "forsen".toUserName()
         val ENGLISH_VOICE = Voice("en-us", Locale.US, Voice.QUALITY_NORMAL, Voice.LATENCY_NORMAL, false, emptySet())
     }
 }

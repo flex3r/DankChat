@@ -2,8 +2,10 @@ package com.flxrs.dankchat.data.repo.emote
 
 import com.flxrs.dankchat.data.api.bttv.dto.BTTVGlobalEmoteDto
 import com.flxrs.dankchat.data.api.helix.HelixApiClient
+import com.flxrs.dankchat.data.api.helix.dto.UserEmoteDto
 import com.flxrs.dankchat.data.irc.IrcMessage
 import com.flxrs.dankchat.data.repo.channel.ChannelRepository
+import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.data.twitch.badge.Badge
 import com.flxrs.dankchat.data.twitch.badge.BadgeSet
@@ -21,6 +23,8 @@ import io.mockk.impl.annotations.InjectMockKs
 import io.mockk.impl.annotations.MockK
 import io.mockk.junit5.MockKExtension
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Test
@@ -314,6 +318,24 @@ internal class EmoteRepositoryTest {
     }
 
     @Test
+    fun `global twitch smilies use their chat codes instead of their pattern names`() = runBlocking {
+        every { dispatchersProvider.default } returns Dispatchers.Unconfined
+        val names = TWITCH_SMILEY_CODES.keys + "Kappa"
+        val dtos = names.mapIndexed { index, name -> UserEmoteDto(id = "$index", name = name, emoteType = "smilies", emoteSetId = "0", ownerId = "0") }
+        every { helixApiClient.getUserEmotesFlow(any()) } returns flowOf(dtos)
+
+        emoteRepository.loadUserEmotes("1".toUserId()).getOrThrow()
+
+        val codes = emoteRepository
+            .getEmotes("forsen".toUserName())
+            .first()
+            .twitchEmotes
+            .map { it.code }
+            .toSet()
+        assertEquals(expected = TWITCH_SMILEY_CODES.values.toSet() + "Kappa", actual = codes)
+    }
+
+    @Test
     fun `reply with emote between emojis`() {
         // Original: "@user 👍🏽 Kappa ⚡" — "@user " = 6, stripped: "👍🏽 Kappa ⚡"
         // Twitch codepoints (full): 👍=6, 🏽=7, ' '=8, K=9..a=13, ' '=14, ⚡=15
@@ -515,6 +537,30 @@ internal class EmoteRepositoryTest {
     }
 
     companion object {
+        // Names as the Helix user emotes endpoint returns them for the global smilies
+        private val TWITCH_SMILEY_CODES =
+            mapOf(
+                "[oO](_|\\.)[oO]" to "O_o",
+                "\\&lt\\;3" to "<3",
+                "\\:-?(p|P)" to ":P",
+                "\\:-?[z|Z|\\|]" to ":Z",
+                "\\:-?\\)" to ":)",
+                "\\;-?(p|P)" to ";P",
+                "R-?\\)" to "R)",
+                "\\&gt\\;\\(" to ">(",
+                "\\:-?(o|O)" to ":O",
+                "\\:-?[\\\\/]" to ":/",
+                "\\:-?\\(" to ":(",
+                "\\:-?D" to ":D",
+                "\\;-?\\)" to ";)",
+                "B-?\\)" to "B)",
+                "#-?[\\/]" to "#/",
+                ":-?(?:7|L)" to ":7",
+                "\\&lt\\;\\]" to "<]",
+                "\\:-?(S|s)" to ":s",
+                "\\:\\&gt\\;" to ":>",
+            )
+
         // Captured from #forsen via recent-messages, Twitch kept the double space after ">dart"
         private val REAL_DOUBLE_SPACE_MESSAGE =
             "@room-id=22484632;flags;historical=1;user-type;badges=subscriber/6,bloom-badge/4;id=c821bbf9-0ee3-4a6b-bfcd-13cf2fa08ece;" +

@@ -10,7 +10,7 @@ data class UserState(
     val userId: UserId? = null,
     val color: String? = null,
     val displayName: DisplayName? = null,
-    val globalEmoteSets: List<String> = listOf(),
+    val globalEmoteSets: List<String> = emptyList(),
     val followerEmoteSets: Map<UserName, List<String>> = emptyMap(),
     val moderationChannels: Set<UserName> = emptySet(),
     val vipChannels: Set<UserName> = emptySet(),
