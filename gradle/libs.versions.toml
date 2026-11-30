@@ -46,7 +46,7 @@ reorderable = "3.1.0"
 
 spotless = "8.12.0"
 ktlint = "1.8.0"
-detekt = "2.0.0-alpha.6" # TODO switch to stable when released
+detekt = "2.0.0-alpha.7" # TODO switch to stable when released
 composeRules = "0.6.9"
 
 junit = "6.1.3"
