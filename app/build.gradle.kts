@@ -32,8 +32,8 @@ android {
         applicationId = "com.flxrs.dankchat"
         minSdk = 30
         targetSdk = 36
-        versionCode = 40052
-        versionName = "4.0.52"
+        versionCode = 40053
+        versionName = "4.0.53"
     }
 
     androidResources { generateLocaleConfig = true }
