@@ -7,8 +7,8 @@ data class IrcMessage(
     val raw: String,
     val prefix: String,
     val command: String,
-    val params: List<String> = listOf(),
-    val tags: Map<String, String> = mapOf(),
+    val params: List<String> = emptyList(),
+    val tags: Map<String, String> = emptyMap(),
 ) {
     fun isLoginFailed(): Boolean = command == "NOTICE" && params.getOrNull(0) == "*" && params.getOrNull(1) == "Login authentication failed"
 

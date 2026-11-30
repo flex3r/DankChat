@@ -13,7 +13,7 @@ class CheckeredMessageTracker {
     private var nextOrdinal = 0L
 
     fun isAlternate(id: String): Boolean {
-        val ordinal = ordinals.get(id) ?: (nextOrdinal++).also { ordinals.put(id, it) }
+        val ordinal = ordinals[id] ?: (nextOrdinal++).also { ordinals.put(id, it) }
         return ordinal % 2 == 0L
     }
 

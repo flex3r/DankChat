@@ -434,7 +434,7 @@ class PubSubConnection(
         private val RECONNECT_BASE_DELAY = 1.seconds
         private const val RECONNECT_MAX_BACKOFF_STEPS = 6
         private val PING_INTERVAL = 5.minutes
-        private const val PING_PAYLOAD = "{\"type\":\"PING\"}"
+        private const val PING_PAYLOAD = """{"type":"PING"}"""
         private const val PUBSUB_URL = "wss://pubsub-edge.twitch.tv"
         private val POINT_REDEMPTION_TOPICS = setOf("reward-redeemed", "automatic-reward-redeemed")
     }

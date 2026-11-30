@@ -72,7 +72,7 @@ internal class TwitchGifCoordinator {
             }
         }
 
-    fun get(key: String): Drawable? = cache.get(key)
+    fun get(key: String): Drawable? = cache[key]
 
     fun put(
         key: String,

@@ -24,7 +24,7 @@ import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 class RepliesViewModel(
-    @InjectedParam private val rootMessageId: String,
+    @InjectedParam rootMessageId: String,
     repliesRepository: RepliesRepository,
     chatMessageMapper: ChatMessageMapper,
     preferenceStore: DankChatPreferenceStore,
