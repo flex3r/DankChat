@@ -785,6 +785,13 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
         <item quantity="few">Уживо са %1$d гледаоца у %2$s %3$s</item>
         <item quantity="other">Уживо са %1$d гледалаца у %2$s %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d гледалац</item>
+        <item quantity="few">%1$d гледаоца</item>
+        <item quantity="other">%1$d гледалаца</item>
+    </plurals>
+    <string name="stream_info_viewers">Гледаоци</string>
+    <string name="stream_info_uptime">Време емитовања</string>
     <string name="preference_streaminfo_category_title">Прикажи категорију стрима</string>
     <string name="preference_streaminfo_category_summary">Такође приказује категорију стрима</string>
     <string name="toggle_input">Укључи/искључи унос</string>
