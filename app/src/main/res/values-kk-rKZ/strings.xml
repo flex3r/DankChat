@@ -865,6 +865,12 @@
         <item quantity="one">%2$s санатында %1$d көрермен %3$s уақыт бойы тікелей</item>
         <item quantity="other">%2$s санатында %1$d көрермен %3$s уақыт бойы тікелей</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d көрермен</item>
+        <item quantity="other">%1$d көрермен</item>
+    </plurals>
+    <string name="stream_info_viewers">Көрермендер</string>
+    <string name="stream_info_uptime">Эфир уақыты</string>
     <string name="preference_streaminfo_category_title">Ағын санатын көрсету</string>
     <string name="preference_streaminfo_category_summary">Ағын санатын да көрсетеді</string>
     <string name="toggle_input">Енгізуді қосу/өшіру</string>
