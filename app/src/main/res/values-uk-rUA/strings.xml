@@ -900,6 +900,14 @@
         <item quantity="many">Наживо з %1$d глядачами у %2$s протягом %3$s</item>
         <item quantity="other">Наживо з %1$d глядачами у %2$s протягом %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d глядач</item>
+        <item quantity="few">%1$d глядачі</item>
+        <item quantity="many">%1$d глядачів</item>
+        <item quantity="other">%1$d глядача</item>
+    </plurals>
+    <string name="stream_info_viewers">Глядачі</string>
+    <string name="stream_info_uptime">Час в ефірі</string>
     <string name="preference_streaminfo_category_title">Показувати категорію трансляції</string>
     <string name="preference_streaminfo_category_summary">Також відображати категорію трансляції</string>
     <string name="badge_broadcaster">Стрімер</string>
