@@ -872,6 +872,12 @@ Für Hilfe, siehe: https://wiki.chatterino.com/Image%20Uploader/</string>
         <item quantity="one">Live mit %1$d Zuschauer in %2$s für %3$s</item>
         <item quantity="other">Live mit %1$d Zuschauern in %2$s für %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d Zuschauer</item>
+        <item quantity="other">%1$d Zuschauer</item>
+    </plurals>
+    <string name="stream_info_viewers">Zuschauer</string>
+    <string name="stream_info_uptime">Sendezeit</string>
     <string name="preference_streaminfo_category_title">Stream-Kategorie anzeigen</string>
     <string name="preference_streaminfo_category_summary">Zeigt auch die Stream-Kategorie</string>
     <string name="toggle_input">Eingabefeld ein-/ausblenden</string>
