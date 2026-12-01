@@ -854,6 +854,12 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
         <item quantity="one">En directe amb %1$d espectador a %2$s durant %3$s</item>
         <item quantity="other">En directe amb %1$d espectadors a %2$s durant %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d espectador</item>
+        <item quantity="other">%1$d espectadors</item>
+    </plurals>
+    <string name="stream_info_viewers">Espectadors</string>
+    <string name="stream_info_uptime">Temps en directe</string>
     <string name="preference_streaminfo_category_title">Mostra la categoria de l\'emissió</string>
     <string name="preference_streaminfo_category_summary">Mostra també la categoria de l\'emissió</string>
     <string name="toggle_input">Commuta l\'entrada</string>
