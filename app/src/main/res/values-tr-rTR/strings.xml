@@ -872,6 +872,12 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
         <item quantity="one">%2$s içinde %3$s için %1$d izleyici ile canlı</item>
         <item quantity="other">%2$s içinde %3$s için %1$d izleyici ile canlı</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d izleyici</item>
+        <item quantity="other">%1$d izleyici</item>
+    </plurals>
+    <string name="stream_info_viewers">İzleyiciler</string>
+    <string name="stream_info_uptime">Yayın süresi</string>
     <string name="preference_streaminfo_category_title">Yayın kategorisini göster</string>
     <string name="preference_streaminfo_category_summary">Yayın kategorisini de göster</string>
     <string name="toggle_input">Girişi Değiştir</string>
