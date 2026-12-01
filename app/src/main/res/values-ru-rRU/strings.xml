@@ -898,6 +898,14 @@
         <item quantity="many">В эфире %3$s с %1$d зрителями в %2$s</item>
         <item quantity="other">В эфире %3$s с %1$d зрителями в %2$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d зритель</item>
+        <item quantity="few">%1$d зрителя</item>
+        <item quantity="many">%1$d зрителей</item>
+        <item quantity="other">%1$d зрителя</item>
+    </plurals>
+    <string name="stream_info_viewers">Зрители</string>
+    <string name="stream_info_uptime">Время в эфире</string>
     <string name="preference_streaminfo_category_title">Отображать категорию стрима</string>
     <string name="preference_streaminfo_category_summary">Также показывать категорию стрима</string>
     <string name="toggle_input">Переключить строку ввода</string>
