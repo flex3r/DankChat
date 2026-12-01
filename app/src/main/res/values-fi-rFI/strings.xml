@@ -815,6 +815,12 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
         <item quantity="one">Livenä %1$d katsojalla kategoriassa %2$s %3$s ajan</item>
         <item quantity="other">Livenä %1$d katsojalla kategoriassa %2$s %3$s ajan</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d katsoja</item>
+        <item quantity="other">%1$d katsojaa</item>
+    </plurals>
+    <string name="stream_info_viewers">Katsojat</string>
+    <string name="stream_info_uptime">Lähetysaika</string>
     <string name="preference_streaminfo_category_title">Näytä lähetyksen kategoria</string>
     <string name="preference_streaminfo_category_summary">Näyttää myös lähetyksen kategorian</string>
     <string name="toggle_input">Vaihda syöttö</string>
