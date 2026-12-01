@@ -900,6 +900,14 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
         <item quantity="many">Živě s %1$d diváky v %2$s po dobu %3$s</item>
         <item quantity="other">Živě s %1$d diváky v %2$s po dobu %3$s</item>
     </plurals>
+    <plurals name="stream_viewer_count">
+        <item quantity="one">%1$d divák</item>
+        <item quantity="few">%1$d diváci</item>
+        <item quantity="many">%1$d diváka</item>
+        <item quantity="other">%1$d diváků</item>
+    </plurals>
+    <string name="stream_info_viewers">Diváci</string>
+    <string name="stream_info_uptime">Doba vysílání</string>
     <string name="preference_streaminfo_category_title">Zobrazit kategorii vysílání</string>
     <string name="preference_streaminfo_category_summary">Zobrazit také kategorii vysílání</string>
     <string name="toggle_input">Přepnout vstup</string>
