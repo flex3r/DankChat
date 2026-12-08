@@ -134,7 +134,7 @@ class HelixApiClient(
 
     suspend fun getUserBlocksUnvalidated(
         userId: UserId,
-        maxUserBlocksToFetch: Int = 500,
+        maxUserBlocksToFetch: Int = 1000,
     ): Result<List<UserBlockDto>> = runCatchingCancellable {
         pageUntil(maxUserBlocksToFetch) { cursor ->
             helixApi.getUserBlocksUnvalidated(userId, DEFAULT_PAGE_SIZE, cursor)
