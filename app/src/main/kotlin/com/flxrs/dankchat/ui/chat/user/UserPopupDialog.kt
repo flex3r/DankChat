@@ -1,5 +1,6 @@
 package com.flxrs.dankchat.ui.chat.user
 
+import android.content.ClipData
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -47,11 +48,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -65,6 +69,7 @@ import com.flxrs.dankchat.ui.chat.messages.common.BadgeInlineContent
 import com.flxrs.dankchat.utils.compose.SheetErrorContent
 import com.flxrs.dankchat.utils.compose.rememberModalSheetState
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -329,12 +334,34 @@ private fun UserInfoSection(
 
         Spacer(modifier = Modifier.width(16.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+            val clipboardManager = LocalClipboard.current
+            val scope = rememberCoroutineScope()
+            val capitalizationVariation = userName.matches(displayName.value)
+            val user = if (capitalizationVariation) displayName.value else userName.value
             Text(
-                text = userName.formatWithDisplayName(displayName),
+                text = user,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.clickable {
+                    scope.launch {
+                        clipboardManager.setClipEntry(ClipEntry(ClipData.newPlainText("username", user)))
+                    }
+                },
             )
+            if (!capitalizationVariation) {
+                Text(
+                    text = displayName.value,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.clickable {
+                        scope.launch {
+                            clipboardManager.setClipEntry(ClipEntry(ClipData.newPlainText("display name", displayName.value)))
+                        }
+                    },
+                )
+            }
             val isSuccess = state is UserPopupState.Success
             AnimatedVisibility(visible = isSuccess) {
                 val successState = state as? UserPopupState.Success
