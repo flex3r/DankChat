@@ -9,6 +9,7 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.disk.DiskCache
 import coil3.disk.directory
 import coil3.gif.AnimatedImageDecoder
+import coil3.network.DeDupeConcurrentRequestStrategy
 import coil3.network.cachecontrol.CacheControlCacheStrategy
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import com.flxrs.dankchat.data.repo.HighlightsRepository
@@ -115,6 +116,8 @@ class DankChatApplication :
                     KtorNetworkFetcherFactory(
                         httpClient = { client },
                         cacheStrategy = { CacheControlCacheStrategy() },
+                        // A request for a file that is already downloading waits for it and reads it from the disk cache
+                        concurrentRequestStrategy = { DeDupeConcurrentRequestStrategy() },
                     )
                 add(fetcher)
             }.build()
