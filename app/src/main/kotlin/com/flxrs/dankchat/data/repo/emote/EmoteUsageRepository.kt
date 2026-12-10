@@ -2,6 +2,8 @@ package com.flxrs.dankchat.data.repo.emote
 
 import com.flxrs.dankchat.data.database.dao.EmoteUsageDao
 import com.flxrs.dankchat.data.database.entity.EmoteUsageEntity
+import com.flxrs.dankchat.data.twitch.emote.GenericEmote
+import com.flxrs.dankchat.data.twitch.emote.provider
 import com.flxrs.dankchat.di.DispatchersProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -20,11 +22,11 @@ class EmoteUsageRepository(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + dispatchersProvider.default)
 
-    val recentEmoteIds: StateFlow<Set<String>> =
+    val recentEmotes: StateFlow<RecentEmotes> =
         emoteUsageDao
             .getRecentUsages()
-            .map { usages -> usages.mapTo(mutableSetOf()) { it.emoteId } }
-            .stateIn(scope, SharingStarted.Eagerly, emptySet())
+            .map { usages -> RecentEmotes(usages) }
+            .stateIn(scope, SharingStarted.Eagerly, RecentEmotes.EMPTY)
 
     init {
         scope.launch {
@@ -34,13 +36,14 @@ class EmoteUsageRepository(
         }
     }
 
-    suspend fun addEmoteUsage(emoteId: String) {
+    suspend fun addEmoteUsage(emote: GenericEmote) {
         val entity =
             EmoteUsageEntity(
-                emoteId = emoteId,
+                emoteId = emote.id,
+                provider = emote.emoteType.provider,
                 lastUsed = Instant.now(),
             )
-        emoteUsageDao.addUsage(entity)
+        emoteUsageDao.addUsageWithProvider(entity)
     }
 
     suspend fun clearUsages() = emoteUsageDao.clearUsages()

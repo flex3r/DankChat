@@ -52,7 +52,7 @@ class EmoteMenuViewModel(
 
     private val recentEmotes =
         emoteUsageRepository.getRecentUsages().distinctUntilChanged { old, new ->
-            new.all { newEmote -> old.any { it.emoteId == newEmote.emoteId } }
+            new.all { newEmote -> old.any { it.emoteId == newEmote.emoteId && it.provider == newEmote.provider } }
         }
 
     private val emoteTabItems =
@@ -61,7 +61,7 @@ class EmoteMenuViewModel(
                 val sortedEmotes = emotes.sorted
                 val availableRecents =
                     recentEmotes.mapNotNull { usage ->
-                        sortedEmotes.firstOrNull { it.id == usage.emoteId }
+                        sortedEmotes.firstOrNull { usage.matches(it) }
                     }
 
                 val groupedByType =

@@ -27,7 +27,7 @@ import com.flxrs.dankchat.data.database.entity.UserHighlightEntity
 import com.flxrs.dankchat.data.database.entity.UserIgnoreEntity
 
 @Database(
-    version = 7,
+    version = 8,
     entities = [
         BadgeHighlightEntity::class,
         EmoteUsageEntity::class,
@@ -45,6 +45,7 @@ import com.flxrs.dankchat.data.database.entity.UserIgnoreEntity
         AutoMigration(from = 3, to = 4),
         AutoMigration(from = 5, to = 6),
         AutoMigration(from = 6, to = 7),
+        AutoMigration(from = 7, to = 8),
     ],
     exportSchema = true,
 )

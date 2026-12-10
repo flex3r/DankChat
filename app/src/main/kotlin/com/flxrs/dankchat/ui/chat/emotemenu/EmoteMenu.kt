@@ -57,7 +57,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EmoteMenu(
-    onEmoteClick: (String, String) -> Unit,
+    onEmoteClick: (GenericEmote) -> Unit,
     onBackspace: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: EmoteMenuViewModel = koinViewModel(),
@@ -166,7 +166,7 @@ private fun EmoteGridPage(
     animateEmotes: Boolean,
     subsGridState: LazyGridState,
     navBarBottomDp: Dp,
-    onEmoteClick: (code: String, id: String) -> Unit,
+    onEmoteClick: (GenericEmote) -> Unit,
     onEmoteLongClick: (GenericEmote) -> Unit,
 ) {
     val items = tab.items
@@ -196,7 +196,7 @@ private fun EmoteGridPage(
         ) {
             items(
                 count = items.size,
-                // Sections are unique by title and emote ids are deduplicated per section, so keys
+                // Sections are unique by title and emotes are deduplicated by id within a title, so keys
                 // stay stable across list shifts and items can be reused
                 key = { index ->
                     when (val item = items[index]) {
@@ -240,7 +240,7 @@ private fun EmoteGridPage(
                                     .aspectRatio(1f)
                                     .pointerInput(item.emote) {
                                         detectTapGestures(
-                                            onTap = { onEmoteClick(item.emote.code, item.emote.id) },
+                                            onTap = { onEmoteClick(item.emote) },
                                             onLongPress = { onEmoteLongClick(item.emote) },
                                         )
                                     },

@@ -49,6 +49,19 @@ internal class EmoteItemsTest {
     }
 
     @Test
+    fun `recent emotes of different providers with the same id are both kept`() {
+        val emotes = listOf(
+            GenericEmote(code = "ZrehplaR", url = "", lowResUrl = "", id = "9", scale = 1, emoteType = EmoteType.GlobalFFZEmote(creator = null)),
+            GenericEmote(code = "<3", url = "", lowResUrl = "", id = "9", scale = 1, emoteType = EmoteType.GlobalTwitchEmote),
+            GenericEmote(code = "<3", url = "", lowResUrl = "", id = "9", scale = 1, emoteType = EmoteType.GlobalTwitchEmote),
+        )
+
+        val items = emotes.toRecentEmoteItems()
+
+        assertEquals(expected = listOf("ZrehplaR", "<3"), actual = items.codes())
+    }
+
+    @Test
     fun `no recent emotes produce no section`() {
         assertEquals(expected = emptyList(), actual = emptyList<GenericEmote>().toRecentEmoteItems())
     }

@@ -8,6 +8,7 @@ import com.flxrs.dankchat.data.repo.emote.EmojiData
 import com.flxrs.dankchat.data.repo.emote.EmojiRepository
 import com.flxrs.dankchat.data.repo.emote.EmoteRepository
 import com.flxrs.dankchat.data.repo.emote.EmoteUsageRepository
+import com.flxrs.dankchat.data.repo.emote.RecentEmotes
 import com.flxrs.dankchat.data.twitch.emote.GenericEmote
 import com.flxrs.dankchat.preferences.chat.SuggestionType
 import kotlinx.coroutines.flow.Flow
@@ -109,8 +110,8 @@ class SuggestionProvider(
         channel: UserName,
         constraint: String,
     ): Flow<List<ScoredSuggestion>> = emoteRepository.getEmotes(channel).map { emotes ->
-        val recentIds = emoteUsageRepository.recentEmoteIds.value
-        filterEmotesScored(emotes.suggestions, constraint, recentIds)
+        val recentEmotes = emoteUsageRepository.recentEmotes.value
+        filterEmotesScored(emotes.suggestions, constraint, recentEmotes)
     }
 
     private fun getScoredUserSuggestions(
@@ -205,10 +206,10 @@ class SuggestionProvider(
     internal fun filterEmotesScored(
         emotes: List<GenericEmote>,
         constraint: String,
-        recentEmoteIds: Set<String>,
+        recentEmotes: RecentEmotes,
     ): List<ScoredSuggestion> = emotes
         .mapNotNull { emote ->
-            val score = scoreEmote(emote.code, constraint, emote.id in recentEmoteIds)
+            val score = scoreEmote(emote.code, constraint, emote in recentEmotes)
             if (score == NO_MATCH) null else ScoredSuggestion(Suggestion.EmoteSuggestion(emote), score)
         }.sortedBy { it.score }
 

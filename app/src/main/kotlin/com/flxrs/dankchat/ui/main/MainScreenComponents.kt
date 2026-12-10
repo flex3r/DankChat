@@ -83,6 +83,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.flxrs.dankchat.R
+import com.flxrs.dankchat.data.twitch.emote.GenericEmote
 import com.flxrs.dankchat.ui.chat.emotemenu.EmoteMenu
 import com.flxrs.dankchat.ui.chat.messages.common.launchCustomTab
 import com.flxrs.dankchat.ui.chat.messages.common.launchPartialCustomTab
@@ -524,7 +525,7 @@ internal fun EmoteMenuOverlay(
     opensBehindKeyboard: Boolean,
     totalMenuHeight: Dp,
     backProgress: Float,
-    onEmoteClick: (code: String, id: String) -> Unit,
+    onEmoteClick: (GenericEmote) -> Unit,
     onBackspace: () -> Unit,
     modifier: Modifier = Modifier,
 ) {

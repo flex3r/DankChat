@@ -6,6 +6,7 @@ import com.flxrs.dankchat.data.repo.chat.ChatChannelProvider
 import com.flxrs.dankchat.data.repo.data.DataRepository
 import com.flxrs.dankchat.data.repo.emote.EmoteUsageRepository
 import com.flxrs.dankchat.data.repo.emote.Emotes
+import com.flxrs.dankchat.data.twitch.emote.EmoteProvider
 import com.flxrs.dankchat.data.twitch.emote.EmoteType
 import com.flxrs.dankchat.data.twitch.emote.GenericEmote
 import com.flxrs.dankchat.di.DispatchersProvider
@@ -68,7 +69,8 @@ internal class EmoteMenuViewModelTest {
         val monkaS = emote(id = "bttv", code = "monkaS", type = EmoteType.GlobalBTTVEmote)
         every { dataRepository.getEmotes(channel) } returns
             flowOf(Emotes(twitchEmotes = listOf(kappa), bttvGlobalEmotes = listOf(monkaS), sevenTvGlobalEmotes = listOf(okayge)))
-        every { emoteUsageRepository.getRecentUsages() } returns flowOf(listOf(usage("7tv"), usage("25"), usage("bttv")))
+        every { emoteUsageRepository.getRecentUsages() } returns
+            flowOf(listOf(usage("7tv", EmoteProvider.SevenTV), usage("25", EmoteProvider.Twitch), usage("bttv", EmoteProvider.BetterTTV)))
 
         val recentEmotes = recentEmotes()
 
@@ -79,11 +81,46 @@ internal class EmoteMenuViewModelTest {
     fun `recent emotes that are not available are left out`() = runTest(testDispatcher) {
         val kappa = emote(id = "25", code = "Kappa", type = EmoteType.GlobalTwitchEmote)
         every { dataRepository.getEmotes(channel) } returns flowOf(Emotes(twitchEmotes = listOf(kappa)))
-        every { emoteUsageRepository.getRecentUsages() } returns flowOf(listOf(usage("gone"), usage("25")))
+        every { emoteUsageRepository.getRecentUsages() } returns flowOf(listOf(usage("gone", EmoteProvider.SevenTV), usage("25", EmoteProvider.Twitch)))
 
         val recentEmotes = recentEmotes()
 
         assertEquals(expected = listOf(kappa), actual = recentEmotes)
+    }
+
+    @Test
+    fun `recent emote is the one of its provider when another provider has an emote with its id`() = runTest(testDispatcher) {
+        val heart = emote(id = "9", code = "<3", type = EmoteType.GlobalTwitchEmote)
+        val zrehplaR = emote(id = "9", code = "ZrehplaR", type = EmoteType.GlobalFFZEmote(creator = null))
+        every { dataRepository.getEmotes(channel) } returns flowOf(Emotes(twitchEmotes = listOf(heart), ffzGlobalEmotes = listOf(zrehplaR)))
+        every { emoteUsageRepository.getRecentUsages() } returns flowOf(listOf(usage("9", EmoteProvider.FrankerFaceZ)))
+
+        val recentEmotes = recentEmotes()
+
+        assertEquals(expected = listOf(zrehplaR), actual = recentEmotes)
+    }
+
+    @Test
+    fun `emotes of two providers with the same id are both recent when both were used`() = runTest(testDispatcher) {
+        val heart = emote(id = "9", code = "<3", type = EmoteType.GlobalTwitchEmote)
+        val zrehplaR = emote(id = "9", code = "ZrehplaR", type = EmoteType.GlobalFFZEmote(creator = null))
+        every { dataRepository.getEmotes(channel) } returns flowOf(Emotes(twitchEmotes = listOf(heart), ffzGlobalEmotes = listOf(zrehplaR)))
+        every { emoteUsageRepository.getRecentUsages() } returns flowOf(listOf(usage("9", EmoteProvider.Twitch), usage("9", EmoteProvider.FrankerFaceZ)))
+
+        val recentEmotes = recentEmotes()
+
+        assertEquals(expected = listOf(heart, zrehplaR), actual = recentEmotes)
+    }
+
+    @Test
+    fun `recent emote without a stored provider is found by its id`() = runTest(testDispatcher) {
+        val okayge = emote(id = "7tv", code = "Okayge", type = EmoteType.GlobalSevenTVEmote(creator = null, baseName = null))
+        every { dataRepository.getEmotes(channel) } returns flowOf(Emotes(sevenTvGlobalEmotes = listOf(okayge)))
+        every { emoteUsageRepository.getRecentUsages() } returns flowOf(listOf(usage("7tv", EmoteProvider.Unknown)))
+
+        val recentEmotes = recentEmotes()
+
+        assertEquals(expected = listOf(okayge), actual = recentEmotes)
     }
 
     private suspend fun recentEmotes(): List<GenericEmote> {
@@ -102,5 +139,8 @@ internal class EmoteMenuViewModelTest {
         type: EmoteType,
     ): GenericEmote = GenericEmote(code = code, url = "", lowResUrl = "", id = id, scale = 1, emoteType = type)
 
-    private fun usage(emoteId: String): EmoteUsageEntity = EmoteUsageEntity(emoteId = emoteId, lastUsed = Instant.EPOCH)
+    private fun usage(
+        emoteId: String,
+        provider: EmoteProvider,
+    ): EmoteUsageEntity = EmoteUsageEntity(emoteId = emoteId, provider = provider, lastUsed = Instant.EPOCH)
 }

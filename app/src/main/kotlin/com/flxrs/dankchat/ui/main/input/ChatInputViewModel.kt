@@ -24,6 +24,7 @@ import com.flxrs.dankchat.data.repo.emote.EmoteUsageRepository
 import com.flxrs.dankchat.data.repo.stream.StreamDataRepository
 import com.flxrs.dankchat.data.twitch.chat.ConnectionState
 import com.flxrs.dankchat.data.twitch.command.TwitchCommand
+import com.flxrs.dankchat.data.twitch.emote.GenericEmote
 import com.flxrs.dankchat.data.twitch.message.RoomState
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
@@ -439,9 +440,9 @@ class ChatInputViewModel(
 
     private fun trackEmoteUsagesInMessage(message: String) {
         val channel = chatChannelProvider.activeChannel.value ?: return
-        val emoteIds = emoteRepository.findEmoteIdsInMessage(message, channel)
-        for (id in emoteIds) {
-            addEmoteUsage(id)
+        val emotes = emoteRepository.findEmotesInMessage(message, channel)
+        for (emote in emotes) {
+            addEmoteUsage(emote)
         }
     }
 
@@ -671,7 +672,7 @@ class ChatInputViewModel(
         }
 
         if (suggestion is Suggestion.EmoteSuggestion) {
-            addEmoteUsage(suggestion.emote.id)
+            addEmoteUsage(suggestion.emote)
         }
     }
 
@@ -681,9 +682,9 @@ class ChatInputViewModel(
         return true
     }
 
-    fun addEmoteUsage(emoteId: String) {
+    fun addEmoteUsage(emote: GenericEmote) {
         viewModelScope.launch {
-            emoteUsageRepository.addEmoteUsage(emoteId)
+            emoteUsageRepository.addEmoteUsage(emote)
         }
     }
 

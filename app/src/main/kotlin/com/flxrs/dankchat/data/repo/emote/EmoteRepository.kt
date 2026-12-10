@@ -167,14 +167,14 @@ class EmoteRepository(
         }
     }
 
-    fun findEmoteIdsInMessage(
+    fun findEmotesInMessage(
         message: String,
         channel: UserName,
-    ): Set<String> {
+    ): Set<GenericEmote> {
         val emoteMap = getOrBuildEmoteMap(channel, withTwitch = true)
         return buildSet {
             message.forEachWord { word, _ ->
-                emoteMap[word]?.let { add(it.id) }
+                emoteMap[word]?.let { add(it) }
             }
         }
     }
