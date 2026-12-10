@@ -36,11 +36,16 @@ internal class EmoteItemsTest {
 
     @Test
     fun `recent emotes stay in usage order`() {
-        val emotes = listOf("monkaS", "catJAM", "Okayge").map { emote(it, EmoteType.RecentUsageEmote) }
+        val emotes = listOf(
+            emote("monkaS", EmoteType.GlobalBTTVEmote),
+            emote("catJAM", EmoteType.GlobalSevenTVEmote(creator = null, baseName = null)),
+            emote("Kappa", EmoteType.GlobalTwitchEmote),
+        )
 
         val items = emotes.toRecentEmoteItems()
 
-        assertEquals(expected = listOf("monkaS", "catJAM", "Okayge"), actual = items.codes())
+        assertEquals(expected = EmoteItem.Header(title = ""), actual = items.first())
+        assertEquals(expected = listOf("monkaS", "catJAM", "Kappa"), actual = items.codes())
     }
 
     @Test

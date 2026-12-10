@@ -5,7 +5,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
 import com.flxrs.dankchat.data.UserName
-import com.flxrs.dankchat.data.twitch.emote.EmoteType
 import com.flxrs.dankchat.data.twitch.emote.GenericEmote
 import com.flxrs.dankchat.ui.chat.emotemenu.EmoteItem
 import io.github.oshai.kotlinlogging.KLogger
@@ -38,10 +37,10 @@ fun List<GenericEmote>?.toEmoteItemsWithFront(channel: UserName?): List<EmoteIte
         .flatMap { it.value }
 }
 
-// Recent emotes stay in usage order
+// Recent emotes stay in usage order, in one section without a title
 fun List<GenericEmote>.toRecentEmoteItems(): List<EmoteItem> = when {
     isEmpty() -> emptyList()
-    else -> EmoteItem.Header(EmoteType.RecentUsageEmote.title) + distinctBy(GenericEmote::id).map(EmoteItem::Emote)
+    else -> EmoteItem.Header(title = "") + distinctBy(GenericEmote::id).map(EmoteItem::Emote)
 }
 
 inline fun <V> measureTimeValue(block: () -> V): Pair<V, Long> {

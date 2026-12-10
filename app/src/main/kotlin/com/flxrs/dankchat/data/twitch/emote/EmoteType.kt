@@ -67,10 +67,6 @@ sealed interface EmoteType : Comparable<EmoteType> {
         override val title = "SevenTV"
     }
 
-    data object RecentUsageEmote : EmoteType {
-        override val title = ""
-    }
-
     override fun compareTo(other: EmoteType): Int = when {
         this is ChannelTwitchBitEmote || this is ChannelTwitchFollowerEmote -> {
             when (other) {

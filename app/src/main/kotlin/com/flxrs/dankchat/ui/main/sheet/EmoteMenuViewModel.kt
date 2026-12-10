@@ -61,9 +61,7 @@ class EmoteMenuViewModel(
                 val sortedEmotes = emotes.sorted
                 val availableRecents =
                     recentEmotes.mapNotNull { usage ->
-                        sortedEmotes
-                            .firstOrNull { it.id == usage.emoteId }
-                            ?.copy(emoteType = EmoteType.RecentUsageEmote)
+                        sortedEmotes.firstOrNull { it.id == usage.emoteId }
                     }
 
                 val groupedByType =
