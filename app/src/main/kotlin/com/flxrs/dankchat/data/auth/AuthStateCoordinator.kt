@@ -86,6 +86,7 @@ class AuthStateCoordinator(
                     when {
                         settings.isLoggedIn -> {
                             if (accountChanged) {
+                                channelDataCoordinator.cancelUserEmoteLoads()
                                 emoteRepository.clearTwitchEmotes()
                                 clearUserData()
                             }
@@ -101,6 +102,7 @@ class AuthStateCoordinator(
 
                         else -> {
                             channelDataCoordinator.restartGlobalLoadingIfActive()
+                            channelDataCoordinator.cancelUserEmoteLoads()
                             emoteRepository.clearTwitchEmotes()
                             clearUserData()
                             chatConnector.closeAndReconnect(chatChannelProvider.channels.value.orEmpty())

@@ -49,6 +49,8 @@ class ChannelDataCoordinator(
     @Volatile
     private var globalLoadJob: Job? = null
 
+    private val userEmoteLoads = ConcurrentHashMap.newKeySet<Job>()
+
     // Track loading state per channel
     private val channelStates = ConcurrentHashMap<UserName, MutableStateFlow<ChannelLoadingState>>()
 
@@ -261,17 +263,26 @@ class ChannelDataCoordinator(
         }
     }
 
+    // A load that keeps running would store the emotes of the account that was logged out
+    suspend fun cancelUserEmoteLoads() {
+        userEmoteLoads.toList().forEach { it.cancelAndJoin() }
+    }
+
     // Returns once the first page is there, the remaining pages keep loading
     private suspend fun CoroutineScope.loadUserEmotes(userId: UserId) {
         val firstPageLoaded = CompletableDeferred<Unit>()
-        launch {
-            globalDataLoader
-                .loadUserEmotes(userId) { firstPageLoaded.complete(Unit) }
-                .onSuccess { chatMessageRepository.reparseAllEmotesAndBadges() }
-                .onFailure {
-                    firstPageLoaded.complete(Unit)
-                    publishLoadingResultAfterLoading()
-                }
+        val load =
+            launch {
+                globalDataLoader
+                    .loadUserEmotes(userId) { firstPageLoaded.complete(Unit) }
+                    .onSuccess { chatMessageRepository.reparseAllEmotesAndBadges() }
+                    .onFailure { publishLoadingResultAfterLoading() }
+            }
+        userEmoteLoads += load
+        // A load that failed or was cancelled never reports its first page
+        load.invokeOnCompletion {
+            userEmoteLoads -= load
+            firstPageLoaded.complete(Unit)
         }
         firstPageLoaded.await()
         chatMessageRepository.reparseAllEmotesAndBadges()

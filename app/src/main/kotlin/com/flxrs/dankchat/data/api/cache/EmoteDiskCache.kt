@@ -67,6 +67,14 @@ class EmoteDiskCache(
         File(cacheDir, "$key.json").delete()
     }
 
+    suspend fun deleteAll(keyPrefix: String) = withContext(dispatchersProvider.io) {
+        cacheDir
+            .listFiles()
+            .orEmpty()
+            .filter { it.name.startsWith(keyPrefix) }
+            .forEach { it.delete() }
+    }
+
     // Channel entries are never deleted with their channel, so entries that were not used for a while are dropped
     private fun deleteUnusedFiles() {
         val threshold = System.currentTimeMillis() - MAX_UNUSED_AGE.inWholeMilliseconds

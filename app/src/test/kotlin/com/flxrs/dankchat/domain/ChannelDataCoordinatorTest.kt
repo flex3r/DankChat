@@ -39,6 +39,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -176,6 +177,44 @@ internal class ChannelDataCoordinatorTest {
 
         laterPages.complete(Unit)
         assertEquals(GlobalLoadingState.Failed(failures = setOf(failure)), coordinator.globalLoadingState.value)
+    }
+
+    @Test
+    fun `cancelling user emote loads stops a running reload`() = runTest(testDispatcher) {
+        val userId = UserId("1")
+        val laterPages = CompletableDeferred<Unit>()
+        var finished = false
+        every { authDataStore.userIdString } returns userId
+        coEvery { globalDataLoader.loadUserEmotes(userId, any()) } coAnswers {
+            secondArg<(() -> Unit)?>()?.invoke()
+            laterPages.await()
+            finished = true
+            Result.success(Unit)
+        }
+
+        coordinator.reloadUserEmotes()
+        coordinator.cancelUserEmoteLoads()
+        laterPages.complete(Unit)
+
+        assertFalse(finished)
+    }
+
+    @Test
+    fun `retry finishes when its user emote load is cancelled before the first page`() = runTest(testDispatcher) {
+        val userId = UserId("1")
+        val firstPage = CompletableDeferred<Unit>()
+        val failure = DataLoadingFailure(DataLoadingStep.TwitchEmotes, RuntimeException("timeout"))
+        every { authDataStore.userIdString } returns userId
+        coEvery { globalDataLoader.loadUserEmotes(userId, any()) } coAnswers {
+            firstPage.await()
+            Result.success(Unit)
+        }
+
+        coordinator.retryDataLoading(GlobalLoadingState.Failed(failures = setOf(failure)))
+        assertEquals(GlobalLoadingState.Loading, coordinator.globalLoadingState.value)
+
+        coordinator.cancelUserEmoteLoads()
+        assertEquals(GlobalLoadingState.Loaded, coordinator.globalLoadingState.value)
     }
 
     @Test

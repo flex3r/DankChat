@@ -3,8 +3,11 @@ package com.flxrs.dankchat.data.auth
 import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.repo.chat.ChatChannelProvider
 import com.flxrs.dankchat.data.repo.chat.ChatConnector
+import com.flxrs.dankchat.data.repo.emote.EmoteRepository
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.di.DispatchersProvider
+import com.flxrs.dankchat.domain.ChannelDataCoordinator
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -33,6 +36,8 @@ internal class AuthStateCoordinatorTest {
     private val authDataStore: AuthDataStore = mockk { every { currentSettings } returns readableSettings }
     private val chatChannelProvider: ChatChannelProvider = mockk { every { channels } returns MutableStateFlow<ImmutableList<UserName>?>(this@AuthStateCoordinatorTest.channels) }
     private val chatConnector: ChatConnector = mockk(relaxed = true)
+    private val channelDataCoordinator: ChannelDataCoordinator = mockk(relaxed = true)
+    private val emoteRepository: EmoteRepository = mockk(relaxed = true)
 
     @Test
     fun `startup login state does not reconnect`() {
@@ -61,12 +66,38 @@ internal class AuthStateCoordinatorTest {
         verify(exactly = 1) { chatConnector.closeAndReconnect(channels) }
     }
 
+    @Test
+    fun `logout stops running user emote loads before the twitch emotes are cleared`() {
+        readableSettings.value = LOGGED_IN
+        createCoordinator()
+
+        readableSettings.value = AuthSettings()
+
+        coVerifyOrder {
+            channelDataCoordinator.cancelUserEmoteLoads()
+            emoteRepository.clearTwitchEmotes()
+        }
+    }
+
+    @Test
+    fun `login with another account stops running user emote loads before the twitch emotes are cleared`() {
+        readableSettings.value = LOGGED_IN
+        createCoordinator()
+
+        readableSettings.value = LOGGED_IN.copy(oAuthKey = "oauth:other", userName = "nymn", userId = "2")
+
+        coVerifyOrder {
+            channelDataCoordinator.cancelUserEmoteLoads()
+            emoteRepository.clearTwitchEmotes()
+        }
+    }
+
     private fun createCoordinator() = AuthStateCoordinator(
         authDataStore = authDataStore,
         chatChannelProvider = chatChannelProvider,
         chatConnector = chatConnector,
-        channelDataCoordinator = mockk(relaxed = true),
-        emoteRepository = mockk(relaxed = true),
+        channelDataCoordinator = channelDataCoordinator,
+        emoteRepository = emoteRepository,
         authApiClient = mockk(),
         ignoresRepository = mockk(relaxed = true),
         userStateRepository = mockk(relaxed = true),
