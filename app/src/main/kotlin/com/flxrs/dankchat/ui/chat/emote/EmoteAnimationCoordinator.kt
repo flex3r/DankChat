@@ -31,6 +31,7 @@ private const val EMOTE_CACHE_SIZE_KIB = 64 * 1024
 private const val EMOTE_CACHE_MAX_ENTRIES = 512
 private const val LAYER_CACHE_SIZE_KIB = 32 * 1024
 private const val LAYER_CACHE_MAX_ENTRIES = 256
+private const val TRIMMED_CACHE_DIVISOR = 8
 private const val ANIMATED_DRAWABLE_BUFFER_COUNT = 4L
 private const val BYTES_PER_PIXEL = 4L
 private const val BYTES_PER_KIB = 1024L
@@ -232,6 +233,18 @@ class EmoteAnimationCoordinator(
         drawable: Drawable,
     ) {
         layerCache.put(cacheKey, drawable)
+    }
+
+    // Keeps the most recently used drawables, which include the ones on screen. Dimensions stay,
+    // rows of trimmed emotes keep their size until the drawable is loaded again.
+    fun trimCaches() {
+        emoteCache.trimToSize(emoteCache.maxSize() / TRIMMED_CACHE_DIVISOR)
+        layerCache.trimToSize(layerCache.maxSize() / TRIMMED_CACHE_DIVISOR)
+    }
+
+    fun clearCaches() {
+        emoteCache.evictAll()
+        layerCache.evictAll()
     }
 }
 

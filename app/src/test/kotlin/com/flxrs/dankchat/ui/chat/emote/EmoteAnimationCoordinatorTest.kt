@@ -24,6 +24,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertSame
 
 @RunWith(RobolectricTestRunner::class)
@@ -121,6 +123,64 @@ class EmoteAnimationCoordinatorTest {
         coordinator.loadShared(WATCHED_KEY) { ColorDrawable(Color.RED).also { loads++ } }
 
         assertEquals(2, loads)
+    }
+
+    @Test
+    fun `trimming keeps the most recently used eighth of each cache`() {
+        repeat(100) { coordinator.putInCache("emote$it", ColorDrawable(Color.RED)) }
+        repeat(100) { coordinator.putLayerInCache("layer$it", ColorDrawable(Color.RED)) }
+
+        coordinator.trimCaches()
+
+        // Small drawables are charged 128 KiB each, an eighth of 64 MiB and 32 MiB holds 64 and 32 of them
+        assertEquals((36..99).toList(), (0 until 100).filter { coordinator.getCached("emote$it") != null })
+        assertEquals((68..99).toList(), (0 until 100).filter { coordinator.getLayerCached("layer$it") != null })
+    }
+
+    @Test
+    fun `a drawable used again before trimming is kept`() {
+        repeat(100) { coordinator.putInCache("emote$it", ColorDrawable(Color.RED)) }
+        coordinator.getCached("emote0")
+
+        coordinator.trimCaches()
+
+        assertNotNull(coordinator.getCached("emote0"))
+        assertNull(coordinator.getCached("emote36"))
+    }
+
+    @Test
+    fun `a trimmed cache fills up to its full size again`() {
+        repeat(100) { coordinator.putInCache("emote$it", ColorDrawable(Color.RED)) }
+        coordinator.trimCaches()
+
+        repeat(600) { coordinator.putInCache("later$it", ColorDrawable(Color.RED)) }
+
+        // The limit of 512 entries still applies, not the 64 the trim left
+        val cached = (0 until 100).count { coordinator.getCached("emote$it") != null } + (0 until 600).count { coordinator.getCached("later$it") != null }
+        assertEquals(512, cached)
+    }
+
+    @Test
+    fun `clearing removes every drawable`() {
+        repeat(10) { coordinator.putInCache("emote$it", ColorDrawable(Color.RED)) }
+        repeat(10) { coordinator.putLayerInCache("layer$it", ColorDrawable(Color.RED)) }
+
+        coordinator.clearCaches()
+
+        assertEquals(emptyList(), (0 until 10).filter { coordinator.getCached("emote$it") != null })
+        assertEquals(emptyList(), (0 until 10).filter { coordinator.getLayerCached("layer$it") != null })
+    }
+
+    @Test
+    fun `trimming and clearing keep the dimensions`() {
+        coordinator.putInCache(WATCHED_KEY, ColorDrawable(Color.RED))
+        coordinator.putDimensions(WATCHED_KEY, 10 to 20)
+
+        coordinator.trimCaches()
+        coordinator.clearCaches()
+
+        assertNull(coordinator.getCached(WATCHED_KEY))
+        assertEquals(10 to 20, coordinator.getDimensions(WATCHED_KEY))
     }
 
     private companion object {

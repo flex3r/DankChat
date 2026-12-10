@@ -1,6 +1,7 @@
 package com.flxrs.dankchat
 
 import android.app.Application
+import android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN
 import androidx.appcompat.app.AppCompatDelegate
 import coil3.ImageLoader
 import coil3.PlatformContext
@@ -23,6 +24,8 @@ import com.flxrs.dankchat.preferences.appearance.ThemePreference.Dark
 import com.flxrs.dankchat.preferences.appearance.ThemePreference.System
 import com.flxrs.dankchat.ui.chat.emote.BrokenDiskEntryInterceptor
 import com.flxrs.dankchat.ui.chat.emote.DiskCacheOnlyInterceptor
+import com.flxrs.dankchat.ui.chat.emote.EmoteAnimationCoordinator
+import com.flxrs.dankchat.ui.chat.messages.TwitchGifCoordinator
 import com.flxrs.dankchat.utils.tryClearEmptyFiles
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -55,6 +58,8 @@ class DankChatApplication :
     private val appearanceSettingsDataStore: AppearanceSettingsDataStore by inject()
     private val connectionCoordinator: ConnectionCoordinator by inject()
     private val batterySaverCoordinator: BatterySaverCoordinator by inject()
+    private val emoteAnimationCoordinator: EmoteAnimationCoordinator by inject()
+    private val twitchGifCoordinator: TwitchGifCoordinator by inject()
 
     override fun onCreate() {
         super.onCreate()
@@ -72,6 +77,21 @@ class DankChatApplication :
         scope.launch(dispatchersProvider.io) {
             tryClearEmptyFiles(this@DankChatApplication)
         }
+    }
+
+    // These levels are only sent once the foreground service has stopped, never on a switch to another app
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= TRIM_MEMORY_UI_HIDDEN) {
+            emoteAnimationCoordinator.trimCaches()
+            twitchGifCoordinator.trimCache()
+        }
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        emoteAnimationCoordinator.clearCaches()
+        twitchGifCoordinator.clearCache()
     }
 
     private fun setupThemeMode() {

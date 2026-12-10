@@ -12,6 +12,7 @@ import org.koin.core.annotation.Single
 
 private const val TWITCH_GIF_CACHE_SIZE_KIB = 24 * 1024
 private const val TWITCH_GIF_CACHE_MAX_ENTRIES = 24
+private const val TRIMMED_CACHE_DIVISOR = 8
 private const val ANIMATED_DRAWABLE_BUFFER_COUNT = 4L
 private const val BYTES_PER_PIXEL = 4L
 private const val BYTES_PER_KIB = 1024L
@@ -79,6 +80,15 @@ internal class TwitchGifCoordinator {
         drawable: Drawable,
     ) {
         cache.put(key, drawable)
+    }
+
+    // Keeps the most recently used drawables, which include the ones on screen
+    fun trimCache() {
+        cache.trimToSize(cache.maxSize() / TRIMMED_CACHE_DIVISOR)
+    }
+
+    fun clearCache() {
+        cache.evictAll()
     }
 
     suspend fun getOrLoad(
