@@ -9,12 +9,15 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ContentPaste
@@ -177,43 +180,45 @@ private fun BackupPreferenceItem(
             sheetState = sheetState,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-            )
-            if (note != null) {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    text = note,
+                    text = description,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
                 )
+                if (note != null) {
+                    Text(
+                        text = note,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+                    )
+                }
+                BackupActionItem(
+                    icon = Icons.Outlined.FileUpload,
+                    text = stringResource(R.string.backup_export),
+                    isEnabled = isExportEnabled,
+                    onClick = { hideAndRun(onExport) },
+                )
+                BackupActionItem(
+                    icon = Icons.Outlined.FileDownload,
+                    text = stringResource(R.string.backup_import),
+                    onClick = { hideAndRun(onImport) },
+                )
+                BackupActionItem(
+                    icon = Icons.Outlined.ContentCopy,
+                    text = stringResource(R.string.backup_copy),
+                    isEnabled = isExportEnabled,
+                    onClick = { hideAndRun(onCopy) },
+                )
+                BackupActionItem(
+                    icon = Icons.Outlined.ContentPaste,
+                    text = stringResource(R.string.backup_paste),
+                    onClick = { hideAndRun(onPaste) },
+                )
+                Spacer(Modifier.height(32.dp))
             }
-            BackupActionItem(
-                icon = Icons.Outlined.FileUpload,
-                text = stringResource(R.string.backup_export),
-                isEnabled = isExportEnabled,
-                onClick = { hideAndRun(onExport) },
-            )
-            BackupActionItem(
-                icon = Icons.Outlined.FileDownload,
-                text = stringResource(R.string.backup_import),
-                onClick = { hideAndRun(onImport) },
-            )
-            BackupActionItem(
-                icon = Icons.Outlined.ContentCopy,
-                text = stringResource(R.string.backup_copy),
-                isEnabled = isExportEnabled,
-                onClick = { hideAndRun(onCopy) },
-            )
-            BackupActionItem(
-                icon = Icons.Outlined.ContentPaste,
-                text = stringResource(R.string.backup_paste),
-                onClick = { hideAndRun(onPaste) },
-            )
-            Spacer(Modifier.height(32.dp))
         }
     }
 }

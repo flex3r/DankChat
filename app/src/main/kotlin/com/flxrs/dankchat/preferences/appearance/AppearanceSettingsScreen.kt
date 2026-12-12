@@ -583,60 +583,62 @@ private fun PaletteStyleDialog(
             sheetState = sheetState,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
-            standardStyles.forEach { style ->
-                PaletteStyleRow(
-                    style = style,
-                    isSelected = paletteStyle == style,
-                    onClick = {
-                        onChange(style)
-                        scope.launch {
-                            sheetState.hide()
-                            dismiss()
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                standardStyles.forEach { style ->
+                    PaletteStyleRow(
+                        style = style,
+                        isSelected = paletteStyle == style,
+                        onClick = {
+                            onChange(style)
+                            scope.launch {
+                                sheetState.hide()
+                                dismiss()
+                            }
+                        },
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable { showExtra = !showExtra }
+                            .padding(start = 28.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
+                ) {
+                    Icon(
+                        imageVector = if (showExtra) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = stringResource(R.string.palette_style_more),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 12.dp),
+                    )
+                }
+
+                AnimatedVisibility(visible = showExtra) {
+                    Column {
+                        extraStyles.forEach { style ->
+                            PaletteStyleRow(
+                                style = style,
+                                isSelected = paletteStyle == style,
+                                onClick = {
+                                    onChange(style)
+                                    scope.launch {
+                                        sheetState.hide()
+                                        dismiss()
+                                    }
+                                },
+                            )
                         }
-                    },
-                )
-            }
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { showExtra = !showExtra }
-                        .padding(start = 28.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
-            ) {
-                Icon(
-                    imageVector = if (showExtra) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.palette_style_more),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 12.dp),
-                )
-            }
-
-            AnimatedVisibility(visible = showExtra) {
-                Column {
-                    extraStyles.forEach { style ->
-                        PaletteStyleRow(
-                            style = style,
-                            isSelected = paletteStyle == style,
-                            onClick = {
-                                onChange(style)
-                                scope.launch {
-                                    sheetState.hide()
-                                    dismiss()
-                                }
-                            },
-                        )
                     }
                 }
-            }
 
-            Spacer(Modifier.height(32.dp))
+                Spacer(Modifier.height(32.dp))
+            }
         }
     }
 }
