@@ -1,5 +1,6 @@
 package com.flxrs.dankchat.ui.main.sheet
 
+import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.database.entity.EmoteUsageEntity
 import com.flxrs.dankchat.data.repo.chat.ChatChannelProvider
@@ -121,6 +122,30 @@ internal class EmoteMenuViewModelTest {
         val recentEmotes = recentEmotes()
 
         assertEquals(expected = listOf(okayge), actual = recentEmotes)
+    }
+
+    @Test
+    fun `channel tab shows the emote chat renders when a provider has a code more than once`() = runTest(testDispatcher) {
+        val channelEmote = emote(id = "channel", code = "pepeLaugh", type = EmoteType.ChannelBTTVEmote(DisplayName("forsen"), isShared = false))
+        val sharedEmote = emote(id = "shared", code = "pepeLaugh", type = EmoteType.ChannelBTTVEmote(DisplayName("other"), isShared = true))
+        val sevenTvEmote = emote(id = "7tv", code = "pepeLaugh", type = EmoteType.ChannelSevenTVEmote(creator = null, baseName = null))
+        every { dataRepository.getEmotes(channel) } returns
+            flowOf(Emotes(bttvChannelEmotes = listOf(channelEmote, sharedEmote), sevenTvChannelEmotes = listOf(sevenTvEmote)))
+        every { emoteUsageRepository.getRecentUsages() } returns flowOf(emptyList())
+
+        val channelEmotes = emotes(EmoteMenuTab.CHANNEL)
+
+        assertEquals(expected = listOf(sharedEmote, sevenTvEmote), actual = channelEmotes)
+    }
+
+    private suspend fun emotes(tab: EmoteMenuTab): List<GenericEmote> {
+        val viewModel = EmoteMenuViewModel(dataRepository, chatChannelProvider, emoteUsageRepository, chatSettingsDataStore, dispatchersProvider)
+        val tabItem =
+            viewModel.uiState
+                .first { state -> state.tabItems.any { it.items.isNotEmpty() } }
+                .tabItems
+                .first { it.type == tab }
+        return tabItem.items.filterIsInstance<EmoteItem.Emote>().map { it.emote }
     }
 
     private suspend fun recentEmotes(): List<GenericEmote> {
