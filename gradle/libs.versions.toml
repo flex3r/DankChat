@@ -14,7 +14,7 @@ about-libraries = "15.3.0"
 
 androidGradlePlugin = "9.5.3"
 androidDesugarLibs = "2.1.5"
-androidxActivity = "1.13.0"
+androidxActivity = "1.13.1"
 androidxBrowser = "1.10.0"
 androidxCore = "1.19.1"
 androidxEmoji2 = "1.7.0"
