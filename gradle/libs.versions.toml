@@ -2,7 +2,7 @@
 kotlin = "2.4.21"
 coroutines = "1.11.0"
 serialization = "1.13.0"
-datetime = "0.8.0-0.6.x-compat"
+datetime = "0.9.0-0.6.x-compat"
 immutable = "0.5.2"
 ktor = "3.6.2"
 coil = "3.7.0"
