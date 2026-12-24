@@ -17,7 +17,6 @@ import com.flxrs.dankchat.data.twitch.message.ModerationMessage
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.SystemMessageType
 import com.flxrs.dankchat.data.twitch.message.UserNoticeMessage
-import com.flxrs.dankchat.data.twitch.message.hasMention
 import com.flxrs.dankchat.data.twitch.message.toChatItem
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.utils.extensions.addAndLimit
@@ -159,7 +158,7 @@ class RecentMessagesHandler(
         }
         loadedChannels += channel
 
-        val mentionItems = items.filter { it.message.highlights.hasMention() }.toMentionTabItems()
+        val mentionItems = items.toMentionTabItems()
         Result(mentionItems, userSuggestions)
     }
 

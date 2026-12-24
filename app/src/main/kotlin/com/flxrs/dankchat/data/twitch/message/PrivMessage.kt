@@ -101,6 +101,10 @@ data class PrivMessage(
     }
 }
 
+// The source channel is added as well, its own copy of the message already pings
+val Message.isSharedChatDuplicate: Boolean
+    get() = this is PrivMessage && sourceChannel != null
+
 private val SUB_MSG_IDS = UserNoticeMessage.USER_NOTICE_MSG_IDS_WITH_MESSAGE - "announcement" - UserNoticeMessage.MILESTONE_MSG_IDS
 
 val PrivMessage.isSub: Boolean

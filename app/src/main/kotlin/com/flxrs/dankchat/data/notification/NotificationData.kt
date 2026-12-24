@@ -6,6 +6,7 @@ import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.twitch.message.Message
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.WhisperMessage
+import com.flxrs.dankchat.data.twitch.message.isSharedChatDuplicate
 import com.flxrs.dankchat.data.twitch.message.shouldNotify
 
 data class NotificationData(
@@ -20,7 +21,7 @@ data class NotificationData(
 )
 
 fun Message.toNotificationData(): NotificationData? {
-    if (!highlights.shouldNotify()) {
+    if (!highlights.shouldNotify() || isSharedChatDuplicate) {
         return null
     }
 

@@ -34,7 +34,6 @@ import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.SystemMessageType
 import com.flxrs.dankchat.data.twitch.message.UserNoticeMessage
 import com.flxrs.dankchat.data.twitch.message.WhisperMessage
-import com.flxrs.dankchat.data.twitch.message.hasMention
 import com.flxrs.dankchat.data.twitch.message.toDebugChatItem
 import com.flxrs.dankchat.data.twitch.pubsub.PubSubMessage
 import com.flxrs.dankchat.di.DispatchersProvider
@@ -581,11 +580,7 @@ class ChatEventProcessor(
         chatMessageRepository.addMessages(channel, items)
         chatNotificationRepository.emitMessages(items)
 
-        val mentions =
-            items
-                .filter { it.message.highlights.hasMention() }
-                .toMentionTabItems()
-
+        val mentions = items.toMentionTabItems()
         if (mentions.isNotEmpty()) {
             chatNotificationRepository.addMentions(mentions)
         }

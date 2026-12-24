@@ -14,7 +14,9 @@ import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.data.twitch.message.Highlight
 import com.flxrs.dankchat.data.twitch.message.HighlightType
+import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.WhisperMessage
+import com.flxrs.dankchat.data.twitch.message.hasMention
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
 import com.flxrs.dankchat.preferences.notifications.NotificationsSettingsDataStore
@@ -232,6 +234,24 @@ internal class HighlightsRepositoryTest {
 
         assertEquals(listOf(regex, otherUser), blacklistedUsers.value)
     }
+
+    @Test
+    fun `shared chat message is highlighted when its source channel is added`() = runTest(testDispatcher) {
+        messageHighlightDao.seed(highlightEntity(id = 1, type = MessageHighlightEntityType.Custom, pattern = "dank"))
+
+        val result = createRepository().calculateHighlightState(privMessage(sourceChannel = "source".toUserName()))
+
+        assertTrue(result.highlights.hasMention())
+    }
+
+    private fun privMessage(sourceChannel: UserName?) = PrivMessage(
+        channel = "channel".toUserName(),
+        sourceChannel = sourceChannel,
+        name = "sender".toUserName(),
+        displayName = "Sender".toDisplayName(),
+        message = "dank message",
+        tags = emptyMap(),
+    )
 
     private fun whisperMessage() = WhisperMessage(
         userId = "sender-id".toUserId(),
