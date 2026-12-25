@@ -4,6 +4,7 @@ import com.flxrs.dankchat.data.chat.ChatItem
 import com.flxrs.dankchat.data.twitch.message.ModerationMessage
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.UserNoticeMessage
+import com.flxrs.dankchat.ui.chat.messages.common.findLinks
 
 object ChatItemFilter {
     private val URL_REGEX = Regex("https?://\\S+", RegexOption.IGNORE_CASE)
@@ -69,9 +70,12 @@ object ChatItemFilter {
     }
 
     private fun matchLink(item: ChatItem): Boolean = when (val message = item.message) {
-        is PrivMessage -> URL_REGEX.containsMatchIn(message.message)
+        is PrivMessage -> message.message.hasLink()
         else -> false
     }
+
+    // Searching for links without a scheme is expensive, most messages are ruled out by the missing dot
+    private fun String.hasLink(): Boolean = URL_REGEX.containsMatchIn(this) || ('.' in this && findLinks(this).isNotEmpty())
 
     private fun matchEmote(
         item: ChatItem,
