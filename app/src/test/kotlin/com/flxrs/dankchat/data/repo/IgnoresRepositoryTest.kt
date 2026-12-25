@@ -9,6 +9,7 @@ import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
+import com.flxrs.dankchat.data.twitch.message.WhisperMessage
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
 import io.mockk.coEvery
@@ -24,6 +25,7 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -231,6 +233,62 @@ internal class IgnoresRepositoryTest {
                 .position,
         )
     }
+
+    @Test
+    fun `every matching replacement is applied`() = runTest(testDispatcher) {
+        messageIgnoreDao.seed(
+            ignoreEntity(id = 1, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad", replacement = "b"),
+            ignoreEntity(id = 2, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "worse", replacement = "w"),
+        )
+        val repository = createRepository()
+        val message = gifPrivMessage(source = "bad worse [GIF]", gifs = "10-14|gif|https://example.com/a.gif")
+
+        val filtered = assertIs<PrivMessage>(repository.applyIgnores(message))
+
+        assertEquals("b w [GIF]", filtered.message)
+        assertEquals(
+            4..8,
+            filtered.emoteData.gifsWithPositions
+                .single()
+                .position,
+        )
+    }
+
+    @Test
+    fun `blocking entry hides a message that an earlier entry would replace`() = runTest(testDispatcher) {
+        messageIgnoreDao.seed(
+            ignoreEntity(id = 1, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad", replacement = "worse"),
+            ignoreEntity(id = 2, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad worse", replacement = null),
+        )
+        val repository = createRepository()
+
+        assertNull(repository.applyIgnores(gifPrivMessage(source = "bad worse", gifs = "")))
+    }
+
+    @Test
+    fun `whispers get every replacement and are hidden by a blocking entry`() = runTest(testDispatcher) {
+        messageIgnoreDao.seed(
+            ignoreEntity(id = 1, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad", replacement = "b"),
+            ignoreEntity(id = 2, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "worse", replacement = "w"),
+            ignoreEntity(id = 3, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "worst", replacement = null),
+        )
+        val repository = createRepository()
+
+        assertEquals("b w", assertIs<WhisperMessage>(repository.applyIgnores(whisper("bad worse"))).message)
+        assertNull(repository.applyIgnores(whisper("bad worst")))
+    }
+
+    private fun whisper(message: String) = WhisperMessage(
+        userId = "1".toUserId(),
+        name = "forsen".toUserName(),
+        displayName = "forsen".toDisplayName(),
+        recipientId = "2".toUserId(),
+        recipientName = "nymn".toUserName(),
+        recipientDisplayName = "nymn".toDisplayName(),
+        message = message,
+        rawEmotes = "",
+        rawBadges = "",
+    )
 
     private fun gifPrivMessage(
         source: String,
