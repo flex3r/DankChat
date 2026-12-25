@@ -67,6 +67,12 @@ object DateTimeUtils {
         return seconds
     }
 
+    // A plain number counts as minutes
+    fun durationToMinutes(duration: String): Int? = when {
+        duration.all { it.isDigit() } -> duration.toIntOrNull()
+        else -> durationToSeconds(duration)?.let { it / 60 }
+    }
+
     private fun secondsMultiplierForUnit(char: Char): Int? = when (char) {
         's' -> 1
         'm' -> 60

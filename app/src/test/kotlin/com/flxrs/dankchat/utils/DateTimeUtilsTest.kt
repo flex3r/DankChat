@@ -96,6 +96,25 @@ internal class DateTimeUtilsTest {
     }
 
     @Test
+    fun `plain number counts as minutes`() {
+        assertEquals(expected = 10, actual = DateTimeUtils.durationToMinutes("10"))
+        assertEquals(expected = 0, actual = DateTimeUtils.durationToMinutes("0"))
+    }
+
+    @Test
+    fun `units are converted to minutes`() {
+        assertEquals(expected = 10, actual = DateTimeUtils.durationToMinutes("10m"))
+        assertEquals(expected = 43200, actual = DateTimeUtils.durationToMinutes("30d"))
+    }
+
+    @Test
+    fun `invalid input has no minutes`() {
+        assertNull(DateTimeUtils.durationToMinutes(""))
+        assertNull(DateTimeUtils.durationToMinutes("-5"))
+        assertNull(DateTimeUtils.durationToMinutes("99999999999"))
+    }
+
+    @Test
     fun `parses combination of units correctly`() {
         val result = DateTimeUtils.durationToSeconds("3s1h4d5m")
         assertEquals(expected = 349503, actual = result)

@@ -4,6 +4,7 @@ import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.api.helix.HelixApiClient
 import com.flxrs.dankchat.data.api.helix.dto.BanRequestDataDto
 import com.flxrs.dankchat.data.api.helix.dto.BanRequestDto
+import com.flxrs.dankchat.data.api.helix.dto.ChatSettingsRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.ModifyChannelRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.StreamCategoryDto
 import com.flxrs.dankchat.data.api.helix.dto.UserDto
@@ -163,6 +164,19 @@ internal class TwitchCommandRepositoryTest {
         )
 
         assertEquals(CommandResult.AcceptedTwitchCommand(TwitchCommand.Ban), result)
+    }
+
+    @Test
+    fun `followers takes a number without unit as minutes`() = runTest {
+        val request = ChatSettingsRequestDto(followerMode = true, followerModeDuration = 10)
+        coEvery { helixApiClient.patchChatSettings("channel-id".toUserId(), "current-user".toUserId(), request) } returns Result.success(mockk())
+
+        val result = repository.handleTwitchCommand(
+            TwitchCommand.Followers,
+            context(trigger = "/followers", args = listOf("10")),
+        )
+
+        assertEquals(CommandResult.AcceptedTwitchCommand(TwitchCommand.Followers), result)
     }
 
     private fun context(

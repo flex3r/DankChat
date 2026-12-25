@@ -681,8 +681,7 @@ class TwitchCommandRepository(
         val durationArg = args.joinToString(separator = " ").ifBlank { null }
         val duration =
             durationArg?.let {
-                val seconds = DateTimeUtils.durationToSeconds(it) ?: return CommandResult.AcceptedTwitchCommand(command, response = usage)
-                seconds / 60
+                DateTimeUtils.durationToMinutes(it) ?: return CommandResult.AcceptedTwitchCommand(command, response = usage)
             }
 
         if (duration != null && duration == context.roomState.followerModeDuration) {
