@@ -237,13 +237,15 @@ class MessageHistoryViewModel(
                 lastSpaceIndex >= 0 -> currentText.substring(0, lastSpaceIndex + 1)
                 else -> ""
             }
+        // Suggestions match without the negation, so it has to be carried over
+        val negation = currentText.substring(prefix.length).takeWhile { it == '-' || it == '!' }
         val keyword = suggestion.toString()
         val suffix =
             when {
                 keyword.endsWith(':') -> ""
                 else -> " "
             }
-        val newText = prefix + keyword + suffix
+        val newText = prefix + negation + keyword + suffix
         searchFieldState.edit {
             replace(0, length, newText)
             selection = TextRange(newText.length)
