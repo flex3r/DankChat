@@ -235,6 +235,36 @@ internal class IgnoresRepositoryTest {
     }
 
     @Test
+    fun `emoji before a replacement does not affect gif positions`() = runTest(testDispatcher) {
+        messageIgnoreDao.seed(ignoreEntity(id = 1, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad", replacement = "ok"))
+        val repository = createRepository()
+        val message = gifPrivMessage(source = "😂😂 bad [GIF]", gifs = "7-11|gif|https://example.com/a.gif")
+
+        val filtered = assertIs<PrivMessage>(repository.applyIgnores(message))
+
+        assertEquals("😂😂 ok [GIF]", filtered.message)
+        assertEquals(
+            listOf(6..10),
+            filtered.emoteData.gifsWithPositions.map { it.position },
+        )
+    }
+
+    @Test
+    fun `emoji in a replacement counts as one position`() = runTest(testDispatcher) {
+        messageIgnoreDao.seed(ignoreEntity(id = 1, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad", replacement = "😂"))
+        val repository = createRepository()
+        val message = gifPrivMessage(source = "bad [GIF]", gifs = "4-8|gif|https://example.com/a.gif")
+
+        val filtered = assertIs<PrivMessage>(repository.applyIgnores(message))
+
+        assertEquals("😂 [GIF]", filtered.message)
+        assertEquals(
+            listOf(2..6),
+            filtered.emoteData.gifsWithPositions.map { it.position },
+        )
+    }
+
+    @Test
     fun `every matching replacement is applied`() = runTest(testDispatcher) {
         messageIgnoreDao.seed(
             ignoreEntity(id = 1, enabled = true, type = MessageIgnoreEntityType.Custom, pattern = "bad", replacement = "b"),

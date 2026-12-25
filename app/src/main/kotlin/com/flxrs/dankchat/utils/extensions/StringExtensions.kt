@@ -150,6 +150,12 @@ fun String.codePointSlice(
     }.getOrNull()
 }
 
+/** Converts [range], measured in UTF-16 units, to the Unicode code points that Twitch uses for positions. */
+fun String.toCodePointRange(range: IntRange): IntRange {
+    val start = codePointCount(0, range.first)
+    return start..<start + codePointCount(range.first, range.last + 1)
+}
+
 val String.withoutOAuthPrefix: String
     get() = removePrefix("oauth:")
 

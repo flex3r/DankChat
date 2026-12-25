@@ -22,6 +22,7 @@ import com.flxrs.dankchat.data.twitch.message.isReward
 import com.flxrs.dankchat.data.twitch.message.isSub
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
+import com.flxrs.dankchat.utils.extensions.toCodePointRange
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -327,6 +328,7 @@ class IgnoresRepository(
         return false
     }
 
+    // Lengths and ranges are measured in code points, like the emote and GIF positions they are compared with
     private data class ReplacementResult(
         val filtered: String,
         val replacementLength: Int,
@@ -340,14 +342,14 @@ class IgnoresRepository(
     private fun MessageIgnoreEntity.replaceMatches(message: String): ReplacementResult? {
         val regex = regex ?: return null
         val escapedReplacement = escapedReplacement ?: return null
-        val matchedRanges = regex.findAll(message).map(MatchResult::range).toList()
+        val matchedRanges = regex.findAll(message).map { message.toCodePointRange(it.range) }.toList()
         if (matchedRanges.isEmpty()) {
             return null
         }
 
         return ReplacementResult(
             filtered = message.replace(regex, escapedReplacement),
-            replacementLength = replacement.orEmpty().length,
+            replacementLength = replacement.orEmpty().let { it.codePointCount(0, it.length) },
             matchedRanges = matchedRanges,
         )
     }
