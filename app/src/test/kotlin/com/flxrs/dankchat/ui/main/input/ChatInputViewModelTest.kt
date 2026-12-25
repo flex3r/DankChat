@@ -2,6 +2,7 @@ package com.flxrs.dankchat.ui.main.input
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.SavedStateHandle
 import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.UserId
@@ -205,6 +206,39 @@ internal class ChatInputViewModelTest {
         coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any()) }
     }
 
+    @Test
+    fun `backspace deletes the word before the cursor`() {
+        val viewModel = createViewModel()
+        viewModel.type("one two three")
+        viewModel.select(TextRange(8))
+
+        viewModel.deleteSelectionOrPreviousWord()
+
+        assertEquals(expected = "one three", actual = viewModel.textFieldState.text.toString())
+        assertEquals(expected = TextRange(4), actual = viewModel.textFieldState.selection)
+    }
+
+    @Test
+    fun `backspace deletes the last word when the cursor is at the end`() {
+        val viewModel = createViewModel()
+        viewModel.type("one two ")
+
+        viewModel.deleteSelectionOrPreviousWord()
+
+        assertEquals(expected = "one ", actual = viewModel.textFieldState.text.toString())
+    }
+
+    @Test
+    fun `backspace deletes only the selection`() {
+        val viewModel = createViewModel()
+        viewModel.type("one two three")
+        viewModel.select(TextRange(5, 7))
+
+        viewModel.deleteSelectionOrPreviousWord()
+
+        assertEquals(expected = "one t three", actual = viewModel.textFieldState.text.toString())
+    }
+
     private fun createViewModel(): ChatInputViewModel {
         val viewModel =
             ChatInputViewModel(
@@ -234,6 +268,10 @@ internal class ChatInputViewModelTest {
     private fun ChatInputViewModel.type(text: String) {
         textFieldState.setTextAndPlaceCursorAtEnd(text)
         Snapshot.sendApplyNotifications()
+    }
+
+    private fun ChatInputViewModel.select(range: TextRange) {
+        textFieldState.edit { selection = range }
     }
 
     private companion object {

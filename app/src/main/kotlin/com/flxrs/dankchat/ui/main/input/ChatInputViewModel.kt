@@ -644,17 +644,17 @@ class ChatInputViewModel(
         insertText("$prefix$code$suffix")
     }
 
-    fun deleteLastWord() {
+    fun deleteSelectionOrPreviousWord() {
         val text = textFieldState.text
-        if (text.isEmpty()) return
-        var end = text.length
-        // Skip trailing spaces
-        while (end > 0 && text[end - 1] == ' ') end--
-        // Find start of word
-        var start = end
-        while (start > 0 && text[start - 1] != ' ') start--
+        val selection = textFieldState.selection
+        var start = selection.min
+        if (selection.collapsed) {
+            while (start > 0 && text[start - 1] == ' ') start--
+            while (start > 0 && text[start - 1] != ' ') start--
+        }
         textFieldState.edit {
-            replace(start, length, "")
+            replace(start, selection.max, "")
+            placeCursorBeforeCharAt(start)
         }
     }
 
