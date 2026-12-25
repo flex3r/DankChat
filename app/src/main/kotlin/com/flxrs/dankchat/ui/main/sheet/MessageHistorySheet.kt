@@ -53,7 +53,6 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -105,8 +104,6 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun MessageHistorySheet(
     viewModel: MessageHistoryViewModel,
-    initialFilter: String,
-    openId: Long,
     scrollStateFor: (HistoryChannel) -> ChatScrollState,
     onDismiss: () -> Unit,
     backEnabled: Boolean,
@@ -114,10 +111,6 @@ fun MessageHistorySheet(
     val emoteInfoViewModel: EmoteInfoViewModel = koinViewModel()
     val userPopupViewModel: UserPopupViewModel = koinViewModel()
     val messageOptionsViewModel: MessageOptionsViewModel = koinViewModel()
-
-    SideEffect(openId) {
-        viewModel.setInitialQuery(openId, initialFilter)
-    }
 
     val displaySettings by viewModel.chatDisplaySettings.collectAsStateWithLifecycle()
     val messages by viewModel.historyUiStates.collectAsStateWithLifecycle(initialValue = persistentListOf())

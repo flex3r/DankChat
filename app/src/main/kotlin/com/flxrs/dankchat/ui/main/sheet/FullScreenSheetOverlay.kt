@@ -118,13 +118,11 @@ private fun HistorySheetContent(
         koinViewModel(
             parameters = { parametersOf(historyChannel) },
         )
-    SideEffect(historyChannel) {
-        viewModel.selectChannel(historyChannel)
+    SideEffect(openId) {
+        viewModel.open(openId, historyChannel, initialFilter)
     }
     MessageHistorySheet(
         viewModel = viewModel,
-        initialFilter = initialFilter,
-        openId = openId,
         scrollStateFor = scrollStateFor,
         onDismiss = onDismiss,
         backEnabled = backEnabled,

@@ -202,14 +202,17 @@ class MessageHistoryViewModel(
             SearchFilterSuggestions.filter(query, users = userSet, badgeNames = badges).toImmutableList()
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), persistentListOf())
 
-    fun setInitialQuery(
+    // Runs again when the sheet is recreated while open, which must not reset what the user picked since
+    fun open(
         openId: Long,
+        channel: HistoryChannel,
         query: String,
     ) {
         if (openId == appliedOpenId) {
             return
         }
         appliedOpenId = openId
+        selectChannel(channel)
 
         if (query.isNotEmpty()) {
             val normalizedQuery = if (query.endsWith(' ')) query else "$query "
