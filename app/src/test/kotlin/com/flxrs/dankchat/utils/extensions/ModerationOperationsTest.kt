@@ -1,15 +1,21 @@
 package com.flxrs.dankchat.utils.extensions
 
 import com.flxrs.dankchat.data.DisplayName
+import com.flxrs.dankchat.data.UserId
 import com.flxrs.dankchat.data.UserName
+import com.flxrs.dankchat.data.api.eventapi.dto.messages.notification.ChannelModerateAction
+import com.flxrs.dankchat.data.api.eventapi.dto.messages.notification.ChannelModerateDto
+import com.flxrs.dankchat.data.api.eventapi.dto.messages.notification.TimeoutMetadata
 import com.flxrs.dankchat.data.chat.ChatImportance
 import com.flxrs.dankchat.data.chat.ChatItem
+import com.flxrs.dankchat.data.irc.IrcMessage
 import com.flxrs.dankchat.data.twitch.message.ModerationMessage
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.utils.TextResource
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
+import kotlin.time.Instant
 
 internal class ModerationOperationsTest {
     private val forsen = UserName("forsen")
@@ -105,6 +111,74 @@ internal class ModerationOperationsTest {
         val result = items.replaceWithTimeout(eventSub, scrollBackLength = 500, onMessageRemoved = {})
 
         assertEquals(listOf("1", "eventsub"), result.map { it.message.id })
+    }
+
+    @Test
+    fun `two timeouts are counted twice in every order of their reports`() {
+        val irc = listOf(irc(target = "target", timestamp = 1_000), irc(target = "target", timestamp = 1_010))
+        val eventSub = listOf(eventSub(ChannelModerateAction.Timeout, timestamp = 1_050), eventSub(ChannelModerateAction.Timeout, timestamp = 1_060))
+
+        val orders =
+            listOf(
+                listOf(irc[0], eventSub[0], irc[1], eventSub[1]),
+                listOf(irc[0], irc[1], eventSub[0], eventSub[1]),
+                listOf(eventSub[0], irc[0], eventSub[1], irc[1]),
+                listOf(eventSub[0], eventSub[1], irc[0], irc[1]),
+                irc,
+                eventSub,
+            )
+
+        orders.forEach { order ->
+            assertEquals(listOf(2), applied(*order.toTypedArray()).map { (it.message as ModerationMessage).stackCount })
+        }
+    }
+
+    @Test
+    fun `shared chat timeouts are counted from the first one`() {
+        val timeouts = List(size = 3) { eventSub(ChannelModerateAction.SharedChatTimeout, timestamp = 1_000L + it) }
+
+        assertEquals(listOf(3), applied(*timeouts.toTypedArray()).map { (it.message as ModerationMessage).stackCount })
+    }
+
+    private fun applied(vararg messages: ModerationMessage): List<ChatItem> = messages.fold(emptyList()) { items, message -> items.apply(message) }
+
+    private fun List<ChatItem>.apply(message: ModerationMessage): List<ChatItem> = replaceOrAddModerationMessage(message, scrollBackLength = 500, onMessageRemoved = {})
+
+    private fun irc(
+        target: String?,
+        timestamp: Long,
+    ): ModerationMessage {
+        val duration = target?.let { ";ban-duration=600" }.orEmpty()
+        val targetParam = target?.let { " :$it" }.orEmpty()
+        return ModerationMessage.parseClearChat(IrcMessage.parse("@room-id=1;tmi-sent-ts=$timestamp$duration :tmi.twitch.tv CLEARCHAT #forsen$targetParam"))
+    }
+
+    private fun eventSub(
+        action: ChannelModerateAction,
+        timestamp: Long,
+    ): ModerationMessage {
+        val timeout =
+            TimeoutMetadata(
+                userId = UserId("9"),
+                userLogin = UserName("target"),
+                userName = DisplayName("target"),
+                reason = null,
+                expiresAt = Instant.fromEpochMilliseconds(timestamp + 600_000),
+            )
+        val dto =
+            ChannelModerateDto(
+                broadcasterUserId = UserId("1"),
+                broadcasterUserLogin = forsen,
+                broadcasterUserName = DisplayName("forsen"),
+                sourceBroadcasterUserName = DisplayName("nymn"),
+                moderatorUserId = UserId("2"),
+                moderatorUserLogin = UserName("mod"),
+                moderatorUserName = DisplayName("mod"),
+                action = action,
+                timeout = timeout.takeIf { action == ChannelModerateAction.Timeout },
+                sharedChatTimeout = timeout.takeIf { action == ChannelModerateAction.SharedChatTimeout },
+            )
+        return ModerationMessage.parseModerationAction(id = "eventsub-$timestamp", timestamp = Instant.fromEpochMilliseconds(timestamp), channel = forsen, data = dto)
     }
 
     private fun item(

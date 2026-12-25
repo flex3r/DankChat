@@ -30,8 +30,12 @@ data class ModerationMessage(
     val targetMsgId: String? = null,
     val reason: String? = null,
     val fromEventSource: Boolean = false,
-    val stackCount: Int = 0,
+    // IRC and EventSub report the same timeouts, so each source is counted on its own
+    val ircStackCount: Int = 0,
+    val eventStackCount: Int = 0,
 ) : Message {
+    val stackCount: Int = maxOf(ircStackCount, eventStackCount)
+
     sealed interface Action {
         fun isSameType(other: Action): Boolean = when (this) {
             is Timeout -> other is Timeout
@@ -427,7 +431,7 @@ data class ModerationMessage(
                 action = action,
                 targetUserDisplay = target?.toDisplayName(),
                 targetUser = target?.toUserName(),
-                stackCount = if (target != null && action is Action.Timeout) 1 else 0,
+                ircStackCount = if (target != null && action is Action.Timeout) 1 else 0,
                 fromEventSource = false,
             )
         }
@@ -475,7 +479,7 @@ data class ModerationMessage(
                 targetUserDisplay = targetUser?.toDisplayName(),
                 targetMsgId = targetMsgId,
                 reason = reason,
-                stackCount = if (data.targetUserName != null && action is Action.Timeout) 1 else 0,
+                eventStackCount = if (data.targetUserName != null && action is Action.Timeout) 1 else 0,
                 fromEventSource = true,
             )
         }
@@ -503,6 +507,7 @@ data class ModerationMessage(
                 targetUserDisplay = userPair?.second,
                 targetMsgId = targetMsgId,
                 reason = reason,
+                eventStackCount = if (userPair != null && (action is Action.Timeout || action is Action.SharedTimeout)) 1 else 0,
                 fromEventSource = true,
             )
         }

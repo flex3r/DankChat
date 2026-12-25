@@ -64,7 +64,7 @@ internal class ModerationMessageSpansTest {
                 creatorUserDisplay = DisplayName("flex3rs"),
                 targetUser = UserName("seconds"),
                 targetUserDisplay = DisplayName("seconds"),
-                stackCount = 2,
+                ircStackCount = 2,
             )
 
         val resolved = moderationUi(timeout, arguments = persistentListOf(duration)).resolveWithSpans(resources)
