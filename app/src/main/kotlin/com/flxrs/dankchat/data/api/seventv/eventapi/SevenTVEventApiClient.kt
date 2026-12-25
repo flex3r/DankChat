@@ -39,7 +39,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -99,8 +98,8 @@ class SevenTVEventApiClient(
                         else -> close()
                     }
                     if (enabled) {
+                        // With a debounce the delay could still run out and close the connection after the app returned
                         appLifecycleListener.appState
-                            .debounce(FLOW_DEBOUNCE)
                             .collectLatest { state ->
                                 if (state == Background) {
                                     val batterySettings = batterySettingsDataStore.settings.first()
@@ -375,6 +374,5 @@ class SevenTVEventApiClient(
         private const val MAX_JITTER = 250L
         private val RECONNECT_BASE_DELAY = 1.seconds
         private const val RECONNECT_MAX_BACKOFF_STEPS = 6
-        private val FLOW_DEBOUNCE = 2.seconds
     }
 }

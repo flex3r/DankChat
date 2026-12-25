@@ -55,6 +55,21 @@ internal class SevenTVEventApiClientTest {
     }
 
     @Test
+    fun `background delay does not close the connection after the app returned`() = runBlocking {
+        connect()
+        chatSettings.value = ChatSettings(sevenTVLiveEmoteUpdates = true)
+        awaitConnected()
+
+        appState.value = AppLifecycle.Background
+        delay(BACKGROUND_DELAY + 1.seconds)
+        appState.value = AppLifecycle.Foreground
+        client.reconnectIfNecessary()
+        delay(BACKGROUND_DELAY + 2.seconds)
+
+        assertTrue(client.status().connected)
+    }
+
+    @Test
     fun `connection that is closed while subscriptions are sent is reconnected`() = runBlocking {
         connect { connectionNumber -> connectionNumber < LAST_CONNECTION }
         repeat(SUBSCRIPTIONS) { client.subscribeEmoteSet("set-$it") }
