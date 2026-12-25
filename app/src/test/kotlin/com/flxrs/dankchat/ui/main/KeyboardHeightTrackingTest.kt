@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.ui.main
 
-import com.flxrs.dankchat.data.repo.chat.UserStateRepository
 import com.flxrs.dankchat.data.state.GlobalLoadingState
 import com.flxrs.dankchat.domain.ChannelDataCoordinator
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
@@ -40,7 +39,6 @@ internal class KeyboardHeightTrackingTest {
     private val preferenceStore: DankChatPreferenceStore = mockk()
     private val developerSettingsDataStore: DeveloperSettingsDataStore = mockk()
     private val streamsSettingsDataStore: StreamsSettingsDataStore = mockk()
-    private val userStateRepository: UserStateRepository = mockk()
     private val toolsSettingsDataStore: ToolsSettingsDataStore = mockk()
 
     private lateinit var viewModel: MainScreenViewModel
@@ -66,7 +64,6 @@ internal class KeyboardHeightTrackingTest {
             appearanceSettingsDataStore = appearanceSettingsDataStore,
             preferenceStore = preferenceStore,
             developerSettingsDataStore = developerSettingsDataStore,
-            userStateRepository = userStateRepository,
             toolsSettingsDataStore = toolsSettingsDataStore,
             streamsSettingsDataStore = streamsSettingsDataStore,
         )

@@ -166,7 +166,6 @@ fun ChatInputLayout(
     isLoading: Boolean,
     isFullscreen: Boolean,
     isTTSEnabled: Boolean,
-    isModerator: Boolean,
     isStreamActive: Boolean,
     isAudioOnly: Boolean,
     hasStreamData: Boolean,
@@ -189,6 +188,7 @@ fun ChatInputLayout(
     val popupMaxWidthPx = LocalWindowInfo.current.containerSize.width
     val enabled = uiState.enabled
     val hasLastMessage = uiState.hasLastMessage
+    val isModerator = uiState.isModerator
     val canSend = uiState.canSend
     val isEmoteMenuOpen = uiState.isEmoteMenuOpen
     val helperText = if (isSheetOpen) HelperText() else uiState.helperText

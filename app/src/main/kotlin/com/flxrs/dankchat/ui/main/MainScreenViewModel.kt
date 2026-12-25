@@ -2,8 +2,6 @@ package com.flxrs.dankchat.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.flxrs.dankchat.data.UserName
-import com.flxrs.dankchat.data.repo.chat.UserStateRepository
 import com.flxrs.dankchat.data.state.GlobalLoadingState
 import com.flxrs.dankchat.domain.ChannelDataCoordinator
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
@@ -36,7 +34,6 @@ class MainScreenViewModel(
     private val appearanceSettingsDataStore: AppearanceSettingsDataStore,
     private val preferenceStore: DankChatPreferenceStore,
     private val developerSettingsDataStore: DeveloperSettingsDataStore,
-    private val userStateRepository: UserStateRepository,
     private val toolsSettingsDataStore: ToolsSettingsDataStore,
     streamsSettingsDataStore: StreamsSettingsDataStore,
 ) : ViewModel() {
@@ -146,8 +143,6 @@ class MainScreenViewModel(
                 }
         }
     }
-
-    fun isModeratorInChannel(channel: UserName?): Boolean = userStateRepository.isModeratorInChannel(channel)
 
     fun setGestureToolbarHidden(hidden: Boolean) {
         _gestureToolbarHidden.value = hidden

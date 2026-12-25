@@ -17,6 +17,7 @@ data class ChatInputUiState(
     val enabled: Boolean = false,
     val recentMessages: ImmutableList<String> = persistentListOf(),
     val activeChannel: UserName? = null,
+    val isModerator: Boolean = false,
     val connectionState: ConnectionState = ConnectionState.DISCONNECTED,
     val isLoggedIn: Boolean = false,
     val inputState: InputState = InputState.Disconnected,

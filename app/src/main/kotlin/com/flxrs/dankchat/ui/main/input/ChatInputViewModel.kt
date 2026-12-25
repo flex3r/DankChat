@@ -294,10 +294,18 @@ class ChatInputViewModel(
             }
         }
 
+        val activeChannelFlow =
+            combine(
+                chatChannelProvider.activeChannel,
+                userStateRepository.userState.map { it.moderationChannels },
+            ) { channel, moderationChannels ->
+                ActiveChannelState(channel = channel, isModerator = channel != null && channel in moderationChannels)
+            }.distinctUntilChanged()
+
         val baseFlow =
             combine(
                 textFlow.map { InputTextState(hasText = it.isNotBlank(), isOverLimit = it.isOverMessageLimit()) }.distinctUntilChanged(),
-                chatChannelProvider.activeChannel,
+                activeChannelFlow,
                 chatChannelProvider.activeChannel.flatMapLatest { channel ->
                     if (channel == null) {
                         flowOf(ConnectionState.DISCONNECTED)
@@ -377,7 +385,7 @@ class ChatInputViewModel(
 
             // Twitch silently drops chat messages over the limit, whispers accept longer ones
             val isWithinLimit = !deps.textState.isOverLimit || isWhisperTabActive
-            val canSend = deps.textState.hasText && isWithinLimit && deps.activeChannel != null && deps.connectionState == ConnectionState.CONNECTED && deps.isLoggedIn && enabled
+            val canSend = deps.textState.hasText && isWithinLimit && deps.activeChannel.channel != null && deps.connectionState == ConnectionState.CONNECTED && deps.isLoggedIn && enabled
 
             val overlay =
                 when {
@@ -395,7 +403,8 @@ class ChatInputViewModel(
                         isWhisperTabActive -> lastWhisperText?.let { persistentListOf(it) } ?: persistentListOf()
                         else -> chatRepository.getRecentMessages()
                     },
-                activeChannel = deps.activeChannel,
+                activeChannel = deps.activeChannel.channel,
+                isModerator = deps.activeChannel.isModerator,
                 connectionState = deps.connectionState,
                 isLoggedIn = deps.isLoggedIn,
                 inputState = inputState,
@@ -787,9 +796,14 @@ private data class InputTextState(
     val isOverLimit: Boolean,
 )
 
+private data class ActiveChannelState(
+    val channel: UserName?,
+    val isModerator: Boolean,
+)
+
 private data class UiDependencies(
     val textState: InputTextState,
-    val activeChannel: UserName?,
+    val activeChannel: ActiveChannelState,
     val connectionState: ConnectionState,
     val isLoggedIn: Boolean,
     val inputSettings: InputSettings,

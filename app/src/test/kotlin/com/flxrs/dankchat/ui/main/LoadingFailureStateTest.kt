@@ -1,7 +1,6 @@
 package com.flxrs.dankchat.ui.main
 
 import app.cash.turbine.test
-import com.flxrs.dankchat.data.repo.chat.UserStateRepository
 import com.flxrs.dankchat.data.repo.data.DataLoadingFailure
 import com.flxrs.dankchat.data.repo.data.DataLoadingStep
 import com.flxrs.dankchat.data.state.GlobalLoadingState
@@ -45,7 +44,6 @@ internal class LoadingFailureStateTest {
     private val preferenceStore: DankChatPreferenceStore = mockk()
     private val developerSettingsDataStore: DeveloperSettingsDataStore = mockk()
     private val streamsSettingsDataStore: StreamsSettingsDataStore = mockk()
-    private val userStateRepository: UserStateRepository = mockk()
     private val toolsSettingsDataStore: ToolsSettingsDataStore = mockk()
 
     private lateinit var viewModel: MainScreenViewModel
@@ -70,7 +68,6 @@ internal class LoadingFailureStateTest {
             appearanceSettingsDataStore = appearanceSettingsDataStore,
             preferenceStore = preferenceStore,
             developerSettingsDataStore = developerSettingsDataStore,
-            userStateRepository = userStateRepository,
             toolsSettingsDataStore = toolsSettingsDataStore,
             streamsSettingsDataStore = streamsSettingsDataStore,
         )
