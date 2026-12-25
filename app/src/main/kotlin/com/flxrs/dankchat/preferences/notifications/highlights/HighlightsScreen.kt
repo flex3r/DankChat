@@ -287,7 +287,7 @@ private fun HighlightsScreen(
                             MessageHighlightItem(
                                 item = item,
                                 onChange = { messageHighlights[idx] = it },
-                                onRemove = { onRemove(messageHighlights[idx]) },
+                                onRemove = { onRemove(item) },
                                 modifier =
                                     Modifier.animateItem(
                                         fadeInSpec = null,
@@ -305,7 +305,7 @@ private fun HighlightsScreen(
                             UserHighlightItem(
                                 item = item,
                                 onChange = { userHighlights[idx] = it },
-                                onRemove = { onRemove(userHighlights[idx]) },
+                                onRemove = { onRemove(item) },
                                 modifier =
                                     Modifier.animateItem(
                                         fadeInSpec = null,
@@ -323,7 +323,7 @@ private fun HighlightsScreen(
                             BadgeHighlightItem(
                                 item = item,
                                 onChange = { badgeHighlights[idx] = it },
-                                onRemove = { onRemove(badgeHighlights[idx]) },
+                                onRemove = { onRemove(item) },
                                 modifier =
                                     Modifier.animateItem(
                                         fadeInSpec = null,
@@ -341,7 +341,7 @@ private fun HighlightsScreen(
                             BlacklistedUserItem(
                                 item = item,
                                 onChange = { blacklistedUsers[idx] = it },
-                                onRemove = { onRemove(blacklistedUsers[idx]) },
+                                onRemove = { onRemove(item) },
                                 modifier =
                                     Modifier.animateItem(
                                         fadeInSpec = null,
