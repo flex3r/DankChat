@@ -348,6 +348,38 @@ internal class EventSubClientTest {
         }
     }
 
+    @Test
+    fun `subscription is kept when unsubscribing fails`() = runTest {
+        withContext(Dispatchers.Default) {
+            withTimeout(15.seconds) {
+                coEvery { helixApiClient.deleteEventSubSubscription(any()) } returns
+                    Result.failure(HelixApiException(HelixError.Forwarded, HttpStatusCode.InternalServerError, url = null))
+                client.subscribe(topic)
+                client.unsubscribe(topic.channel)
+
+                client.subscribe(topic)
+
+                assertEquals(listOf<EventSubTopic>(topic), client.topics.value.map { it.topic })
+                assertEquals(1, subscriptionRequests.size)
+            }
+        }
+    }
+
+    @Test
+    fun `subscription that no longer exists on Twitch is removed`() = runTest {
+        withContext(Dispatchers.Default) {
+            withTimeout(15.seconds) {
+                coEvery { helixApiClient.deleteEventSubSubscription(any()) } returns
+                    Result.failure(HelixApiException(HelixError.Forwarded, HttpStatusCode.NotFound, url = null))
+                client.subscribe(topic)
+
+                client.unsubscribe(topic.channel)
+
+                assertTrue(client.topics.value.isEmpty())
+            }
+        }
+    }
+
     private fun holdResponse(sessionId: String): CompletableDeferred<Unit> {
         val response = CompletableDeferred<Unit>()
         beforeSubscriptionResponse = { request ->

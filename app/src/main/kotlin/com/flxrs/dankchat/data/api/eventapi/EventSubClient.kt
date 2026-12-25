@@ -14,6 +14,7 @@ import com.flxrs.dankchat.data.api.eventapi.dto.messages.notification.ChannelCha
 import com.flxrs.dankchat.data.api.eventapi.dto.messages.notification.ChannelModerateDto
 import com.flxrs.dankchat.data.api.helix.HelixApiClient
 import com.flxrs.dankchat.data.api.helix.HelixApiException
+import com.flxrs.dankchat.data.api.recoverNotFoundWith
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.utils.ForegroundServiceState
 import com.flxrs.dankchat.utils.webSocketCoroutineExceptionHandler
@@ -345,11 +346,12 @@ class EventSubClient(
     private suspend fun deleteSubscription(topic: SubscribedTopic) {
         helixApiClient
             .deleteEventSubSubscription(topic.id)
+            .recoverNotFoundWith(Unit)
             .getOrElse {
-                // TODO: handle errors, maybe retry?
+                // Still active on Twitch, a later subscribe has to find it instead of creating it again
                 logger.error { "[EventSub] failed to unsubscribe: $it" }
                 emitSystemMessage(message = "[EventSub] failed to unsubscribe: $it")
-                return@getOrElse
+                return
             }
 
         logger.debug { "[EventSub] unsubscribed from $topic" }
