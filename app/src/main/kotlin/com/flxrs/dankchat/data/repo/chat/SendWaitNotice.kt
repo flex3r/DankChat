@@ -12,35 +12,19 @@ internal sealed interface SendWaitNotice {
     ) : SendWaitNotice
 }
 
+/**
+ * Reads the remaining wait from a rejected message, [reasonId] is either an IRC notice id or a Helix drop reason code.
+ */
 internal fun parseSendWaitNotice(
-    messageId: String?,
+    reasonId: String?,
     message: String,
-): SendWaitNotice? {
-    val durationSeconds =
-        when (messageId) {
-            "msg_slowmode" ->
-                SLOW_MODE_REMAINING_REGEX
-                    .find(message)
-                    ?.groupValues
-                    ?.get(1)
-                    ?.toIntOrNull()
-
-            "msg_timedout" ->
-                TIMEOUT_REMAINING_REGEX
-                    .find(message)
-                    ?.groupValues
-                    ?.get(1)
-                    ?.toIntOrNull()
-
-            else -> null
-        } ?: return null
-
-    return when (messageId) {
-        "msg_slowmode" -> SendWaitNotice.SlowMode(durationSeconds)
-        "msg_timedout" -> SendWaitNotice.Timeout(durationSeconds)
-        else -> null
-    }
+): SendWaitNotice? = when (reasonId) {
+    "msg_slowmode", "slow_mode" -> SLOW_MODE_REMAINING_REGEX.findSeconds(message)?.let(SendWaitNotice::SlowMode)
+    "msg_timedout", "user_timed_out" -> TIMEOUT_REMAINING_REGEX.findSeconds(message)?.let(SendWaitNotice::Timeout)
+    else -> null
 }
+
+private fun Regex.findSeconds(message: String): Int? = find(message)?.groupValues?.get(1)?.toIntOrNull()
 
 private val SLOW_MODE_REMAINING_REGEX = Regex("talk again in (\\d+) seconds")
 private val TIMEOUT_REMAINING_REGEX = Regex("timed out for (\\d+) more seconds")

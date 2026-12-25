@@ -82,9 +82,10 @@ class ChatRepository(
         input: String,
         replyId: String? = null,
         forceIrc: Boolean = false,
+        isRepeated: Boolean = false,
     ) {
         val channel = chatChannelProvider.activeChannel.value ?: return
-        chatMessageSender.send(channel, input, replyId, forceIrc)
+        chatMessageSender.send(channel, input, replyId, forceIrc, isRepeated)
     }
 
     fun fakeWhisperIfNecessary(input: String) {

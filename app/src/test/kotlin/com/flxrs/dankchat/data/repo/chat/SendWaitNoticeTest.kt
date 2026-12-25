@@ -18,6 +18,12 @@ internal class SendWaitNoticeTest {
     }
 
     @Test
+    fun `parses remaining waits from helix drop reasons`() {
+        assertEquals(SendWaitNotice.SlowMode(10), parseSendWaitNotice("slow_mode", "You will be able to talk again in 10 seconds."))
+        assertEquals(SendWaitNotice.Timeout(3600), parseSendWaitNotice("user_timed_out", "You are timed out for 3600 more seconds."))
+    }
+
+    @Test
     fun `ignores unrelated notices`() {
         assertNull(parseSendWaitNotice("msg_banned", "You are permanently banned."))
     }

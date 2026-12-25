@@ -515,11 +515,7 @@ class ChatEventProcessor(
             val msgId = ircMessage.tags["msg-id"]
             val channel = ircMessage.channelParam()
             if (channel != null) {
-                when (val sendWaitNotice = parseSendWaitNotice(msgId, ircMessage.params.getOrNull(1).orEmpty())) {
-                    is SendWaitNotice.SlowMode -> sendWaitRepository.startSlowMode(channel, sendWaitNotice.durationSeconds)
-                    is SendWaitNotice.Timeout -> sendWaitRepository.startTimeout(channel, sendWaitNotice.durationSeconds)
-                    null -> Unit
-                }
+                sendWaitRepository.onMessageRejected(channel, msgId, ircMessage.params.getOrNull(1).orEmpty())
             }
             if (msgId in NoticeMessage.ROOM_STATE_CHANGE_MSG_IDS && channel != null && chatConnector.connectedAndHasModerateTopic(channel)) {
                 return

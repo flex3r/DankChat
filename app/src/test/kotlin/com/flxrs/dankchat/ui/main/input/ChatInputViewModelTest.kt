@@ -163,7 +163,7 @@ internal class ChatInputViewModelTest {
         val notice = TextResource.Res(R.string.system_message_send_channel_not_resolved, persistentListOf(channel))
         verify { chatRepository.makeAndPostCustomSystemMessage(notice, channel) }
         verify { chatRepository.addMessageToHistory(channel, "forsenE") }
-        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any()) }
+        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any(), any()) }
     }
 
     @Test
@@ -173,11 +173,11 @@ internal class ChatInputViewModelTest {
 
         viewModel.setRepeatedSend(true)
         advanceTimeBy(2_500L)
-        coVerify(exactly = 3) { chatRepository.sendMessage("forsenE", null, false) }
+        coVerify(exactly = 3) { chatRepository.sendMessage("forsenE", null, forceIrc = false, isRepeated = true) }
 
         connectionState.value = ConnectionState.DISCONNECTED
         advanceTimeBy(5_000L)
-        coVerify(exactly = 3) { chatRepository.sendMessage("forsenE", null, false) }
+        coVerify(exactly = 3) { chatRepository.sendMessage("forsenE", null, forceIrc = false, isRepeated = true) }
     }
 
     @Test
@@ -190,7 +190,7 @@ internal class ChatInputViewModelTest {
         advanceTimeBy(2_500L)
         viewModel.setRepeatedSend(false)
 
-        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any()) }
+        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any(), any()) }
     }
 
     @Test
@@ -203,7 +203,7 @@ internal class ChatInputViewModelTest {
         advanceTimeBy(2_500L)
         viewModel.setRepeatedSend(false)
 
-        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any()) }
+        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any(), any()) }
     }
 
     @Test

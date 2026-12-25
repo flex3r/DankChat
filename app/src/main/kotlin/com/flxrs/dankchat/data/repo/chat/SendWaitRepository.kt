@@ -64,6 +64,18 @@ class SendWaitRepository {
         durationSeconds: Int,
     ) = set(channel, durationSeconds, SendWaitReason.Timeout)
 
+    fun onMessageRejected(
+        channel: UserName,
+        reasonId: String?,
+        message: String,
+    ) {
+        when (val notice = parseSendWaitNotice(reasonId, message)) {
+            is SendWaitNotice.SlowMode -> startSlowMode(channel, notice.durationSeconds)
+            is SendWaitNotice.Timeout -> startTimeout(channel, notice.durationSeconds)
+            null -> Unit
+        }
+    }
+
     fun onRoomStateChanged(
         channel: UserName,
         slowModeSeconds: Int?,

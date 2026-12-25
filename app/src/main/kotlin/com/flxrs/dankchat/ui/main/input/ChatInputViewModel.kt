@@ -270,7 +270,7 @@ class ChatInputViewModel(
                             break
                         }
                         val delay = userStateRepository.getSendDelay(activeChannel)
-                        trySendMessageOrCommand(it.message, skipSuspendingCommands = true)
+                        trySendMessageOrCommand(it.message, skipSuspendingCommands = true, isRepeated = true)
                         delay(delay)
                     }
                 }
@@ -449,6 +449,7 @@ class ChatInputViewModel(
     fun trySendMessageOrCommand(
         message: String,
         skipSuspendingCommands: Boolean = false,
+        isRepeated: Boolean = false,
     ) = viewModelScope.launch {
         val channel = chatChannelProvider.activeChannel.value ?: return@launch
         val chatState = fullScreenSheetState.value
@@ -499,7 +500,7 @@ class ChatInputViewModel(
             }
 
             is CommandResult.NotFound -> {
-                chatRepository.sendMessage(message, replyIdOrNull)
+                chatRepository.sendMessage(message, replyIdOrNull, isRepeated = isRepeated)
                 cancelReply()
             }
 
@@ -529,7 +530,7 @@ class ChatInputViewModel(
             }
 
             is CommandResult.Message -> {
-                chatRepository.sendMessage(commandResult.message, replyIdOrNull)
+                chatRepository.sendMessage(commandResult.message, replyIdOrNull, isRepeated = isRepeated)
                 cancelReply()
             }
         }
