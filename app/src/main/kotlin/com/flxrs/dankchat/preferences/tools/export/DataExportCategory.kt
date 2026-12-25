@@ -50,6 +50,7 @@ import com.flxrs.dankchat.utils.compose.ConfirmationBottomSheet
 import com.flxrs.dankchat.utils.compose.ContentAlpha
 import com.flxrs.dankchat.utils.compose.rememberModalSheetState
 import com.jakewharton.processphoenix.ProcessPhoenix
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -73,7 +74,8 @@ fun DataExportCategory(snackbarHostState: SnackbarHostState) {
     }
 
     LaunchedEffect(viewModel) {
-        viewModel.events.collect { event ->
+        // A shown snackbar must not hold back the next copy or restart
+        viewModel.events.collectLatest { event ->
             val message =
                 when (event) {
                     is DataExportEvent.ChannelsExported -> resources.getQuantityString(R.plurals.channels_exported, event.count, event.count)
@@ -99,7 +101,7 @@ fun DataExportCategory(snackbarHostState: SnackbarHostState) {
 
                     DataExportEvent.Restart -> {
                         ProcessPhoenix.triggerRebirth(context)
-                        return@collect
+                        return@collectLatest
                     }
                 }
             snackbarHostState.showSnackbar(message)
