@@ -7,7 +7,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -93,6 +92,7 @@ import com.flxrs.dankchat.preferences.components.PreferenceCategory
 import com.flxrs.dankchat.preferences.components.PreferenceListDialog
 import com.flxrs.dankchat.preferences.components.SliderPreferenceItem
 import com.flxrs.dankchat.preferences.components.SwitchPreferenceItem
+import com.flxrs.dankchat.ui.theme.applyNightMode
 import com.flxrs.dankchat.utils.compose.InputBottomSheet
 import com.flxrs.dankchat.utils.compose.rememberModalSheetState
 import kotlinx.collections.immutable.ImmutableList
@@ -685,15 +685,8 @@ private fun setDarkMode(
     activity: ComponentActivity?,
     themePreference: ThemePreference,
 ) {
-    AppCompatDelegate.setDefaultNightMode(
-        when (themePreference) {
-            ThemePreference.System -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            ThemePreference.Dark -> AppCompatDelegate.MODE_NIGHT_YES
-            ThemePreference.Light -> AppCompatDelegate.MODE_NIGHT_NO
-        },
-    )
-
     activity ?: return
+    activity.applyNightMode(themePreference)
     val systemDark = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     val isDark = when (themePreference) {
         ThemePreference.Dark -> true

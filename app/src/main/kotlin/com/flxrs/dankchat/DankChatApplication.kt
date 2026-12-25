@@ -2,7 +2,6 @@ package com.flxrs.dankchat
 
 import android.app.Application
 import android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN
-import androidx.appcompat.app.AppCompatDelegate
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -20,12 +19,11 @@ import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.domain.BatterySaverCoordinator
 import com.flxrs.dankchat.domain.ConnectionCoordinator
 import com.flxrs.dankchat.preferences.appearance.AppearanceSettingsDataStore
-import com.flxrs.dankchat.preferences.appearance.ThemePreference.Dark
-import com.flxrs.dankchat.preferences.appearance.ThemePreference.System
 import com.flxrs.dankchat.ui.chat.emote.BrokenDiskEntryInterceptor
 import com.flxrs.dankchat.ui.chat.emote.DiskCacheOnlyInterceptor
 import com.flxrs.dankchat.ui.chat.emote.EmoteAnimationCoordinator
 import com.flxrs.dankchat.ui.chat.messages.TwitchGifCoordinator
+import com.flxrs.dankchat.ui.theme.applyNightMode
 import com.flxrs.dankchat.utils.tryClearEmptyFiles
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -98,12 +96,7 @@ class DankChatApplication :
 
     private fun setupThemeMode() {
         val theme = runBlocking { appearanceSettingsDataStore.settings.first().theme }
-        val nightMode = when (theme) {
-            Dark -> AppCompatDelegate.MODE_NIGHT_YES
-            System -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            else -> AppCompatDelegate.MODE_NIGHT_NO
-        }
-        AppCompatDelegate.setDefaultNightMode(nightMode)
+        applyNightMode(theme)
     }
 
     @OptIn(ExperimentalCoilApi::class)

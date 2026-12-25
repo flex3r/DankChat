@@ -1,10 +1,14 @@
 package com.flxrs.dankchat.ui.theme
 
 import android.app.Application
+import android.app.UiModeManager
+import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.core.content.getSystemService
+import androidx.test.core.app.ApplicationProvider
 import com.flxrs.dankchat.preferences.appearance.AppearanceSettings
 import com.flxrs.dankchat.preferences.appearance.AppearanceSettingsDataStore
 import com.flxrs.dankchat.preferences.appearance.ThemePreference
@@ -20,6 +24,7 @@ import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.dsl.module
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 
@@ -43,6 +48,25 @@ class DankChatThemeTest {
     @Test
     @Config(qualifiers = "night")
     fun `system theme follows the system`() = assertDark(ThemePreference.System, expected = true)
+
+    @Test
+    fun `theme is passed on to the system`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val uiModeManager = shadowOf(context.getSystemService<UiModeManager>())
+
+        val expected =
+            mapOf(
+                ThemePreference.Dark to UiModeManager.MODE_NIGHT_YES,
+                ThemePreference.Light to UiModeManager.MODE_NIGHT_NO,
+                ThemePreference.System to UiModeManager.MODE_NIGHT_AUTO,
+            )
+        val applied =
+            expected.mapValues { (theme, _) ->
+                context.applyNightMode(theme)
+                uiModeManager.applicationNightMode
+            }
+        assertEquals(expected, applied)
+    }
 
     private fun assertDark(
         theme: ThemePreference,

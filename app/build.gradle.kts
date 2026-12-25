@@ -205,7 +205,6 @@ dependencies {
     baselineProfile(project(":baselineprofile"))
 
     // Theme & splash
-    implementation(libs.appcompat)
     implementation(libs.splashscreen)
     implementation(libs.android.flexbox)
 
