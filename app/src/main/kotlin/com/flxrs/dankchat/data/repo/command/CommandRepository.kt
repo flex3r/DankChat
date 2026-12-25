@@ -3,6 +3,7 @@ package com.flxrs.dankchat.data.repo.command
 import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.api.helix.HelixApiClient
+import com.flxrs.dankchat.data.api.helix.isUserNotFound
 import com.flxrs.dankchat.data.api.supibot.SupibotApiClient
 import com.flxrs.dankchat.data.auth.AuthDataStore
 import com.flxrs.dankchat.data.repo.IgnoresRepository
@@ -281,9 +282,10 @@ class CommandRepository(
 
         val target = args.first().toCommandTargetUserName()
         val targetId =
-            helixApiClient
-                .getUserIdByName(target)
-                .getOrNull() ?: return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_block_not_found, persistentListOf(target.toString())))
+            helixApiClient.getUserIdByName(target).getOrElse {
+                val response = if (it.isUserNotFound) R.string.cmd_block_not_found else R.string.cmd_block_error
+                return CommandResult.AcceptedWithResponse(TextResource.Res(response, persistentListOf(target.toString())))
+            }
 
         val response =
             when {
@@ -300,9 +302,10 @@ class CommandRepository(
 
         val target = args.first().toCommandTargetUserName()
         val targetId =
-            helixApiClient
-                .getUserIdByName(target)
-                .getOrNull() ?: return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_unblock_not_found, persistentListOf(target.toString())))
+            helixApiClient.getUserIdByName(target).getOrElse {
+                val response = if (it.isUserNotFound) R.string.cmd_unblock_not_found else R.string.cmd_unblock_error
+                return CommandResult.AcceptedWithResponse(TextResource.Res(response, persistentListOf(target.toString())))
+            }
 
         val response =
             when {
@@ -313,13 +316,13 @@ class CommandRepository(
     }
 
     private suspend fun uptimeCommand(channel: UserName): CommandResult.AcceptedWithResponse {
-        val result =
-            helixApiClient
-                .getStreams(listOf(channel))
-                .getOrNull()
-                ?.getOrNull(0) ?: return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_uptime_not_live))
+        val streams =
+            helixApiClient.getStreams(listOf(channel)).getOrElse {
+                return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_error_unknown))
+            }
+        val stream = streams.firstOrNull() ?: return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_uptime_not_live))
 
-        val uptime = calculateUptime(result.startedAt)
+        val uptime = calculateUptime(stream.startedAt)
         return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_uptime_response, persistentListOf(uptime)))
     }
 

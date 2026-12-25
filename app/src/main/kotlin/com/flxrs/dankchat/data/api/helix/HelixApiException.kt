@@ -12,6 +12,10 @@ data class HelixApiException(
     override val cause: Throwable? = null,
 ) : ApiException(status, url, message, cause)
 
+// For the result of a user lookup, Twitch answers names that cannot exist with a bad request
+val Throwable.isUserNotFound: Boolean
+    get() = this is HelixApiException && (error == HelixError.EmptyResponse || status == HttpStatusCode.BadRequest)
+
 sealed interface HelixError {
     data object MissingScopes : HelixError
 
