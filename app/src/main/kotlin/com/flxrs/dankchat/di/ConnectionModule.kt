@@ -21,7 +21,7 @@ class ConnectionModule {
     @Single
     @Named(READ_CONNECTION)
     fun provideReadConnection(
-        httpClient: HttpClient,
+        @Named(CHAT_HTTP_CLIENT) httpClient: HttpClient,
         dispatchersProvider: DispatchersProvider,
         authDataStore: AuthDataStore,
         foregroundServiceState: ForegroundServiceState,
@@ -31,7 +31,7 @@ class ConnectionModule {
     @Single
     @Named(WRITE_CONNECTION)
     fun provideWriteConnection(
-        httpClient: HttpClient,
+        @Named(CHAT_HTTP_CLIENT) httpClient: HttpClient,
         dispatchersProvider: DispatchersProvider,
         authDataStore: AuthDataStore,
         foregroundServiceState: ForegroundServiceState,

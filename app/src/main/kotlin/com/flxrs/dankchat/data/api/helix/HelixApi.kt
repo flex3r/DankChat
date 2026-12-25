@@ -33,6 +33,7 @@ import io.ktor.http.contentType
 
 class HelixApi(
     private val ktorClient: HttpClient,
+    private val chatKtorClient: HttpClient,
     private val authDataStore: AuthDataStore,
     private val startupValidationHolder: StartupValidationHolder,
 ) {
@@ -433,7 +434,7 @@ class HelixApi(
         parameter("broadcaster_id", broadcasterId)
     }
 
-    suspend fun postChatMessage(request: SendChatMessageRequestDto): HttpResponse? = ktorClient.post("chat/messages") {
+    suspend fun postChatMessage(request: SendChatMessageRequestDto): HttpResponse? = chatKtorClient.post("chat/messages") {
         val oAuth = getValidToken() ?: return null
         bearerAuth(oAuth)
         contentType(ContentType.Application.Json)

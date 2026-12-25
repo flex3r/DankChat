@@ -43,6 +43,8 @@ import org.koin.plugin.module.dsl.startKoin
 
 // Emote CDNs serve multi-megabyte animations next to tiny emotes, a low limit queues the small ones behind them
 private const val IMAGE_MAX_REQUESTS_PER_HOST = 16
+private const val IMAGE_CLIENT_PARALLELISM = 64
+private const val IMAGE_DISK_CACHE_MIN_SIZE_BYTES = 64L * 1024 * 1024
 
 @KoinApplication(modules = [DankChatModule::class])
 object DankChatKoinApp
@@ -111,6 +113,7 @@ class DankChatApplication :
                 DiskCache
                     .Builder()
                     .directory(context.cacheDir.resolve("image_cache"))
+                    .minimumMaxSizeBytes(IMAGE_DISK_CACHE_MIN_SIZE_BYTES)
                     .build()
             }
         return ImageLoader
@@ -124,6 +127,8 @@ class DankChatApplication :
                 val client =
                     HttpClient(OkHttp) {
                         engine {
+                            // Every download blocks a thread until it is complete, the shared IO threads stay free for the rest of the app
+                            dispatcher = dispatchersProvider.io.limitedParallelism(IMAGE_CLIENT_PARALLELISM)
                             config {
                                 dispatcher(Dispatcher().apply { maxRequestsPerHost = IMAGE_MAX_REQUESTS_PER_HOST })
                             }
