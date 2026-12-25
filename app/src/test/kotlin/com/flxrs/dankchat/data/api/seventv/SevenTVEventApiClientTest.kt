@@ -14,6 +14,7 @@ import com.flxrs.dankchat.utils.ForegroundServiceState
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -24,6 +25,7 @@ import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 internal class SevenTVEventApiClientTest {
@@ -52,10 +54,30 @@ internal class SevenTVEventApiClientTest {
         assertTrue(frames.any { "\"set\"" in it })
     }
 
-    private fun connect() {
+    @Test
+    fun `connection that is closed while subscriptions are sent is reconnected`() = runBlocking {
+        connect { connectionNumber -> connectionNumber < LAST_CONNECTION }
+        repeat(SUBSCRIPTIONS) { client.subscribeEmoteSet("set-$it") }
+
+        chatSettings.value = ChatSettings(sevenTVLiveEmoteUpdates = true)
+
+        withTimeout(15.seconds) { server.connections.first { it == LAST_CONNECTION } }
+        awaitConnected()
+    }
+
+    private suspend fun awaitConnected() = withTimeout(10.seconds) {
+        while (!client.status().connected) {
+            delay(20.milliseconds)
+        }
+    }
+
+    private fun connect(closeAfterHello: (connectionNumber: Int) -> Boolean = { false }) {
         server =
-            MockWebSocketServer { socket, _ ->
+            MockWebSocketServer { socket, connectionNumber ->
                 socket.send("""{"op":1,"d":{"heartbeat_interval":45000,"session_id":"id"}}""")
+                if (closeAfterHello(connectionNumber)) {
+                    socket.close(1000, null)
+                }
             }
         val delay = mockk<BatterySaverDelay> { every { duration } returns BACKGROUND_DELAY }
         client =
@@ -76,5 +98,7 @@ internal class SevenTVEventApiClientTest {
 
     private companion object {
         val BACKGROUND_DELAY = 1.seconds
+        const val SUBSCRIPTIONS = 100
+        const val LAST_CONNECTION = 5
     }
 }

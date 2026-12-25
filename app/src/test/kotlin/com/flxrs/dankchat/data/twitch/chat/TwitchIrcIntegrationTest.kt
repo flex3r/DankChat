@@ -298,6 +298,25 @@ internal class ChatConnectionTest {
     }
 
     @Test
+    fun `connection that is closed while pings are answered is reconnected`() = runTest {
+        withContext(Dispatchers.Default) {
+            withTimeout(15.seconds) {
+                mockServer.enqueueUpgrade()
+
+                val conn = createConnection()
+                conn.connect()
+                conn.connected.first { it }
+
+                mockServer.sendToClient(List(5_000) { "PING :tmi.twitch.tv" }.joinToString("\r\n"))
+                mockServer.closeClientConnection()
+
+                mockServer.frames.first { mockServer.sentFrames.count { frame -> frame.startsWith("CAP REQ") } >= 2 }
+                conn.connected.first { it }
+            }
+        }
+    }
+
+    @Test
     fun `failed login does not reconnect`() = runTest {
         withContext(Dispatchers.Default) {
             withTimeout(15.seconds) {

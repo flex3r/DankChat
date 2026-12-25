@@ -29,13 +29,13 @@ import io.ktor.util.collections.ConcurrentSet
 import io.ktor.websocket.Frame
 import io.ktor.websocket.close
 import io.ktor.websocket.readText
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -278,9 +278,9 @@ class SevenTVEventApiClient(
                                 delay(RECONNECT_BASE_DELAY + randomJitter())
                             }
                         }
-                    } catch (t: CancellationException) {
-                        throw t
                     } catch (t: Throwable) {
+                        // Ktor also throws a CancellationException for a send on a closed socket, that one has to be retried
+                        ensureActive()
                         logger.error { "[7TV Event-Api] connection failed: $t" }
                         session = null
 

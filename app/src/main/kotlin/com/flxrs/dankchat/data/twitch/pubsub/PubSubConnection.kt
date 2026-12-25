@@ -18,13 +18,13 @@ import io.ktor.util.collections.ConcurrentSet
 import io.ktor.websocket.Frame
 import io.ktor.websocket.close
 import io.ktor.websocket.readText
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -169,9 +169,9 @@ class PubSubConnection(
                                 delay(RECONNECT_BASE_DELAY + randomJitter())
                             }
                         }
-                    } catch (t: CancellationException) {
-                        throw t
                     } catch (t: Throwable) {
+                        // Ktor also throws a CancellationException for a send on a closed socket, that one has to be retried
+                        ensureActive()
                         logger.error { "[PubSub $tag] connection failed: $t" }
                         session = null
                         receiveChannel.trySend(PubSubEvent.Closed)
