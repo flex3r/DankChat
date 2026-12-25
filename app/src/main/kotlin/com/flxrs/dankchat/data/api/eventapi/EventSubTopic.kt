@@ -10,12 +10,14 @@ import com.flxrs.dankchat.data.api.eventapi.dto.EventSubSubscriptionType
 import com.flxrs.dankchat.data.api.eventapi.dto.EventSubTransportDto
 
 sealed interface EventSubTopic {
+    val channel: UserName
+
     fun createRequest(sessionId: String): EventSubSubscriptionRequestDto
 
     fun shortFormatted(): String
 
     data class ChannelModerate(
-        val channel: UserName,
+        override val channel: UserName,
         val broadcasterId: UserId,
         val moderatorId: UserId,
     ) : EventSubTopic {
@@ -38,7 +40,7 @@ sealed interface EventSubTopic {
     }
 
     data class AutomodMessageHold(
-        val channel: UserName,
+        override val channel: UserName,
         val broadcasterId: UserId,
         val moderatorId: UserId,
     ) : EventSubTopic {
@@ -61,7 +63,7 @@ sealed interface EventSubTopic {
     }
 
     data class AutomodMessageUpdate(
-        val channel: UserName,
+        override val channel: UserName,
         val broadcasterId: UserId,
         val moderatorId: UserId,
     ) : EventSubTopic {
@@ -84,7 +86,7 @@ sealed interface EventSubTopic {
     }
 
     data class UserMessageHold(
-        val channel: UserName,
+        override val channel: UserName,
         val broadcasterId: UserId,
         val userId: UserId,
     ) : EventSubTopic {
@@ -107,7 +109,7 @@ sealed interface EventSubTopic {
     }
 
     data class UserMessageUpdate(
-        val channel: UserName,
+        override val channel: UserName,
         val broadcasterId: UserId,
         val userId: UserId,
     ) : EventSubTopic {

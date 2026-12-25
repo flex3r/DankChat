@@ -1,5 +1,6 @@
 package com.flxrs.dankchat.data.api.eventapi
 
+import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.api.eventapi.dto.messages.EventSubMessageDto
 import com.flxrs.dankchat.data.api.eventapi.dto.messages.KeepAliveMessageDto
 import com.flxrs.dankchat.data.api.eventapi.dto.messages.NotificationMessageDto
@@ -192,7 +193,7 @@ class EventSubClient(
 
                                     scope.launch {
                                         wantedSubscriptions.forEach {
-                                            subscribe(it)
+                                            subscribeIfWanted(it)
                                         }
                                     }
                                 }
@@ -255,15 +256,18 @@ class EventSubClient(
         }
     }
 
-    suspend fun subscribe(
+    suspend fun subscribe(topic: EventSubTopic) {
+        wantedSubscriptions += topic
+        subscribeIfWanted(topic)
+    }
+
+    private suspend fun subscribeIfWanted(
         topic: EventSubTopic,
         attempt: Int = 1,
     ): Unit = subscriptionMutex.withLock {
-        when {
-            attempt == 1 -> wantedSubscriptions += topic
-
-            // topic was unsubscribed while a retry was pending
-            topic !in wantedSubscriptions -> return@withLock
+        if (topic !in wantedSubscriptions) {
+            // topic was unsubscribed while this attempt was waiting
+            return@withLock
         }
         if (subscriptions.value.any { it.topic == topic }) {
             // already subscribed, nothing to do
@@ -322,14 +326,23 @@ class EventSubClient(
                 // A new session subscribes to all wanted topics on its own
                 if (isSessionLive(sessionId)) {
                     logger.info { "[EventSub] retrying subscription to ${topic.shortFormatted()}, attempt ${attempt + 1}" }
-                    subscribe(topic, attempt + 1)
+                    subscribeIfWanted(topic, attempt + 1)
                 }
             }
         subscriptionRetryJobs.put(topic, retryJob)?.cancel()
     }
 
-    suspend fun unsubscribe(topic: SubscribedTopic) {
-        wantedSubscriptions -= topic.topic
+    suspend fun unsubscribe(channel: UserName) {
+        // Topics without a subscription yet must not be subscribed by a pending attempt or the next session
+        wantedSubscriptions.removeAll { it.channel == channel }
+        subscriptionMutex.withLock {
+            subscriptions.value
+                .filter { it.topic.channel == channel && it.topic !in wantedSubscriptions }
+                .forEach { deleteSubscription(it) }
+        }
+    }
+
+    private suspend fun deleteSubscription(topic: SubscribedTopic) {
         helixApiClient
             .deleteEventSubSubscription(topic.id)
             .getOrElse {

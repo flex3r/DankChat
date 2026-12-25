@@ -15,6 +15,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.http.HttpStatusCode
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
@@ -62,6 +63,7 @@ internal class EventSubClientTest {
             coerceInputValues = true
         }
     private val topic = EventSubTopic.ChannelModerate("channel".toUserName(), "1".toUserId(), "2".toUserId())
+    private val otherTopic = EventSubTopic.ChannelModerate("other".toUserName(), "3".toUserId(), "2".toUserId())
     private val subscriptionRequests = CopyOnWriteArrayList<EventSubSubscriptionRequestDto>()
     private val sockets = CopyOnWriteArrayList<WebSocket>()
     private val closedSockets = CopyOnWriteArrayList<WebSocket>()
@@ -304,6 +306,44 @@ internal class EventSubClientTest {
 
                 awaitSubscribed("session-1")
                 assertEquals(FAILED_REQUESTS + 1, subscriptionRequests.size)
+            }
+        }
+    }
+
+    @Test
+    fun `channel removed while disconnected is not subscribed again`() = runTest {
+        withContext(Dispatchers.Default) {
+            withTimeout(15.seconds) {
+                client.subscribe(topic)
+                client.subscribe(otherTopic)
+                sockets.last().close(4000, "internal server error")
+                client.topics.first { it.isEmpty() }
+
+                client.unsubscribe(topic.channel)
+
+                awaitSubscribed("session-2")
+                delay(500)
+                assertEquals(listOf<EventSubTopic>(otherTopic), client.topics.value.map { it.topic })
+            }
+        }
+    }
+
+    @Test
+    fun `channel removed while its subscription is pending is unsubscribed`() = runTest {
+        withContext(Dispatchers.Default) {
+            withTimeout(15.seconds) {
+                coEvery { helixApiClient.deleteEventSubSubscription(any()) } returns Result.success(Unit)
+                val response = holdResponse("session-1")
+                launch { client.subscribe(topic) }
+                awaitCondition { subscriptionRequests.isNotEmpty() }
+
+                val removal = launch { client.unsubscribe(topic.channel) }
+                delay(100)
+                response.complete(Unit)
+                removal.join()
+
+                coVerify { helixApiClient.deleteEventSubSubscription("sub-session-1") }
+                assertTrue(client.topics.value.isEmpty())
             }
         }
     }
