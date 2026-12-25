@@ -114,6 +114,41 @@ internal class ModerationOperationsTest {
     }
 
     @Test
+    fun `clear reported by IRC and EventSub adds one line with moderator info`() {
+        val irc = irc(target = null, timestamp = 1_000)
+        val eventSub = eventSub(ChannelModerateAction.Clear, timestamp = 1_050)
+
+        assertEquals(listOf(eventSub.id), applied(irc, eventSub).map { it.message.id })
+        assertEquals(listOf(eventSub.id), applied(eventSub, irc).map { it.message.id })
+    }
+
+    @Test
+    fun `second report of a clear keeps the messages sent after it`() {
+        val cleared = listOf(item(id = "1", channel = forsen, user = "a")).apply(irc(target = null, timestamp = 1_000))
+        val withNewMessage = cleared + item(id = "2", channel = forsen, user = "a")
+
+        val result = withNewMessage.apply(eventSub(ChannelModerateAction.Clear, timestamp = 1_050))
+
+        assertEquals(listOf(true, false), result.mapNotNull { (it.message as? PrivMessage)?.timedOut })
+        assertEquals(ChatImportance.SYSTEM, result.single { it.message is ModerationMessage }.importance)
+    }
+
+    @Test
+    fun `two clears in a row are both shown`() {
+        assertEquals(expected = 2, actual = applied(irc(target = null, timestamp = 1_000), irc(target = null, timestamp = 2_000)).size)
+        assertEquals(
+            expected = 2,
+            actual =
+                applied(
+                    irc(target = null, timestamp = 1_000),
+                    eventSub(ChannelModerateAction.Clear, timestamp = 1_050),
+                    irc(target = null, timestamp = 2_000),
+                    eventSub(ChannelModerateAction.Clear, timestamp = 2_050),
+                ).size,
+        )
+    }
+
+    @Test
     fun `two timeouts are counted twice in every order of their reports`() {
         val irc = listOf(irc(target = "target", timestamp = 1_000), irc(target = "target", timestamp = 1_010))
         val eventSub = listOf(eventSub(ChannelModerateAction.Timeout, timestamp = 1_050), eventSub(ChannelModerateAction.Timeout, timestamp = 1_060))

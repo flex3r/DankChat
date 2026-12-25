@@ -379,7 +379,6 @@ data class ModerationMessage(
     }
 
     val canClearMessages: Boolean = action is Action.Clear || action is Action.Ban || action is Action.Timeout || action is Action.SharedTimeout || action == Action.SharedBan
-    val canStack: Boolean = canClearMessages && action !is Action.Clear
 
     companion object {
         fun formatMinutesDuration(minutes: Int): TextResource {

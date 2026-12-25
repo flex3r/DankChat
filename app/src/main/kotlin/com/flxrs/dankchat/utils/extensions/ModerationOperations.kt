@@ -29,6 +29,11 @@ fun List<ChatItem>.replaceOrAddModerationMessage(
     }
 
     val addSystemMessage = deduplicateOrStack(moderationMessage)
+    if (!addSystemMessage && moderationMessage.action is ModerationMessage.Action.Clear) {
+        // The clear was already applied, messages sent after it stay
+        return this
+    }
+
     for (idx in indices) {
         val item = this[idx]
         when (moderationMessage.action) {
@@ -178,10 +183,6 @@ private fun ModerationMessage.Action.isDelete(): Boolean = this == ModerationMes
  * @return `true` if the message should be added as a new system message, `false` if it was merged/replaced
  */
 private fun MutableList<ChatItem>.deduplicateOrStack(moderationMessage: ModerationMessage): Boolean {
-    if (!moderationMessage.canStack) {
-        return true
-    }
-
     val end = (lastIndex - 20).coerceAtLeast(0)
     for (idx in lastIndex downTo end) {
         val item = this[idx]
@@ -198,8 +199,8 @@ private fun MutableList<ChatItem>.deduplicateOrStack(moderationMessage: Moderati
         val isSameSource = moderationMessage.fromEventSource == existing.fromEventSource
         val isTimeout = moderationMessage.action is ModerationMessage.Action.Timeout || moderationMessage.action is ModerationMessage.Action.SharedTimeout
         if (isSameSource && !isTimeout) {
-            // A repeated ban changes nothing
-            return false
+            // A second clear is a new one, a repeated ban changes nothing
+            return moderationMessage.action is ModerationMessage.Action.Clear
         }
 
         val shown = if (existing.fromEventSource && !moderationMessage.fromEventSource) existing else moderationMessage
