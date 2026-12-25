@@ -66,9 +66,6 @@ class UserStateRepository(
         val sets = msg.tags["emote-sets"]?.split(",").orEmpty()
         val color = msg.tags["color"]?.ifBlank { null }
         val name = msg.tags["display-name"]?.toDisplayName()
-        val badges = msg.tags["badges"]?.split(",")
-        val userType = msg.tags["user-type"]
-        val hasModeration = (badges?.any { it.contains("broadcaster") || it.contains("moderator") } == true) || userType == "mod"
         preferenceStore.displayName = name
         _userState.update { current ->
             val followerEmotes =
@@ -79,30 +76,33 @@ class UserStateRepository(
             val newFollowerEmoteSets = current.followerEmoteSets.toMutableMap()
             newFollowerEmoteSets[channel] = followerEmotes
 
-            // A USERSTATE without moderator badges means the user was unmodded
-            val newModerationChannels =
-                when {
-                    hasModeration -> current.moderationChannels + channel
-                    badges != null -> current.moderationChannels - channel
-                    else -> current.moderationChannels
-                }
-
             current.copy(
                 userId = id ?: current.userId,
                 color = color ?: current.color,
                 displayName = name ?: current.displayName,
                 followerEmoteSets = newFollowerEmoteSets,
-                moderationChannels = newModerationChannels,
+                moderationChannels = current.moderationChannels.updatedModeration(channel, msg.tags),
             )
         }
     }
 
-    fun addVipChannel(channel: UserName) {
-        _userState.update { it.copy(vipChannels = it.vipChannels + channel) }
-    }
-
-    fun removeVipChannel(channel: UserName) {
-        _userState.update { it.copy(vipChannels = it.vipChannels - channel) }
+    // No USERSTATE for messages sent via Helix
+    fun handleOwnMessage(
+        channel: UserName,
+        tags: Map<String, String>,
+    ) {
+        val badges = tags["badges"]?.split(",")
+        _userState.update { current ->
+            current.copy(
+                moderationChannels = current.moderationChannels.updatedModeration(channel, tags),
+                vipChannels =
+                    when {
+                        badges == null -> current.vipChannels
+                        badges.any { it.startsWith("vip/") } -> current.vipChannels + channel
+                        else -> current.vipChannels - channel
+                    },
+            )
+        }
     }
 
     fun clearUserStateEmotes() {
@@ -121,6 +121,19 @@ class UserStateRepository(
 
     fun clear() {
         _userState.update { UserState() }
+    }
+
+    private fun Set<UserName>.updatedModeration(
+        channel: UserName,
+        tags: Map<String, String>,
+    ): Set<UserName> {
+        val badges = tags["badges"]?.split(",")
+        val hasModeration = badges?.any { it.contains("broadcaster") || it.contains("moderator") } == true || tags["user-type"] == "mod"
+        return when {
+            hasModeration -> this + channel
+            badges != null -> this - channel
+            else -> this
+        }
     }
 
     companion object {

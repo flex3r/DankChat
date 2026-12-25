@@ -20,7 +20,7 @@ data class UserState(
         else -> REGULAR_SEND_DELAY
     }
 
-    private fun hasHighRateLimit(channel: UserName): Boolean = channel in moderationChannels || channel in vipChannels
+    fun hasHighRateLimit(channel: UserName): Boolean = channel in moderationChannels || channel in vipChannels
 
     companion object {
         private val REGULAR_SEND_DELAY = 1200.milliseconds

@@ -648,23 +648,17 @@ class ChatEventProcessor(
         usersRepository.cacheUserColor(message.name, message.userId, message.color)
 
         if (message.name == authDataStore.userName) {
-            val userState = userStateRepository.userState.value
-            val hasVip = message.badges.any { badge -> badge.badgeTag?.startsWith("vip") == true }
+            userStateRepository.handleOwnMessage(message.channel, message.tags)
             sendWaitRepository.onOwnMessage(
                 channel = message.channel,
                 slowModeSeconds = channelRepository.getRoomState(message.channel)?.slowModeWaitTime,
-                hasHighRateLimit = message.channel in userState.moderationChannels || message.channel in userState.vipChannels || hasVip,
+                hasHighRateLimit = userStateRepository.userState.value.hasHighRateLimit(message.channel),
             )
             val previousSentMessage = getLastMessage(message.channel).orEmpty()
             val previousTypedMessage = getLastMessageForDisplay(message.channel).orEmpty()
             val lastMessageWasCommand = previousTypedMessage.startsWith('.') || previousTypedMessage.startsWith('/')
             if (!lastMessageWasCommand && previousSentMessage.withoutInvisibleChar != message.originalMessage.withoutInvisibleChar) {
                 setLastMessage(channel = message.channel, sent = message.originalMessage, typed = message.originalMessage.withoutInvisibleChar)
-            }
-
-            when {
-                hasVip -> userStateRepository.addVipChannel(message.channel)
-                else -> userStateRepository.removeVipChannel(message.channel)
             }
         }
 
