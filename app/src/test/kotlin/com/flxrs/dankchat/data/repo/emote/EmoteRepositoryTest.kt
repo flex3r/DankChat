@@ -6,6 +6,9 @@ import com.flxrs.dankchat.data.api.cache.CachedUserEmotes
 import com.flxrs.dankchat.data.api.cache.UserEmoteCache
 import com.flxrs.dankchat.data.api.helix.HelixApiClient
 import com.flxrs.dankchat.data.api.helix.dto.UserEmoteDto
+import com.flxrs.dankchat.data.api.seventv.dto.SevenTVEmoteSetDto
+import com.flxrs.dankchat.data.api.seventv.dto.SevenTVUserDataDto
+import com.flxrs.dankchat.data.api.seventv.dto.SevenTVUserDto
 import com.flxrs.dankchat.data.irc.IrcMessage
 import com.flxrs.dankchat.data.repo.channel.Channel
 import com.flxrs.dankchat.data.repo.channel.ChannelRepository
@@ -23,6 +26,7 @@ import com.flxrs.dankchat.data.twitch.message.Message
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.TwitchGif
 import com.flxrs.dankchat.di.DispatchersProvider
+import com.flxrs.dankchat.preferences.chat.ChatSettings
 import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -43,6 +47,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 
 @ExtendWith(MockKExtension::class)
 internal class EmoteRepositoryTest {
@@ -599,6 +604,24 @@ internal class EmoteRepositoryTest {
 
         assertEquals("FeelsDankMan [GIF]", result.message)
         assertEquals(listOf(13..18), result.gifPositions)
+    }
+
+    @Test
+    fun `emote set that was turned off no longer belongs to the channel`() {
+        every { dispatchersProvider.default } returns Dispatchers.Unconfined
+        every { chatSettings.settings } returns flowOf(ChatSettings())
+        val channel = "forsen".toUserName()
+        val user = SevenTVUserDto(id = "1", user = SevenTVUserDataDto(id = "user", connections = emptyList()), emoteSet = SevenTVEmoteSetDto(id = "set", name = "set", emotes = null))
+
+        runBlocking {
+            emoteRepository.setSevenTVEmotes(channel, user)
+            assertEquals(expected = channel, actual = emoteRepository.getChannelForSevenTVEmoteSet("set"))
+
+            emoteRepository.setSevenTVEmotes(channel, user.copy(emoteSet = null))
+        }
+
+        assertNull(emoteRepository.getChannelForSevenTVEmoteSet("set"))
+        assertEquals(expected = "user", actual = emoteRepository.getSevenTVUserDetails(channel)?.id)
     }
 
     private fun gifMessage(

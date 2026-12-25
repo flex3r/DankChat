@@ -133,6 +133,17 @@ internal class DataRepositorySevenTVTest {
     }
 
     @Test
+    fun `removed channel without an active emote set is unsubscribed from its user`() = runTest(testDispatcher) {
+        every { emoteRepository.hasChannel(channel) } returns false
+        every { emoteRepository.getSevenTVUserDetails(channel) } returns SevenTVUserDetails(id = "user", activeEmoteSetId = null, connectionIndex = 0)
+
+        repository.removeChannels(listOf(channel))
+
+        coVerify { sevenTVEventApiClient.unsubscribeUser("user") }
+        coVerify(exactly = 0) { sevenTVEventApiClient.unsubscribeEmoteSet(any()) }
+    }
+
+    @Test
     fun `channel that was added again keeps its subscriptions`() = runTest(testDispatcher) {
         every { emoteRepository.getSevenTVUserDetails(channel) } returns SevenTVUserDetails(id = "user", activeEmoteSetId = "current", connectionIndex = 0)
 

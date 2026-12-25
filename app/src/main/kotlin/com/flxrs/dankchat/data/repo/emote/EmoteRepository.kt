@@ -677,22 +677,16 @@ class EmoteRepository(
         userDto: SevenTVUserDto,
     ) = withContext(dispatchersProvider.default) {
         val emoteSet = userDto.emoteSet
-        if (emoteSet == null) {
-            // The channel has a 7TV account but no active emote set
-            channelEmoteStates[channel]?.update { it.copy(sevenTvEmotes = emptyList()) }
-            return@withContext
-        }
-        val emoteSetId = emoteSet.id
-        val emoteList = emoteSet.emotes.orEmpty()
-
         sevenTvChannelDetails[channel] =
             SevenTVUserDetails(
                 id = userDto.user.id,
-                activeEmoteSetId = emoteSetId,
+                activeEmoteSetId = emoteSet?.id,
                 connectionIndex = userDto.user.connections.indexOfFirst { it.platform == SevenTVUserConnection.twitch },
             )
         val sevenTvEmotes =
-            emoteList
+            emoteSet
+                ?.emotes
+                .orEmpty()
                 .filterUnlistedIfEnabled()
                 .mapNotNull { emote ->
                     parseSevenTVEmote(emote, EmoteType.ChannelSevenTVEmote(emote.data?.owner?.displayName, emote.data?.baseName?.takeIf { emote.name != it }))
