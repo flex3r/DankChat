@@ -63,8 +63,14 @@ class MentionViewModel(
         _currentTab.value = index
     }
 
-    fun setSheetOpen(isOpen: Boolean) {
-        isSheetOpen.value = isOpen
+    // The tab of the previous sheet is still set, counts must not be cleared for it
+    fun onSheetOpened(initialTab: Int) {
+        _currentTab.value = initialTab
+        isSheetOpen.value = true
+    }
+
+    fun onSheetClosed() {
+        isSheetOpen.value = false
     }
 
     fun clearWhisperMentionCount() {

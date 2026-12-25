@@ -118,8 +118,8 @@ fun MentionSheet(
     val whisperMentionCount by mentionViewModel.whisperMentionCount.collectAsStateWithLifecycle()
 
     DisposableEffect(mentionViewModel) {
-        mentionViewModel.setSheetOpen(true)
-        onDispose { mentionViewModel.setSheetOpen(false) }
+        mentionViewModel.onSheetOpened(pagerState.currentPage)
+        onDispose { mentionViewModel.onSheetClosed() }
     }
 
     SideEffect(pagerState.currentPage) {
