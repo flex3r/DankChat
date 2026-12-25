@@ -121,38 +121,23 @@ class SevenTVEventApiClient(
 
     val messages = _messages.asSharedFlow()
 
-    suspend fun subscribeUser(userId: String) {
-        if (!chatSettingsDataStore.settings.first().sevenTVLiveEmoteUpdates) {
-            return
-        }
-
+    // Subscriptions are kept while live updates are off, they are sent once a connection is open
+    fun subscribeUser(userId: String) {
         val request = SubscribeRequest.userUpdates(userId)
         addSubscription(request)
     }
 
-    suspend fun subscribeEmoteSet(emoteSetId: String) {
-        if (!chatSettingsDataStore.settings.first().sevenTVLiveEmoteUpdates) {
-            return
-        }
-
+    fun subscribeEmoteSet(emoteSetId: String) {
         val request = SubscribeRequest.emoteSetUpdates(emoteSetId)
         addSubscription(request)
     }
 
-    suspend fun unsubscribeUser(userId: String) {
-        if (!chatSettingsDataStore.settings.first().sevenTVLiveEmoteUpdates) {
-            return
-        }
-
+    fun unsubscribeUser(userId: String) {
         val request = UnsubscribeRequest.userUpdates(userId)
         removeSubscription(request)
     }
 
-    suspend fun unsubscribeEmoteSet(emoteSetId: String) {
-        if (!chatSettingsDataStore.settings.first().sevenTVLiveEmoteUpdates) {
-            return
-        }
-
+    fun unsubscribeEmoteSet(emoteSetId: String) {
         val request = UnsubscribeRequest.emoteSetUpdates(emoteSetId)
         removeSubscription(request)
     }
