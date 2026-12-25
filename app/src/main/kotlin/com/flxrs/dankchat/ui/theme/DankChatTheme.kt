@@ -30,6 +30,8 @@ import org.koin.compose.koinInject
 data class AdaptiveColors(
     val onSurfaceLight: Color,
     val onSurfaceDark: Color,
+    // Whether the app shows its dark colors, which can differ from the system setting
+    val isDark: Boolean,
 )
 
 val LocalAdaptiveColors =
@@ -37,6 +39,7 @@ val LocalAdaptiveColors =
         AdaptiveColors(
             onSurfaceLight = lightColorScheme().onSurface,
             onSurfaceDark = darkColorScheme().onSurface,
+            isDark = false,
         )
     }
 
@@ -112,6 +115,7 @@ fun DankChatTheme(content: @Composable () -> Unit) {
         AdaptiveColors(
             onSurfaceLight = lightColorScheme.onSurface,
             onSurfaceDark = darkColorScheme.onSurface,
+            isDark = darkTheme,
         )
     val colors = when {
         darkTheme -> darkColorScheme

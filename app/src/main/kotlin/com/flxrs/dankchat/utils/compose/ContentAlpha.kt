@@ -17,13 +17,13 @@
 package com.flxrs.dankchat.utils.compose
 
 import androidx.annotation.FloatRange
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.luminance
+import com.flxrs.dankchat.ui.theme.LocalAdaptiveColors
 
 /**
  * Default alpha levels used by Material components.
@@ -85,7 +85,7 @@ object ContentAlpha {
         @FloatRange(from = 0.0, to = 1.0) lowContrastAlpha: Float,
     ): Float {
         val contentColor = LocalContentColor.current
-        val isDarkTheme = isSystemInDarkTheme()
+        val isDarkTheme = LocalAdaptiveColors.current.isDark
         return if (isDarkTheme) {
             if (contentColor.luminance() < 0.5) highContrastAlpha else lowContrastAlpha
         } else {

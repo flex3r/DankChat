@@ -1,7 +1,6 @@
 package com.flxrs.dankchat.preferences.notifications.highlights
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -93,6 +92,7 @@ import com.flxrs.dankchat.preferences.components.NavigationBarSpacer
 import com.flxrs.dankchat.preferences.components.PreferenceTabRow
 import com.flxrs.dankchat.preferences.notifications.InvalidRegexSupportingText
 import com.flxrs.dankchat.ui.chat.ChatMessageMapper
+import com.flxrs.dankchat.ui.theme.LocalAdaptiveColors
 import com.flxrs.dankchat.utils.compose.HexColorPicker
 import com.flxrs.dankchat.utils.compose.animatedAppBarColor
 import com.flxrs.dankchat.utils.compose.rememberModalSheetState
@@ -485,7 +485,7 @@ private fun MessageHighlightItem(
                 )
             }
         }
-        val isDark = isSystemInDarkTheme()
+        val isDark = LocalAdaptiveColors.current.isDark
         val defaultColor =
             when (item.type) {
                 MessageHighlightItem.Type.Subscription, MessageHighlightItem.Type.Announcement -> ChatMessageMapper.defaultHighlightColorInt(HighlightType.Subscription, isDark)
@@ -545,7 +545,7 @@ private fun UserHighlightItem(
                         enabled = item.enabled && item.notificationsEnabled,
                     )
                 }
-                val defaultColor = ChatMessageMapper.defaultHighlightColorInt(HighlightType.Username, isSystemInDarkTheme())
+                val defaultColor = ChatMessageMapper.defaultHighlightColorInt(HighlightType.Username, LocalAdaptiveColors.current.isDark)
                 HighlightColorPicker(
                     color = item.customColor ?: defaultColor,
                     defaultColor = defaultColor,
@@ -628,7 +628,7 @@ private fun BadgeHighlightItem(
                         enabled = item.enabled && item.notificationsEnabled,
                     )
                 }
-                val defaultColor = ChatMessageMapper.defaultHighlightColorInt(HighlightType.Username, isSystemInDarkTheme())
+                val defaultColor = ChatMessageMapper.defaultHighlightColorInt(HighlightType.Username, LocalAdaptiveColors.current.isDark)
                 HighlightColorPicker(
                     color = item.customColor ?: defaultColor,
                     defaultColor = defaultColor,

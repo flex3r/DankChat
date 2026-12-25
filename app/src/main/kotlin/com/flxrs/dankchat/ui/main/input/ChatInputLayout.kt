@@ -15,7 +15,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -138,6 +137,7 @@ import com.flxrs.dankchat.preferences.appearance.InputAction
 import com.flxrs.dankchat.ui.main.InputState
 import com.flxrs.dankchat.ui.main.QuickActionsMenu
 import com.flxrs.dankchat.ui.main.TheaterChatModeIcon
+import com.flxrs.dankchat.ui.theme.LocalAdaptiveColors
 import com.flxrs.dankchat.utils.compose.predictiveBackScale
 import com.flxrs.dankchat.utils.resolve
 import com.materialkolor.ktx.blend
@@ -706,7 +706,7 @@ private fun InputActionButton(
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val contextualTint = when {
-        !isSystemInDarkTheme() -> primary
+        !LocalAdaptiveColors.current.isDark -> primary
         else -> primary.blend(to = MaterialTheme.colorScheme.onSurface, amount = 0.2f)
     }
 
