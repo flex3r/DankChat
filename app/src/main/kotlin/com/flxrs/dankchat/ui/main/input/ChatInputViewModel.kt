@@ -558,8 +558,14 @@ class ChatInputViewModel(
 
     fun setRepeatedSend(enabled: Boolean) {
         val message = textFieldState.text.toString()
+        // Repeated messages go to the channel, a whisper must not end up there and an announcement would lose its command
+        val canRepeat =
+            when (inputMode.value) {
+                is InputMode.Whisper, InputMode.Announce -> false
+                is InputMode.Reply, InputMode.Default -> true
+            }
         repeatedSend.update {
-            RepeatedSendData(enabled, message)
+            RepeatedSendData(enabled && canRepeat, message)
         }
     }
 

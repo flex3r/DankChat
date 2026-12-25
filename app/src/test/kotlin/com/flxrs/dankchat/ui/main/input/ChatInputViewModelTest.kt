@@ -179,6 +179,32 @@ internal class ChatInputViewModelTest {
         coVerify(exactly = 3) { chatRepository.sendMessage("forsenE", null, false) }
     }
 
+    @Test
+    fun `whisper is not repeated into the channel`() = runTest(testDispatcher) {
+        val viewModel = createViewModel()
+        viewModel.setWhisperTarget(UserName("user"))
+        viewModel.type("private")
+
+        viewModel.setRepeatedSend(true)
+        advanceTimeBy(2_500L)
+        viewModel.setRepeatedSend(false)
+
+        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any()) }
+    }
+
+    @Test
+    fun `announcement is not repeated as a normal message`() = runTest(testDispatcher) {
+        val viewModel = createViewModel()
+        viewModel.setAnnouncing(true)
+        viewModel.type("forsenE")
+
+        viewModel.setRepeatedSend(true)
+        advanceTimeBy(2_500L)
+        viewModel.setRepeatedSend(false)
+
+        coVerify(exactly = 0) { chatRepository.sendMessage(any(), any(), any()) }
+    }
+
     private fun createViewModel(): ChatInputViewModel {
         val viewModel =
             ChatInputViewModel(
