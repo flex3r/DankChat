@@ -57,6 +57,7 @@ import kotlinx.serialization.json.decodeFromJsonElement
 import java.io.IOException
 import kotlin.random.Random
 import kotlin.random.nextLong
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 private val logger = KotlinLogging.logger("EventSubClient")
@@ -69,6 +70,7 @@ class EventSubClient(
     httpClient: HttpClient,
     dispatchersProvider: DispatchersProvider,
     private val defaultUrl: String = DEFAULT_URL,
+    private val subscribeRetryDelay: Duration = SUBSCRIBE_RETRY_DELAY,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + dispatchersProvider.io)
     private var session: DefaultClientWebSocketSession? = null
@@ -78,6 +80,12 @@ class EventSubClient(
     private val wantedSubscriptions = ConcurrentSet<EventSubTopic>()
     private val subscriptions = MutableStateFlow<Set<SubscribedTopic>>(emptySet())
     private val subscriptionMutex = Mutex()
+
+    // Guarded by subscriptionMutex
+    private val subscriptionRetryJobs = mutableMapOf<EventSubTopic, Job>()
+
+    // Sessions whose subscriptions are still alive, a migration carries them over from the old session
+    private val liveSessionIds = mutableSetOf<String>()
     private val _state = MutableStateFlow<EventSubClientState>(EventSubClientState.Disconnected)
 
     private val eventsChannel = Channel<EventSubMessage>(Channel.UNLIMITED)
@@ -113,7 +121,7 @@ class EventSubClient(
             else -> {
                 previousConnectionJob = null
                 connectionJob?.cancel()
-                subscriptions.update { emptySet() }
+                clearSubscriptions()
                 _state.update { EventSubClientState.Connecting }
             }
         }
@@ -174,6 +182,7 @@ class EventSubClient(
                                         ?.let { keepAliveTimeout = (it * 2).seconds }
                                     logger.info { "[EventSub]($sessionId) received welcome message, status=${message.payload.session.status}" }
                                     emitSystemMessage(message = "[EventSub]($sessionId) received welcome message, status=${message.payload.session.status}")
+                                    onSessionStarted(message.payload.session.id, isMigration)
                                     _state.update { EventSubClientState.Connected(message.payload.session.id) }
 
                                     if (isMigration) {
@@ -280,12 +289,8 @@ class EventSubClient(
                 .getOrElse {
                     logger.error { "[EventSub] failed to subscribe: $it" }
                     emitSystemMessage(message = "[EventSub] failed to subscribe: $it")
-                    if (it.isTransient() && attempt < SUBSCRIBE_MAX_ATTEMPTS) {
-                        scope.launch {
-                            delay(SUBSCRIBE_RETRY_DELAY * attempt)
-                            logger.info { "[EventSub] retrying subscription to ${topic.shortFormatted()}, attempt ${attempt + 1}" }
-                            subscribe(topic, attempt + 1)
-                        }
+                    if (it.isTransient()) {
+                        scheduleSubscriptionRetry(topic, connectedState.sessionId, attempt)
                     }
                     return@withLock
                 }
@@ -296,9 +301,31 @@ class EventSubClient(
             return@withLock
         }
 
+        if (!addSubscription(connectedState.sessionId, SubscribedTopic(subscription, topic))) {
+            logger.info { "[EventSub] discarding subscription to ${topic.shortFormatted()}, its session has ended" }
+            return@withLock
+        }
+
         logger.debug { "[EventSub] subscribed to $topic" }
         emitSystemMessage(message = "[EventSub] subscribed to ${topic.shortFormatted()}")
-        subscriptions.update { it + SubscribedTopic(subscription, topic) }
+    }
+
+    private fun scheduleSubscriptionRetry(
+        topic: EventSubTopic,
+        sessionId: String,
+        attempt: Int,
+    ) {
+        val retryDelay = subscribeRetryDelay * (1 shl (attempt - 1).coerceAtMost(SUBSCRIBE_RETRY_MAX_BACKOFF_STEPS))
+        val retryJob =
+            scope.launch {
+                delay(retryDelay)
+                // A new session subscribes to all wanted topics on its own
+                if (isSessionLive(sessionId)) {
+                    logger.info { "[EventSub] retrying subscription to ${topic.shortFormatted()}, attempt ${attempt + 1}" }
+                    subscribe(topic, attempt + 1)
+                }
+            }
+        subscriptionRetryJobs.put(topic, retryJob)?.cancel()
     }
 
     suspend fun unsubscribe(topic: SubscribedTopic) {
@@ -323,7 +350,7 @@ class EventSubClient(
         connectionJob?.cancel()
         connectionJob = null
         wantedSubscriptions.clear()
-        subscriptions.update { emptySet() }
+        clearSubscriptions()
         _state.update { EventSubClientState.Disconnected }
     }
 
@@ -467,9 +494,42 @@ class EventSubClient(
 
         // A migration that fails before its welcome falls back to a fresh session, the old one would duplicate notifications
         closePreviousConnection()
-        subscriptions.update { emptySet() }
+        clearSubscriptions()
         _state.update { EventSubClientState.Disconnected }
         return true
+    }
+
+    @Synchronized
+    private fun onSessionStarted(
+        sessionId: String,
+        isMigration: Boolean,
+    ) {
+        if (!isMigration) {
+            clearSubscriptions()
+        }
+        liveSessionIds += sessionId
+    }
+
+    @Synchronized
+    private fun isSessionLive(sessionId: String): Boolean = sessionId in liveSessionIds
+
+    @Synchronized
+    private fun addSubscription(
+        sessionId: String,
+        subscription: SubscribedTopic,
+    ): Boolean {
+        if (sessionId !in liveSessionIds) {
+            return false
+        }
+
+        subscriptions.update { it + subscription }
+        return true
+    }
+
+    @Synchronized
+    private fun clearSubscriptions() {
+        liveSessionIds.clear()
+        subscriptions.update { emptySet() }
     }
 
     @Synchronized
@@ -525,7 +585,7 @@ class EventSubClient(
         const val RECONNECT_BASE_DELAY = 1_000L
         const val RECONNECT_MAX_BACKOFF_STEPS = 6
         val DEFAULT_KEEPALIVE_TIMEOUT = 60.seconds
-        const val SUBSCRIBE_MAX_ATTEMPTS = 3
+        const val SUBSCRIBE_RETRY_MAX_BACKOFF_STEPS = 6
         val SUBSCRIPTION_TIMEOUT = 5.seconds
         val SUBSCRIBE_RETRY_DELAY = 5.seconds
     }
