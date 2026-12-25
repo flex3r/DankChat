@@ -18,6 +18,7 @@ import io.ktor.util.collections.ConcurrentSet
 import io.ktor.websocket.Frame
 import io.ktor.websocket.close
 import io.ktor.websocket.readText
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Job
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
@@ -41,6 +43,7 @@ import java.util.UUID
 import kotlin.random.Random
 import kotlin.random.nextLong
 import kotlin.time.Clock
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -56,6 +59,7 @@ class PubSubConnection(
     private val oAuth: String,
     private val jsonFormat: Json,
     private val serviceActive: StateFlow<Boolean>,
+    private val pongTimeout: Duration = PONG_TIMEOUT,
 ) {
     @Volatile
     private var session: DefaultClientWebSocketSession? = null
@@ -65,6 +69,10 @@ class PubSubConnection(
 
     @Volatile
     private var awaitingPong = false
+
+    @Volatile
+    private var pongReceived: CompletableDeferred<Unit>? = null
+    private var verifyJob: Job? = null
 
     // mutated only via PubSubManager (serialized by its mutex), but read concurrently by the message loop
     private val topics = ConcurrentSet<PubSubTopic>()
@@ -217,6 +225,7 @@ class PubSubConnection(
         return remainingTopics.toSet()
     }
 
+    @Synchronized
     fun close() {
         val currentSession = session
         session = null
@@ -236,8 +245,40 @@ class PubSubConnection(
     }
 
     fun reconnectIfNecessary() {
-        if (connected || connectionJob?.isActive == true) return
-        logger.info { "[PubSub $tag] connection lost, reconnecting" }
+        val currentSession = session
+        if (currentSession == null && connectionJob?.isActive == true) {
+            return
+        }
+
+        if (currentSession == null || !connected) {
+            logger.info { "[PubSub $tag] connection lost, reconnecting" }
+            reconnect()
+            return
+        }
+
+        if (verifyJob?.isActive != true) {
+            verifyJob = verifyConnection(currentSession)
+        }
+    }
+
+    // session.isActive doesn't detect dead TCP sockets
+    private fun verifyConnection(currentSession: DefaultClientWebSocketSession) = scope.launch {
+        val pong = CompletableDeferred<Unit>()
+        pongReceived = pong
+        runCatching { currentSession.send(Frame.Text(PING_PAYLOAD)) }
+        val received = withTimeoutOrNull(pongTimeout) { pong.await() }
+        if (received == null) {
+            reconnectDeadSession(currentSession)
+        }
+    }
+
+    @Synchronized
+    private fun reconnectDeadSession(deadSession: DefaultClientWebSocketSession) {
+        if (session !== deadSession) {
+            return
+        }
+
+        logger.info { "[PubSub $tag] no pong received, reconnecting" }
         reconnect()
     }
 
@@ -283,6 +324,7 @@ class PubSubConnection(
         when (type) {
             "PONG" -> {
                 awaitingPong = false
+                pongReceived?.complete(Unit)
             }
 
             "RECONNECT" -> {
@@ -434,6 +476,7 @@ class PubSubConnection(
         private val RECONNECT_BASE_DELAY = 1.seconds
         private const val RECONNECT_MAX_BACKOFF_STEPS = 6
         private val PING_INTERVAL = 5.minutes
+        private val PONG_TIMEOUT = 10.seconds
         private const val PING_PAYLOAD = """{"type":"PING"}"""
         private const val PUBSUB_URL = "wss://pubsub-edge.twitch.tv"
         private val POINT_REDEMPTION_TOPICS = setOf("reward-redeemed", "automatic-reward-redeemed")

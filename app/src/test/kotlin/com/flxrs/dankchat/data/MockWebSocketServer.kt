@@ -15,6 +15,7 @@ import okhttp3.WebSocketListener
 /** Accepts websocket connections of clients with a fixed url, [httpClient] sends all of their requests here. */
 class MockWebSocketServer(
     maxConnections: Int = 5,
+    private val onFrame: (socket: WebSocket, text: String) -> Unit = { _, _ -> },
     private val onOpen: (socket: WebSocket, connectionNumber: Int) -> Unit = { _, _ -> },
 ) : AutoCloseable {
     private val server = MockWebServer()
@@ -38,6 +39,7 @@ class MockWebSocketServer(
                 text: String,
             ) {
                 _frames.updateAndGet { it + text }
+                onFrame(webSocket, text)
             }
         }
 
