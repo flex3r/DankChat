@@ -16,6 +16,7 @@ data class DeveloperSettings(
     val isPubSubShutdown: Boolean get() = System.currentTimeMillis() > PUBSUB_SHUTDOWN_MILLIS
     val shouldUseEventSub: Boolean get() = eventSubEnabled || isPubSubShutdown
     val shouldUsePubSub: Boolean get() = !shouldUseEventSub
+    val shouldUseIrcWriteConnection: Boolean get() = chatSendProtocol == ChatSendProtocol.IRC || bypassCommandHandling
 
     companion object {
         private const val PUBSUB_SHUTDOWN_MILLIS = 1744653600000 // 2025-04-14T18:00:00.000Z

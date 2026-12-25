@@ -19,6 +19,7 @@ import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import com.flxrs.dankchat.preferences.chat.CustomCommand
 import com.flxrs.dankchat.preferences.chat.SuggestionType
 import com.flxrs.dankchat.preferences.developer.ChatSendProtocol
+import com.flxrs.dankchat.preferences.developer.DeveloperSettings
 import com.flxrs.dankchat.preferences.developer.DeveloperSettingsDataStore
 import com.flxrs.dankchat.utils.DateTimeUtils.calculateUptime
 import com.flxrs.dankchat.utils.TextResource
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -67,8 +69,9 @@ class CommandRepository(
     private val commandShortcutTriggers = CommandShortcut.entries.map { it.trigger }
 
     private val commandTriggers =
-        chatSettingsDataStore.commands.map { customCommands ->
-            defaultCommandTriggers + commandShortcutTriggers + TwitchCommandRepository.ALL_COMMAND_TRIGGERS + customCommands.map(CustomCommand::trigger)
+        combine(chatSettingsDataStore.commands, developerSettingsDataStore.settings) { customCommands, developerSettings ->
+            val twitchCommandTriggers = TwitchCommandRepository.ALL_COMMAND_TRIGGERS.withoutUnavailable(developerSettings)
+            defaultCommandTriggers + commandShortcutTriggers + twitchCommandTriggers + customCommands.map(CustomCommand::trigger)
         }
 
     init {
@@ -118,7 +121,7 @@ class CommandRepository(
 
         val (trigger, args) = triggerAndArgsOrNull(message) ?: return CommandResult.NotFound
 
-        if (twitchCommandRepository.isIrcCommand(trigger)) {
+        if (twitchCommandRepository.isIrcCommand(trigger) && developerSettingsDataStore.current().chatSendProtocol == ChatSendProtocol.IRC) {
             return CommandResult.IrcCommand
         }
 
@@ -327,11 +330,17 @@ class CommandRepository(
         val commands =
             twitchCommandRepository
                 .getAvailableCommandTriggers(roomState, userState)
+                .withoutUnavailable(developerSettingsDataStore.current())
                 .plus(defaultCommandTriggers)
                 .plus(commandShortcutTriggers)
                 .joinToString(separator = " ")
 
         return CommandResult.AcceptedWithResponse(TextResource.Res(R.string.cmd_help_response, persistentListOf(commands)))
+    }
+
+    private fun List<String>.withoutUnavailable(settings: DeveloperSettings): List<String> = when {
+        settings.shouldUseIrcWriteConnection -> this
+        else -> this - TwitchCommandRepository.IRC_ONLY_COMMAND_TRIGGERS.toSet()
     }
 
     private fun checkUserCommands(trigger: String): CommandResult {

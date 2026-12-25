@@ -1050,6 +1050,8 @@ class TwitchCommandRepository(
         // allowing "/me", dot-only messages and escaped variants like "/ text" or ". text"
         private val UNKNOWN_COMMAND_REGEX = """^(?:\.(?!\.|$)|/)(?!me(?:\s|$)|\s)""".toRegex(RegexOption.IGNORE_CASE)
 
+        val IRC_ONLY_COMMAND_TRIGGERS = asCommandTriggers("disconnect")
+
         fun isUnknownCommand(message: String): Boolean = UNKNOWN_COMMAND_REGEX.containsMatchIn(message)
 
         val ALL_COMMAND_TRIGGERS = ALLOWED_IRC_COMMAND_TRIGGERS + TwitchCommand.ALL_COMMANDS.flatMap { asCommandTriggers(it.trigger) }

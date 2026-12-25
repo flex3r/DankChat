@@ -7,6 +7,7 @@ import com.flxrs.dankchat.data.twitch.chat.ChatConnection
 import com.flxrs.dankchat.data.twitch.pubsub.PubSubManager
 import com.flxrs.dankchat.di.READ_CONNECTION
 import com.flxrs.dankchat.di.WRITE_CONNECTION
+import com.flxrs.dankchat.preferences.developer.DeveloperSettingsDataStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -21,6 +22,7 @@ class ConnectionDebugSection(
     private val eventSubClient: EventSubClient,
     private val pubSubManager: PubSubManager,
     private val sevenTVEventApiClient: SevenTVEventApiClient,
+    private val developerSettingsDataStore: DeveloperSettingsDataStore,
 ) : DebugSection {
     override val order = 3
     override val baseTitle = "Connection"
@@ -55,7 +57,12 @@ class ConnectionDebugSection(
                 }
 
             val ircReadStatus = if (ircRead) "Connected" else "Disconnected"
-            val ircWriteStatus = if (ircWrite) "Connected" else "Disconnected"
+            val ircWriteStatus =
+                when {
+                    ircWrite -> "Connected"
+                    !developerSettingsDataStore.current().shouldUseIrcWriteConnection -> "Not used"
+                    else -> "Disconnected"
+                }
 
             DebugSectionSnapshot(
                 title = baseTitle,
