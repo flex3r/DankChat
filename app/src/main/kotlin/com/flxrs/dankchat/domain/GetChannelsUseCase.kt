@@ -44,7 +44,6 @@ class GetChannelsUseCase(
             roomStatePairs.map {
                 Channel(id = it.channelId, name = it.channel, displayName = it.channel.toDisplayName(), avatarUrl = null)
             } + remainingPairs
-        channelRepository.cacheChannels(roomStateChannels)
 
         channels + roomStateChannels
     }

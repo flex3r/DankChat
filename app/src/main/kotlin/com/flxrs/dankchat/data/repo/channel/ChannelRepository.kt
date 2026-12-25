@@ -183,10 +183,6 @@ class ChannelRepository(
         return@withContext cached + channels
     }
 
-    fun cacheChannels(channels: List<Channel>) {
-        channels.forEach { channelCache[it.name] = it }
-    }
-
     fun initRoomState(channel: UserName) {
         roomStateFlows.putIfAbsent(channel, MutableSharedFlow(replay = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST))
     }
