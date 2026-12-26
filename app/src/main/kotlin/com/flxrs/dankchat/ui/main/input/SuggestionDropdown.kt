@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flxrs.dankchat.ui.chat.emote.EmoteImage
 import com.flxrs.dankchat.ui.chat.suggestion.Suggestion
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import kotlinx.collections.immutable.ImmutableList
 
 private val SUGGESTION_DROPDOWN_MAX_HEIGHT = 250.dp
@@ -83,8 +84,9 @@ fun SuggestionDropdown(
                 targetOffsetY = { fullHeight -> fullHeight / 4 },
             ) + fadeOut() + scaleOut(targetScale = 0.92f),
     ) {
+        val shownSuggestions = rememberWhileOpen(isOpen = suggestions.isNotEmpty(), value = suggestions)
         val listState = rememberLazyListState()
-        LaunchedEffect(suggestions) {
+        LaunchedEffect(shownSuggestions) {
             listState.scrollToItem(0)
         }
 
@@ -105,7 +107,7 @@ fun SuggestionDropdown(
                         .animateContentSize(),
             ) {
                 itemsIndexed(
-                    suggestions,
+                    shownSuggestions,
                     // Position-independent keys so filter changes reuse rows instead of rebuilding them
                     key = { _, suggestion ->
                         when (suggestion) {
@@ -120,7 +122,12 @@ fun SuggestionDropdown(
                     SuggestionItem(
                         suggestion = suggestion,
                         animateEmotes = animateEmotes,
-                        onClick = { onSuggestionClick(suggestion) },
+                        onClick = {
+                            // Still clickable during the exit animation
+                            if (suggestions.isNotEmpty()) {
+                                onSuggestionClick(suggestion)
+                            }
+                        },
                     )
                 }
             }

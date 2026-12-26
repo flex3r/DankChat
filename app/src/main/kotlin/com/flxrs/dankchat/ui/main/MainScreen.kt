@@ -1020,7 +1020,6 @@ fun MainScreen(
                             debugMode = mainState.debugMode,
                         ),
                     pinnedActions = mainState.inputActions,
-                    isAudioOnly = isAudioOnly,
                     menuExpanded = fabMenuExpanded,
                     onMenuExpandedChange = { fabMenuExpanded = it },
                 )

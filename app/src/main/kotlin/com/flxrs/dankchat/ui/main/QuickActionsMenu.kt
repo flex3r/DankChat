@@ -64,7 +64,6 @@ fun QuickActionsMenu(
     surfaceColor: Color,
     actionState: InputActionsState,
     visibleActions: ImmutableList<InputAction>,
-    isAudioOnly: Boolean,
     tourState: TourOverlayState,
     hasAnyConfiguredActions: Boolean,
     onActionClick: (InputAction) -> Unit,
@@ -118,7 +117,7 @@ fun QuickActionsMenu(
                         text = {
                             Text(
                                 stringResource(
-                                    if (isAudioOnly) R.string.menu_exit_audio_only else R.string.menu_audio_only,
+                                    if (actionState.isAudioOnly) R.string.menu_exit_audio_only else R.string.menu_audio_only,
                                 ),
                             )
                         },
@@ -126,7 +125,7 @@ fun QuickActionsMenu(
                         enabled = actionState.enabled,
                         leadingIcon = {
                             Icon(
-                                imageVector = if (isAudioOnly) Icons.Outlined.Videocam else Icons.Default.Headphones,
+                                imageVector = if (actionState.isAudioOnly) Icons.Outlined.Videocam else Icons.Default.Headphones,
                                 contentDescription = null,
                             )
                         },

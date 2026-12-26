@@ -123,6 +123,7 @@ import com.flxrs.dankchat.ui.theme.toolbarPillColor
 import com.flxrs.dankchat.utils.compose.PagerTabIndicator
 import com.flxrs.dankchat.utils.compose.predictiveBackScale
 import com.flxrs.dankchat.utils.compose.rememberPagerTabIndicatorState
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import com.flxrs.dankchat.utils.compose.reportPosition
 import com.flxrs.dankchat.utils.compose.selectedIndicatorBar
 import kotlinx.collections.immutable.toImmutableList
@@ -546,18 +547,8 @@ fun FloatingToolbar(
                                                 .widthIn(min = 180.dp, max = 280.dp)
                                                 .heightIn(max = quickSwitchMaxHeightDp),
                                     ) {
-                                        // Freeze the displayed selection while the dropdown is closing so the newly
-                                        // picked row doesn't flash as selected before the exit animation completes.
-                                        var frozenSelection by remember { mutableStateOf<Int?>(null) }
-                                        LaunchedEffect(showQuickSwitch) {
-                                            if (showQuickSwitch) {
-                                                frozenSelection = null
-                                            } else if (frozenSelection != null) {
-                                                delay(QUICK_SWITCH_FREEZE_MS)
-                                                frozenSelection = null
-                                            }
-                                        }
-                                        val displaySelectedIndex = frozenSelection ?: selectedIndex
+                                        val shownSelectedIndex = rememberWhileOpen(isOpen = showQuickSwitch, value = selectedIndex)
+                                        val shownTabs = rememberWhileOpen(isOpen = showQuickSwitch, value = tabState.tabs)
                                         Column(
                                             modifier =
                                                 Modifier
@@ -566,8 +557,8 @@ fun FloatingToolbar(
                                                     .padding(vertical = 8.dp),
                                         ) {
                                             val selectedIndicatorColor = MaterialTheme.colorScheme.primary
-                                            tabState.tabs.forEachIndexed { index, tab ->
-                                                val isSelected = index == displaySelectedIndex
+                                            shownTabs.forEachIndexed { index, tab ->
+                                                val isSelected = index == shownSelectedIndex
                                                 val hasActivity = tab.mentionCount > 0 || tab.hasUnread
                                                 Row(
                                                     modifier =
@@ -575,7 +566,6 @@ fun FloatingToolbar(
                                                             .then(if (index == 0) Modifier.onSizeChanged { itemHeightPx = it.height } else Modifier)
                                                             .fillMaxWidth()
                                                             .clickable {
-                                                                frozenSelection = selectedIndex
                                                                 onAction(ToolbarAction.SelectTab(index))
                                                                 showQuickSwitch = false
                                                             }.selectedIndicatorBar(isSelected, selectedIndicatorColor)
@@ -685,12 +675,7 @@ fun FloatingToolbar(
                                 }
                             }.toImmutableList()
                     // The closing menu keeps its entries, otherwise a toggled pin relabels mid exit animation
-                    var shownCollapsedMenuItems by remember { mutableStateOf(collapsedMenuItems) }
-                    SideEffect {
-                        if (showOverflowMenu) {
-                            shownCollapsedMenuItems = collapsedMenuItems
-                        }
-                    }
+                    val shownCollapsedMenuItems = rememberWhileOpen(isOpen = showOverflowMenu, value = collapsedMenuItems)
 
                     // Action icons + inline overflow menu
                     val overflowMenuRegistry = remember { InlineMenuItemRegistry() }
@@ -983,4 +968,3 @@ private val POPUP_WINDOW_MARGIN = 8.dp
 
 // Row padding on both sides plus the spacer between the pills
 private val TOOLBAR_PILL_SPACING = 24.dp
-private const val QUICK_SWITCH_FREEZE_MS = 400L

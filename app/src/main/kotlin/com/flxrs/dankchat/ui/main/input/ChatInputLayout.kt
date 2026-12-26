@@ -139,6 +139,7 @@ import com.flxrs.dankchat.ui.main.QuickActionsMenu
 import com.flxrs.dankchat.ui.main.TheaterChatModeIcon
 import com.flxrs.dankchat.ui.theme.LocalAdaptiveColors
 import com.flxrs.dankchat.utils.compose.predictiveBackScale
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import com.flxrs.dankchat.utils.resolve
 import com.materialkolor.ktx.blend
 import kotlinx.collections.immutable.ImmutableList
@@ -291,14 +292,15 @@ fun ChatInputLayout(
                     enter = expandVertically() + fadeIn(),
                     exit = shrinkVertically() + fadeOut(),
                 ) {
+                    val shownOverlay = rememberWhileOpen(isOpen = overlay != InputOverlay.None, value = overlay)
                     val headerText =
-                        when (overlay) {
-                            is InputOverlay.Reply -> stringResource(R.string.reply_header, overlay.name.value)
-                            is InputOverlay.Whisper -> stringResource(R.string.whisper_header, overlay.target.value)
+                        when (shownOverlay) {
+                            is InputOverlay.Reply -> stringResource(R.string.reply_header, shownOverlay.name.value)
+                            is InputOverlay.Whisper -> stringResource(R.string.whisper_header, shownOverlay.target.value)
                             is InputOverlay.Announce -> stringResource(R.string.mod_actions_announce_header)
                             InputOverlay.None -> ""
                         }
-                    val subtitleText = (overlay as? InputOverlay.Reply)?.message
+                    val subtitleText = (shownOverlay as? InputOverlay.Reply)?.message
                     InputOverlayHeader(
                         text = headerText,
                         subtitle = subtitleText,
@@ -490,8 +492,9 @@ fun ChatInputLayout(
             }
         }
         val recentMessagesMaxWidth = min(this.maxWidth / 2, 320.dp)
+        val showRecentMessages = recentMessagesExpanded && uiState.recentMessages.isNotEmpty()
         AnimatedVisibility(
-            visible = recentMessagesExpanded && uiState.recentMessages.isNotEmpty(),
+            visible = showRecentMessages,
             enter = expandVertically(expandFrom = Alignment.Bottom) + fadeIn(),
             exit = shrinkVertically(shrinkTowards = Alignment.Bottom) + fadeOut(),
             modifier =
@@ -516,7 +519,7 @@ fun ChatInputLayout(
                 }
             }
             RecentMessagesPopup(
-                messages = uiState.recentMessages,
+                messages = rememberWhileOpen(isOpen = showRecentMessages, value = uiState.recentMessages),
                 surfaceColor = surfaceColor,
                 onMessageClick = { message ->
                     callbacks.onRecentMessageClick(message)
@@ -558,29 +561,33 @@ fun ChatInputLayout(
                     backProgress = 0f
                 }
             }
+            val shownActionState = rememberWhileOpen(
+                isOpen = quickActionsExpanded,
+                value = InputActionsState(
+                    isInputShown = true,
+                    enabled = enabled,
+                    hasLastMessage = hasLastMessage,
+                    isStreamActive = isStreamActive,
+                    isAudioOnly = isAudioOnly,
+                    hasStreamData = hasStreamData,
+                    isFullscreen = isFullscreen,
+                    isTTSEnabled = isTTSEnabled,
+                    isTheaterMode = isTheaterMode,
+                    isModerator = isModerator,
+                    debugMode = debugMode,
+                ),
+            )
+            val shownVisibleActions = rememberWhileOpen(isOpen = quickActionsExpanded, value = visibleActions)
+            val shownHasConfiguredActions = rememberWhileOpen(isOpen = quickActionsExpanded, value = inputActions.isNotEmpty())
             QuickActionsMenu(
                 modifier = Modifier
                     .predictiveBackScale(backProgress)
                     .heightIn(max = overflowMenuMaxHeightDp),
                 surfaceColor = surfaceColor,
-                actionState =
-                    InputActionsState(
-                        isInputShown = true,
-                        enabled = enabled,
-                        hasLastMessage = hasLastMessage,
-                        isStreamActive = isStreamActive,
-                        isAudioOnly = isAudioOnly,
-                        hasStreamData = hasStreamData,
-                        isFullscreen = isFullscreen,
-                        isTTSEnabled = isTTSEnabled,
-                        isTheaterMode = isTheaterMode,
-                        isModerator = isModerator,
-                        debugMode = debugMode,
-                    ),
-                visibleActions = visibleActions,
-                isAudioOnly = isAudioOnly,
+                actionState = shownActionState,
+                visibleActions = shownVisibleActions,
                 tourState = tourState,
-                hasAnyConfiguredActions = inputActions.isNotEmpty(),
+                hasAnyConfiguredActions = shownHasConfiguredActions,
                 onActionClick = { action ->
                     when (action) {
                         InputAction.Search -> onSearchClick()
@@ -1337,7 +1344,7 @@ private fun HelperTextRow(helperText: HelperText) {
         exit = shrinkVertically() + fadeOut(),
     ) {
         ExpandableHelperText(
-            helperText = helperText,
+            helperText = rememberWhileOpen(isOpen = !helperText.isEmpty, value = helperText),
             modifier =
                 Modifier
                     .padding(horizontal = 16.dp)

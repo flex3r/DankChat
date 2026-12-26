@@ -103,6 +103,7 @@ import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.repo.log.LogLevel
 import com.flxrs.dankchat.data.repo.log.LogLine
 import com.flxrs.dankchat.ui.chat.ScrollDirectionTracker
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
@@ -370,6 +371,7 @@ private fun LogViewerToolbar(
                     .padding(horizontal = 8.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val shownSelectedCount = rememberWhileOpen(isOpen = isSelectionActive, value = selectedCount)
                 AnimatedContent(
                     targetState = isSelectionActive,
                     transitionSpec = {
@@ -402,7 +404,7 @@ private fun LogViewerToolbar(
                                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 ) {
                                     Text(
-                                        text = pluralStringResource(R.plurals.log_viewer_selected_count, selectedCount, selectedCount),
+                                        text = pluralStringResource(R.plurals.log_viewer_selected_count, shownSelectedCount, shownSelectedCount),
                                         style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),

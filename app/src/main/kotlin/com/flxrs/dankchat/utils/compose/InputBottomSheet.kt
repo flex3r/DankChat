@@ -229,7 +229,7 @@ fun InputBottomSheet(
                     exit = shrinkVertically() + fadeOut(),
                 ) {
                     Text(
-                        text = errorText.orEmpty(),
+                        text = rememberWhileOpen(isOpen = errorText != null, value = errorText).orEmpty(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(top = 4.dp),

@@ -112,6 +112,7 @@ import com.flxrs.dankchat.ui.main.input.InputActionsState
 import com.flxrs.dankchat.ui.main.input.TourTooltip
 import com.flxrs.dankchat.ui.main.input.fabMenuItems
 import com.flxrs.dankchat.utils.compose.predictiveBackScale
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
@@ -429,7 +430,6 @@ data class FabMenuCallbacks(
     val onAudioOnly: () -> Unit,
     val actionState: InputActionsState,
     val pinnedActions: ImmutableList<InputAction>,
-    val isAudioOnly: Boolean,
     val menuExpanded: Boolean,
     val onMenuExpandedChange: (Boolean) -> Unit,
 )
@@ -679,6 +679,8 @@ private fun FabMenuToggle(
     modifier: Modifier = Modifier,
     dragElevation: Dp = 0.dp,
 ) {
+    val shownActionState = rememberWhileOpen(isOpen = menuExpanded, value = fabMenuCallbacks.actionState)
+    val shownMenuItems = rememberWhileOpen(isOpen = menuExpanded, value = menuItems)
     AnimatedContent(
         targetState = menuExpanded,
         transitionSpec = {
@@ -701,8 +703,10 @@ private fun FabMenuToggle(
                     }
                 }
                 FabActionsMenu(
-                    callbacks = fabMenuCallbacks,
-                    menuItems = menuItems,
+                    actionState = shownActionState,
+                    menuItems = shownMenuItems,
+                    onAction = fabMenuCallbacks.onAction,
+                    onAudioOnly = fabMenuCallbacks.onAudioOnly,
                     onDismiss = { onMenuExpandedChange(false) },
                     modifier = Modifier.predictiveBackScale(backProgress),
                 )
@@ -727,8 +731,10 @@ private fun FabMenuToggle(
 
 @Composable
 private fun FabActionsMenu(
-    callbacks: FabMenuCallbacks,
+    actionState: InputActionsState,
     menuItems: ImmutableList<InputActionMenuItem>,
+    onAction: (InputAction) -> Unit,
+    onAudioOnly: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -765,7 +771,7 @@ private fun FabActionsMenu(
                     DropdownMenuItem(
                         text = { Text(stringResource(item.labelRes)) },
                         onClick = {
-                            callbacks.onAction(item.action)
+                            onAction(item.action)
                             onDismiss()
                         },
                         enabled = item.enabled,
@@ -779,23 +785,23 @@ private fun FabActionsMenu(
                     )
                 }
 
-                if (callbacks.actionState.isStreamActive) {
+                if (actionState.isStreamActive) {
                     DropdownMenuItem(
                         text = {
                             Text(
                                 stringResource(
-                                    if (callbacks.isAudioOnly) R.string.menu_exit_audio_only else R.string.menu_audio_only,
+                                    if (actionState.isAudioOnly) R.string.menu_exit_audio_only else R.string.menu_audio_only,
                                 ),
                             )
                         },
                         onClick = {
-                            callbacks.onAudioOnly()
+                            onAudioOnly()
                             onDismiss()
                         },
-                        enabled = callbacks.actionState.enabled,
+                        enabled = actionState.enabled,
                         leadingIcon = {
                             Icon(
-                                imageVector = if (callbacks.isAudioOnly) Icons.Default.Videocam else Icons.Default.Headphones,
+                                imageVector = if (actionState.isAudioOnly) Icons.Default.Videocam else Icons.Default.Headphones,
                                 contentDescription = null,
                             )
                         },

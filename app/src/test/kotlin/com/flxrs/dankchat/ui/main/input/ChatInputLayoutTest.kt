@@ -2,13 +2,26 @@ package com.flxrs.dankchat.ui.main.input
 
 import android.app.Application
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
+import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.preferences.appearance.InputAction
+import com.flxrs.dankchat.utils.TextResource
+import io.mockk.every
 import io.mockk.mockk
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
@@ -16,6 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.test.assertFalse
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, qualifiers = "w411dp-h891dp")
@@ -37,24 +51,112 @@ class ChatInputLayoutTest {
         composeRule.onNodeWithContentDescription("Theater mode").assertIsNotEnabled()
     }
 
+    @Test
+    fun `overflow menu keeps its entries while closing`() {
+        var isAudioOnly by mutableStateOf(true)
+        var expanded by mutableStateOf(true)
+        val callbacks: ChatInputCallbacks = mockk(relaxed = true) { every { onAudioOnly } returns { isAudioOnly = false } }
+        composeRule.setContent {
+            InputLayout(isAudioOnly = isAudioOnly, callbacks = callbacks, inputActions = persistentListOf(), overflowExpanded = expanded, onOverflowExpandedChange = { expanded = it })
+        }
+        composeRule.onNodeWithText("Theater mode").assertDoesNotExist()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Exit audio only").performScrollTo().performClick()
+        composeRule.mainClock.advanceTimeBy(MID_ANIMATION_MILLIS)
+
+        assertFalse(isAudioOnly)
+        composeRule.onNodeWithText("Exit audio only").assertExists()
+        composeRule.onNodeWithText("Theater mode").assertDoesNotExist()
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Exit audio only").assertDoesNotExist()
+
+        expanded = true
+        composeRule.onNodeWithText("Audio only").assertExists()
+        composeRule.onNodeWithText("Theater mode").assertExists()
+    }
+
+    @Test
+    fun `reply header and helper text keep their text while closing`() {
+        val reply = InputOverlay.Reply(name = "forsen".toUserName(), message = "replied message")
+        val helperText = HelperText(roomStateParts = persistentListOf(TextResource.Plain("helper text")))
+        var uiState by mutableStateOf(ChatInputUiState(enabled = true, overlay = reply, helperText = helperText))
+        composeRule.setContent { InputLayout(uiState = uiState) }
+        composeRule.waitForIdle()
+        composeRule.mainClock.autoAdvance = false
+
+        uiState = ChatInputUiState(enabled = true)
+        // Applies the state change
+        composeRule.waitForIdle()
+        composeRule.mainClock.advanceTimeBy(MID_ANIMATION_MILLIS)
+
+        composeRule.onNodeWithText("replied message").assertExists()
+        composeRule.onNodeWithText("helper text").assertExists()
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("replied message").assertDoesNotExist()
+        composeRule.onNodeWithText("helper text").assertDoesNotExist()
+    }
+
+    @Test
+    fun `recent messages do not change while closing`() {
+        var uiState by mutableStateOf(ChatInputUiState(enabled = true, recentMessages = persistentListOf("old")))
+        var expanded by mutableStateOf(true)
+        composeRule.setContent { InputLayout(uiState = uiState, recentMessagesExpanded = expanded) }
+        composeRule.onNodeWithText("old").assertExists()
+        composeRule.mainClock.autoAdvance = false
+
+        uiState = uiState.copy(recentMessages = persistentListOf("new", "old"))
+        expanded = false
+        composeRule.waitForIdle()
+        composeRule.mainClock.advanceTimeBy(MID_ANIMATION_MILLIS)
+
+        composeRule.onNodeWithText("old").assertExists()
+        composeRule.onNodeWithText("new").assertDoesNotExist()
+    }
+
     private fun setContent(isAudioOnly: Boolean) {
         composeRule.setContent {
-            ChatInputLayout(
-                textFieldState = TextFieldState(),
-                uiState = ChatInputUiState(enabled = true),
-                characterCounter = MutableStateFlow(CharacterCounterState.Hidden),
-                callbacks = mockk(relaxed = true),
-                focusRequester = FocusRequester(),
-                isSheetOpen = false,
-                isUploading = false,
-                isLoading = false,
-                isFullscreen = false,
-                isTTSEnabled = false,
-                isStreamActive = true,
-                isAudioOnly = isAudioOnly,
-                hasStreamData = true,
-                inputActions = persistentListOf(InputAction.Theater),
-            )
+            InputLayout(isAudioOnly = isAudioOnly, callbacks = mockk(relaxed = true), inputActions = persistentListOf(InputAction.Theater))
         }
+    }
+
+    @Composable
+    private fun InputLayout(
+        isAudioOnly: Boolean = false,
+        uiState: ChatInputUiState = ChatInputUiState(enabled = true),
+        callbacks: ChatInputCallbacks = remember { mockk(relaxed = true) },
+        inputActions: ImmutableList<InputAction> = persistentListOf(),
+        recentMessagesExpanded: Boolean = false,
+        overflowExpanded: Boolean = false,
+        onOverflowExpandedChange: (Boolean) -> Unit = {},
+    ) {
+        ChatInputLayout(
+            textFieldState = remember { TextFieldState() },
+            uiState = uiState,
+            characterCounter = remember { MutableStateFlow(CharacterCounterState.Hidden) },
+            callbacks = callbacks,
+            focusRequester = remember { FocusRequester() },
+            isSheetOpen = false,
+            isUploading = false,
+            isLoading = false,
+            isFullscreen = false,
+            isTTSEnabled = false,
+            isStreamActive = true,
+            isAudioOnly = isAudioOnly,
+            hasStreamData = true,
+            inputActions = inputActions,
+            recentMessagesExpanded = recentMessagesExpanded,
+            overflowExpanded = overflowExpanded,
+            onOverflowExpandedChange = onOverflowExpandedChange,
+            overflowMenuMaxHeightDp = 600.dp,
+        )
+    }
+
+    private companion object {
+        const val MID_ANIMATION_MILLIS = 100L
     }
 }
