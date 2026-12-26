@@ -59,10 +59,10 @@ fun UserPopupSheetContainer(onOpenUrl: (String) -> Unit) {
             isHistoryOpen -> null
 
             else -> { userName: String ->
-                currentState.channel?.let { channel ->
-                    sheetNavigationViewModel.openHistory(HistoryChannel.Channel(channel), "from:$userName")
-                    userPopupViewModel.dismiss()
-                }
+                // Whispers have no channel
+                val historyChannel = currentState.channel?.let(HistoryChannel::Channel) ?: HistoryChannel.Global
+                sheetNavigationViewModel.openHistory(historyChannel, "from:$userName")
+                userPopupViewModel.dismiss()
             }
         },
         onViewHistory = when {
