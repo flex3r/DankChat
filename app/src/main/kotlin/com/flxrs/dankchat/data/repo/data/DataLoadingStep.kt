@@ -6,7 +6,6 @@ import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.UserId
 import com.flxrs.dankchat.data.UserName
-import com.flxrs.dankchat.utils.extensions.partitionIsInstance
 
 sealed interface DataLoadingStep {
     @get:StringRes
@@ -82,29 +81,12 @@ sealed interface DataLoadingStep {
 }
 
 fun List<DataLoadingStep>.toDisplayStrings(resources: Resources): List<String> {
-    val (badges, notBadges) = partitionIsInstance<DataLoadingStep.ChannelBadges, _>()
-    val (ffz, notFfz) = notBadges.partitionIsInstance<DataLoadingStep.ChannelFFZEmotes, _>()
-    val (bttv, notBttv) = notFfz.partitionIsInstance<DataLoadingStep.ChannelBTTVEmotes, _>()
-    val (sevenTv, rest) = notBttv.partitionIsInstance<DataLoadingStep.ChannelSevenTVEmotes, _>()
-
-    return buildList {
-        addAll(rest.map { resources.getString(it.displayNameRes) })
-
-        if (badges.isNotEmpty()) {
-            val channels = badges.joinToString { it.channel.value }
-            add(resources.getString(R.string.data_loading_step_with_channels, resources.getString(R.string.data_loading_step_channel_badges), channels))
+    val (channelSteps, globalSteps) = partition { it.channel != null }
+    val globalNames = globalSteps.map { resources.getString(it.displayNameRes) }
+    val channelNames =
+        channelSteps.groupBy { it.displayNameRes }.map { (nameRes, steps) ->
+            val channels = steps.mapNotNull { it.channel?.value }.joinToString()
+            resources.getString(R.string.data_loading_step_with_channels, resources.getString(nameRes), channels)
         }
-        if (ffz.isNotEmpty()) {
-            val channels = ffz.joinToString { it.channel.value }
-            add(resources.getString(R.string.data_loading_step_with_channels, resources.getString(R.string.data_loading_step_ffz_emotes), channels))
-        }
-        if (bttv.isNotEmpty()) {
-            val channels = bttv.joinToString { it.channel.value }
-            add(resources.getString(R.string.data_loading_step_with_channels, resources.getString(R.string.data_loading_step_bttv_emotes), channels))
-        }
-        if (sevenTv.isNotEmpty()) {
-            val channels = sevenTv.joinToString { it.channel.value }
-            add(resources.getString(R.string.data_loading_step_with_channels, resources.getString(R.string.data_loading_step_7tv_emotes), channels))
-        }
-    }
+    return globalNames + channelNames
 }

@@ -5,18 +5,6 @@ fun <T> MutableCollection<T>.replaceAll(values: Collection<T>) {
     addAll(values)
 }
 
-inline fun <reified T : P, P> Collection<P>.partitionIsInstance(): Pair<List<T>, List<P>> {
-    val first = mutableListOf<T>()
-    val second = mutableListOf<P>()
-    for (element in this) {
-        when (element) {
-            is T -> first.add(element)
-            else -> second.add(element)
-        }
-    }
-    return Pair(first, second)
-}
-
 inline fun <T> Collection<T>.replaceIf(
     replacement: T,
     predicate: (T) -> Boolean,
