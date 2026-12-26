@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.flxrs.dankchat.preferences.appearance.InputAction
 import com.flxrs.dankchat.utils.compose.rememberRoundedCornerHorizontalPadding
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.StateFlow
 
@@ -83,11 +84,11 @@ fun ChatBottomBar(
         ) {
             ChatInputLayout(
                 textFieldState = textFieldState,
-                uiState = uiState,
+                uiState = rememberWhileOpen(isOpen = showInput, value = uiState),
                 characterCounter = characterCounter,
-                callbacks = callbacks,
+                callbacks = rememberWhileOpen(isOpen = showInput, value = callbacks),
                 focusRequester = inputFocusRequester,
-                isSheetOpen = isSheetOpen,
+                isSheetOpen = rememberWhileOpen(isOpen = showInput, value = isSheetOpen),
                 isUploading = isUploading,
                 isLoading = isLoading,
                 isFullscreen = isFullscreen,
@@ -95,7 +96,7 @@ fun ChatBottomBar(
                 isStreamActive = isStreamActive,
                 isAudioOnly = isAudioOnly,
                 hasStreamData = hasStreamData,
-                inputActions = inputActions,
+                inputActions = rememberWhileOpen(isOpen = showInput, value = inputActions),
                 isTheaterMode = isTheaterMode,
                 showTheaterDockToggle = showTheaterDockToggle,
                 isTheaterChatDocked = isTheaterChatDocked,
