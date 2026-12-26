@@ -149,7 +149,11 @@ fun LogViewerSheet(onDismiss: () -> Unit) {
                 backProgress = event.progress
             }
             when {
-                isSelectionActive -> viewModel.clearSelection()
+                isSelectionActive -> {
+                    backProgress = 0f
+                    viewModel.clearSelection()
+                }
+
                 else -> onDismiss()
             }
         } catch (_: CancellationException) {
