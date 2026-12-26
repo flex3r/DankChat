@@ -275,12 +275,7 @@ class ChatTTSPlayer(
                     .withSpokenCheermotes(message.emotes)
                     .let { text ->
                         when {
-                            settings.ttsIgnoreEmotes -> {
-                                message.emotes
-                                    .filterNot { it.type == ChatMessageEmoteType.Cheermote }
-                                    .fold(text) { acc, emote -> acc.replace(emote.code, newValue = "", ignoreCase = true) }
-                            }
-
+                            settings.ttsIgnoreEmotes -> text.withoutEmotes(message.emotes)
                             else -> text
                         }
                     }.let { text ->
@@ -335,6 +330,14 @@ class ChatTTSPlayer(
         if (result != TextToSpeech.SUCCESS) {
             onUtteranceFinished()
         }
+    }
+
+    private fun String.withoutEmotes(emotes: List<ChatMessageEmote>): String {
+        val codes = emotes
+            .filterNot { it.type == ChatMessageEmoteType.Cheermote }
+            .map { it.code }
+            .toSet()
+        return split(' ').filterNot { it in codes }.joinToString(separator = " ")
     }
 
     // Cheermotes are spoken as their bit amount, also when emotes are ignored

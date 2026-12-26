@@ -12,6 +12,8 @@ import com.flxrs.dankchat.data.repo.chat.ChatNotificationRepository
 import com.flxrs.dankchat.data.repo.chat.UsersRepository
 import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserName
+import com.flxrs.dankchat.data.twitch.emote.ChatMessageEmote
+import com.flxrs.dankchat.data.twitch.emote.ChatMessageEmoteType
 import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
@@ -150,6 +152,16 @@ class ChatTTSPlayerTest {
         assertEquals(expected = "nice  5  ok", actual = shadowOf(engine).lastSpokenText)
     }
 
+    @Test
+    fun `ignored emotes are only removed as whole words`() {
+        val engine = startSpeakingEngine(ToolsSettings(ttsEnabled = true, ttsForceEnglish = true, ttsIgnoreEmotes = true, ttsMessageFormat = TTSMessageFormat.Message))
+        val emote = ChatMessageEmote(position = 0..2, url = "", id = "1", code = "ok", scale = 1, type = ChatMessageEmoteType.GlobalSevenTVEmote(null, null))
+
+        receive("ok look, that book is OK", emotes = listOf(emote))
+
+        assertEquals(expected = "look, that book is OK", actual = shadowOf(engine).lastSpokenText)
+    }
+
     private fun startEngine(): TextToSpeech {
         player.start()
         scheduler.advanceUntilIdle()
@@ -172,8 +184,11 @@ class ChatTTSPlayerTest {
         return engine
     }
 
-    private fun receive(text: String) {
-        val message = PrivMessage(channel = CHANNEL, sourceChannel = null, name = "chatter".toUserName(), displayName = "Chatter".toDisplayName(), message = text, tags = emptyMap())
+    private fun receive(
+        text: String,
+        emotes: List<ChatMessageEmote> = emptyList(),
+    ) {
+        val message = PrivMessage(channel = CHANNEL, sourceChannel = null, name = "chatter".toUserName(), displayName = "Chatter".toDisplayName(), message = text, tags = emptyMap(), emotes = emotes)
         messageUpdates.tryEmit(listOf(ChatItem(message)))
         scheduler.advanceUntilIdle()
     }
