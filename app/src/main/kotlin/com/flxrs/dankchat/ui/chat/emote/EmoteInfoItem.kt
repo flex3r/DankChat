@@ -9,7 +9,7 @@ data class EmoteInfoItem(
     val baseName: String?,
     val imageUrl: String,
     @param:StringRes val emoteType: Int,
-    val providerUrl: String,
+    val providerUrl: String?,
     val isZeroWidth: Boolean,
     val creatorName: DisplayName?,
 )

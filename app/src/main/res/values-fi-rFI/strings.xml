@@ -794,6 +794,7 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="emote_sheet_bttv_global_emote">Globaali BTTV-emote</string>
     <string name="emote_sheet_seventv_channel_emote">Kanavan 7TV-emote</string>
     <string name="emote_sheet_seventv_global_emote">Globaali 7TV-emote</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias emotelle %1$s</string>
     <string name="emote_sheet_created_by">Tekijä: %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Nollaleveys)</string>

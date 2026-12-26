@@ -869,6 +869,7 @@
     <string name="emote_sheet_bttv_global_emote">Глобальний BTTV смайл</string>
     <string name="emote_sheet_seventv_channel_emote">Смайл каналу 7TV</string>
     <string name="emote_sheet_seventv_global_emote">Глобальний 7TV смайл</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Псевдонім %1$s</string>
     <string name="emote_sheet_created_by">Створено %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Нульова ширина)</string>

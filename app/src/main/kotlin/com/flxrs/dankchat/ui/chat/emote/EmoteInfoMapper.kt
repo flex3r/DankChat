@@ -38,7 +38,9 @@ fun EmoteSheetData.toBasicEmoteInfoItem(): EmoteInfoItem = EmoteInfoItem(
         is ChatMessageEmoteType.GlobalFFZEmote,
         -> "$FFZ_BASE_LINK$id-$code"
 
-        else -> "$TWITCH_BASE_LINK$id"
+        ChatMessageEmoteType.TwitchEmote -> "$TWITCH_BASE_LINK$id"
+
+        ChatMessageEmoteType.Cheermote -> null
     },
     isZeroWidth = false,
     emoteType = when (type) {
@@ -57,6 +59,8 @@ fun EmoteSheetData.toBasicEmoteInfoItem(): EmoteInfoItem = EmoteInfoItem(
 
         is ChatMessageEmoteType.GlobalSevenTVEmote -> R.string.emote_sheet_seventv_global_emote
 
-        else -> R.string.emote_sheet_twitch_emote
+        ChatMessageEmoteType.TwitchEmote -> R.string.emote_sheet_twitch_emote
+
+        ChatMessageEmoteType.Cheermote -> R.string.emote_sheet_cheermote
     },
 )

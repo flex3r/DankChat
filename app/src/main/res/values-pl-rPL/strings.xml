@@ -867,6 +867,7 @@ Aby zapewnić tą usługę, wspomniany serwis tymczasowo przechowuje wiadomości
     <string name="emote_sheet_bttv_global_emote">Globalna Emotka BTTV</string>
     <string name="emote_sheet_seventv_channel_emote">Emotki 7TV Kanału</string>
     <string name="emote_sheet_seventv_global_emote">Globalna Emotka 7TV</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias od %1$s</string>
     <string name="emote_sheet_created_by">Stworzone przez %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Zerowa Szerokość)</string>

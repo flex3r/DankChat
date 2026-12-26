@@ -829,6 +829,7 @@
     <string name="emote_sheet_bttv_global_emote">グローバルBTTVエモート</string>
     <string name="emote_sheet_seventv_channel_emote">チャンネル7TVエモート</string>
     <string name="emote_sheet_seventv_global_emote">グローバル7TVエモート</string>
+    <string name="emote_sheet_cheermote">チアエモート</string>
     <string name="emote_sheet_alias_of">%1$sのエイリアス</string>
     <string name="emote_sheet_created_by">%1$sが作成</string>
     <string name="emote_sheet_zero_width_emote">(Zero Width)</string>

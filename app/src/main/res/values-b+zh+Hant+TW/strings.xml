@@ -836,6 +836,7 @@
     <string name="emote_sheet_bttv_global_emote">全域BTTV表情符號</string>
     <string name="emote_sheet_seventv_channel_emote">頻道7TV表情符號</string>
     <string name="emote_sheet_seventv_global_emote">全域7TV表情符號</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">%1$s的別名</string>
     <string name="emote_sheet_created_by">%1$s所創</string>
     <string name="emote_sheet_zero_width_emote">(零寬度)</string>

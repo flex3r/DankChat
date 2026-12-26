@@ -762,6 +762,7 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="emote_sheet_bttv_global_emote">Глобални BTTV емотикон</string>
     <string name="emote_sheet_seventv_channel_emote">7TV емотикон канала</string>
     <string name="emote_sheet_seventv_global_emote">Глобални 7TV емотикон</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Алијас за %1$s</string>
     <string name="emote_sheet_created_by">Направио %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Нулте ширине)</string>

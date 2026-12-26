@@ -122,9 +122,11 @@ fun EmoteInfoDialog(
                         onCopyEmote(item.name)
                         onDismiss()
                     },
-                    onOpenLink = {
-                        onOpenLink(item.providerUrl)
-                        onDismiss()
+                    onOpenLink = item.providerUrl?.let { url ->
+                        {
+                            onOpenLink(url)
+                            onDismiss()
+                        }
                     },
                     modifier =
                         Modifier
@@ -165,7 +167,7 @@ private fun EmoteInfoContent(
     showUseEmote: Boolean,
     onUseEmote: () -> Unit,
     onCopyEmote: () -> Unit,
-    onOpenLink: () -> Unit,
+    onOpenLink: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     var aspectRatio by remember { mutableFloatStateOf(1f) }
@@ -197,12 +199,14 @@ private fun EmoteInfoContent(
         ) {
             Text(stringResource(R.string.emote_sheet_copy))
         }
-        ListItem(
-            leadingContent = { Icon(Icons.Default.OpenInBrowser, contentDescription = null) },
-            modifier = Modifier.clickable(onClick = onOpenLink),
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        ) {
-            Text(stringResource(R.string.emote_sheet_open_link))
+        if (onOpenLink != null) {
+            ListItem(
+                leadingContent = { Icon(Icons.Default.OpenInBrowser, contentDescription = null) },
+                modifier = Modifier.clickable(onClick = onOpenLink),
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            ) {
+                Text(stringResource(R.string.emote_sheet_open_link))
+            }
         }
     }
 }

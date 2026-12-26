@@ -840,6 +840,7 @@
     <string name="emote_sheet_bttv_global_emote">Жаһандық BTTV эмоты</string>
     <string name="emote_sheet_seventv_channel_emote">Арна 7TV эмоты</string>
     <string name="emote_sheet_seventv_global_emote">Жаһандық 7TV эмоты</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">%1$s бүркеншік аты</string>
     <string name="emote_sheet_created_by">%1$s жасаған</string>
     <string name="emote_sheet_zero_width_emote">(Нөл ені)</string>

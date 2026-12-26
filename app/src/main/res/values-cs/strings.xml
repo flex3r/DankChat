@@ -869,6 +869,7 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="emote_sheet_bttv_global_emote">Globální BTTV emotikon</string>
     <string name="emote_sheet_seventv_channel_emote">7TV emotikon kanálu</string>
     <string name="emote_sheet_seventv_global_emote">Globální 7TV emotikon</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias pro %1$s</string>
     <string name="emote_sheet_created_by">Vytvořil %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Nulová šířka)</string>

@@ -847,6 +847,7 @@ Für Hilfe, siehe: https://wiki.chatterino.com/Image%20Uploader/</string>
     <string name="emote_sheet_bttv_global_emote">Globales BTTV-Emote</string>
     <string name="emote_sheet_seventv_channel_emote">Kanal 7TV-Emote</string>
     <string name="emote_sheet_seventv_global_emote">Globales 7TV-Emote</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias von %1$s</string>
     <string name="emote_sheet_created_by">Erstellt von %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Zero Width)</string>

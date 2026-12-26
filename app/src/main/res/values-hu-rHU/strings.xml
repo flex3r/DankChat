@@ -840,6 +840,7 @@
     <string name="emote_sheet_bttv_global_emote">Globális BTTV hangulatjel</string>
     <string name="emote_sheet_seventv_channel_emote">A csatorna 7TV hangulatjelei</string>
     <string name="emote_sheet_seventv_global_emote">Globális 7TV hangulatjel</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">A %1$s álneve</string>
     <string name="emote_sheet_created_by">Létrehozta %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Zéró szélességű)</string>
