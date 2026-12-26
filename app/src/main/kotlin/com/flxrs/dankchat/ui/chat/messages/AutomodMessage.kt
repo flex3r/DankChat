@@ -173,9 +173,10 @@ fun AutomodMessageComposable(
                                     append(deniedText)
                                 }
 
+                                append("  ")
                                 pushStringAnnotation(tag = BAN_TAG, annotation = "ban")
                                 withStyle(SpanStyle(color = denyColor, fontWeight = FontWeight.Bold)) {
-                                    append("  $banUserText")
+                                    append(banUserText)
                                 }
                                 pop()
                             }
