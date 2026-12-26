@@ -14,6 +14,9 @@ import com.flxrs.dankchat.utils.DateTimeUtils
 import com.flxrs.dankchat.utils.TextResource
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
+import kotlin.math.roundToInt
+import kotlin.time.Duration
+import kotlin.time.DurationUnit
 import kotlin.time.Instant
 
 data class ModerationMessage(
@@ -515,10 +518,13 @@ data class ModerationMessage(
             timestamp: Instant,
             data: ChannelModerateDto,
         ): Int? = when (data.action) {
-            ChannelModerateAction.Timeout -> data.timeout?.let { it.expiresAt.epochSeconds - timestamp.epochSeconds }?.toInt()
-            ChannelModerateAction.SharedChatTimeout -> data.sharedChatTimeout?.let { it.expiresAt.epochSeconds - timestamp.epochSeconds }?.toInt()
+            ChannelModerateAction.Timeout -> data.timeout?.let { (it.expiresAt - timestamp).toRoundedSeconds() }
+            ChannelModerateAction.SharedChatTimeout -> data.sharedChatTimeout?.let { (it.expiresAt - timestamp).toRoundedSeconds() }
             else -> null
         }
+
+        // timestamp is slightly after the start of the timeout
+        private fun Duration.toRoundedSeconds(): Int = toDouble(DurationUnit.SECONDS).roundToInt()
 
         private fun parseReason(data: ModerationActionData): String? = when (data.moderationAction) {
             ModerationActionType.Ban,

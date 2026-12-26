@@ -134,6 +134,16 @@ internal class ModerationOperationsTest {
     }
 
     @Test
+    fun `timeout duration does not depend on when the event arrives`() {
+        listOf(ChannelModerateAction.Timeout, ChannelModerateAction.SharedChatTimeout).forEach { action ->
+            val expected = eventSub(action, timestamp = 1_000).action
+
+            assertEquals(expected, eventSub(action, timestamp = 1_950, delay = 100).action)
+            assertEquals(expected, eventSub(action, timestamp = 1_000, delay = 100).action)
+        }
+    }
+
+    @Test
     fun `two clears in a row are both shown`() {
         assertEquals(expected = 2, actual = applied(irc(target = null, timestamp = 1_000), irc(target = null, timestamp = 2_000)).size)
         assertEquals(
@@ -191,6 +201,7 @@ internal class ModerationOperationsTest {
     private fun eventSub(
         action: ChannelModerateAction,
         timestamp: Long,
+        delay: Long = 0,
     ): ModerationMessage {
         val timeout =
             TimeoutMetadata(
@@ -213,7 +224,7 @@ internal class ModerationOperationsTest {
                 timeout = timeout.takeIf { action == ChannelModerateAction.Timeout },
                 sharedChatTimeout = timeout.takeIf { action == ChannelModerateAction.SharedChatTimeout },
             )
-        return ModerationMessage.parseModerationAction(id = "eventsub-$timestamp", timestamp = Instant.fromEpochMilliseconds(timestamp), channel = forsen, data = dto)
+        return ModerationMessage.parseModerationAction(id = "eventsub-$timestamp", timestamp = Instant.fromEpochMilliseconds(timestamp + delay), channel = forsen, data = dto)
     }
 
     private fun item(
