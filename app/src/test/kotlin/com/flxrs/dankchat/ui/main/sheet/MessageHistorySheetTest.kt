@@ -1,10 +1,14 @@
 package com.flxrs.dankchat.ui.main.sheet
 
 import android.app.Application
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -56,6 +60,7 @@ class MessageHistorySheetTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private lateinit var backDispatcher: OnBackPressedDispatcher
     private lateinit var navigation: SheetNavigationViewModel
 
     @After
@@ -102,6 +107,22 @@ class MessageHistorySheetTest {
         assertEquals(expected = Frame(old = 0, new = 1, empty = 0), actual = frames.last())
     }
 
+    @Test
+    fun `channel dropdown opens in full size after it was closed with a back swipe`() {
+        setContent()
+        openHistory(FORSEN)
+        composeRule.onNodeWithText("History: forsen").performClick()
+        composeRule.waitForIdle()
+        val expected = widthOnScreen("nymn")
+
+        swipeBack()
+        composeRule.onNodeWithText("nymn").assertDoesNotExist()
+        composeRule.onNodeWithText("History: forsen").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(expected, widthOnScreen("nymn"))
+    }
+
     private fun setContent() {
         val chatMessageRepository: ChatMessageRepository = mockk(relaxed = true) {
             every { channels } returns MutableStateFlow(listOf(FORSEN, NYMN, EMPTY))
@@ -142,6 +163,7 @@ class MessageHistorySheetTest {
             appLifecycleListener = mockk { every { appState } returns MutableStateFlow(AppLifecycle.Background) },
         )
         composeRule.setContent {
+            backDispatcher = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
             val state by navigation.fullScreenSheetState.collectAsState()
             CompositionLocalProvider(LocalEmoteAnimationCoordinator provides mockk(relaxed = true)) {
                 FullScreenSheetOverlay(
@@ -170,6 +192,25 @@ class MessageHistorySheetTest {
             composeRule.mainClock.advanceTimeByFrame()
             Frame(old = count("old message 0"), new = count("new message 0"), empty = count("No messages match"), oldTitle = count("History: forsen"))
         }
+    }
+
+    private fun swipeBack() {
+        composeRule.runOnIdle {
+            backDispatcher.dispatchOnBackStarted(BackEventCompat(touchX = 0f, touchY = 300f, progress = 0f, swipeEdge = BackEventCompat.EDGE_LEFT))
+            backDispatcher.dispatchOnBackProgressed(BackEventCompat(touchX = 100f, touchY = 300f, progress = 0.9f, swipeEdge = BackEventCompat.EDGE_LEFT))
+        }
+        composeRule.waitForIdle()
+        composeRule.runOnIdle { backDispatcher.onBackPressed() }
+        composeRule.waitForIdle()
+    }
+
+    // Semantics bounds ignore graphicsLayer scale
+    private fun widthOnScreen(text: String): Float {
+        val coordinates = composeRule
+            .onNodeWithText(text)
+            .fetchSemanticsNode()
+            .layoutInfo.coordinates
+        return coordinates.localToWindow(Offset(coordinates.size.width.toFloat(), 0f)).x - coordinates.localToWindow(Offset.Zero).x
     }
 
     private fun count(text: String) = composeRule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().size

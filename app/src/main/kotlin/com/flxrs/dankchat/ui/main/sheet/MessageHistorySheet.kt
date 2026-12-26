@@ -270,7 +270,6 @@ fun MessageHistorySheet(
         }
 
         var showChannelDropdown by remember { mutableStateOf(false) }
-        var dropdownBackProgress by remember { mutableFloatStateOf(0f) }
 
         // Dismiss scrim — tap anywhere outside the dropdown closes it
         if (showChannelDropdown) {
@@ -334,6 +333,7 @@ fun MessageHistorySheet(
                     .padding(top = statusBarHeight + 8.dp + 48.dp + 4.dp)
                     .padding(start = 8.dp + 48.dp + 8.dp, end = 8.dp),
         ) {
+            var dropdownBackProgress by remember { mutableFloatStateOf(0f) }
             Surface(
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainer,
