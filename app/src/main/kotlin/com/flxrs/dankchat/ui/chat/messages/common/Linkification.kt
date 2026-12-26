@@ -11,6 +11,7 @@ import androidx.compose.ui.text.withStyle
 import kotlinx.collections.immutable.ImmutableList
 
 private val DISALLOWED_URL_CHARS = """<>\{}|^"`""".toSet()
+private val URL_SCHEME_REGEX = Regex("^[a-z][a-z0-9+.-]*://", RegexOption.IGNORE_CASE)
 
 @Immutable
 data class LinkUi(
@@ -43,11 +44,7 @@ fun findLinks(text: String): List<LinkUi> {
         }
 
         val rawUrl = text.substring(start, end)
-        val url =
-            when {
-                rawUrl.contains("://") -> rawUrl
-                else -> "https://$rawUrl"
-            }
+        val url = rawUrl.withScheme()
 
         links += LinkUi(start = start, end = end, url = url)
     }
@@ -181,11 +178,7 @@ fun AnnotatedString.Builder.appendWithLinks(
         end = fixedEnd
 
         val rawUrl = text.substring(start, end)
-        val url =
-            when {
-                rawUrl.contains("://") -> rawUrl
-                else -> "https://$rawUrl"
-            }
+        val url = rawUrl.withScheme()
 
         if (start > lastIndex) {
             append(text.substring(lastIndex, start))
@@ -203,6 +196,11 @@ fun AnnotatedString.Builder.appendWithLinks(
     if (lastIndex < text.length) {
         append(text.substring(lastIndex))
     }
+}
+
+private fun String.withScheme(): String = when {
+    URL_SCHEME_REGEX.containsMatchIn(this) -> this
+    else -> "https://$this"
 }
 
 fun extractUrls(text: String): List<String> {
@@ -229,11 +227,7 @@ fun extractUrls(text: String): List<String> {
         end = fixedEnd
 
         val rawUrl = text.substring(start, end)
-        val url = when {
-            rawUrl.contains("://") -> rawUrl
-            else -> "https://$rawUrl"
-        }
-        urls += url
+        urls += rawUrl.withScheme()
     }
 
     return urls
