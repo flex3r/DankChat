@@ -42,7 +42,7 @@ fun EmoteSheetData.toBasicEmoteInfoItem(): EmoteInfoItem = EmoteInfoItem(
 
         ChatMessageEmoteType.Cheermote -> null
     },
-    isZeroWidth = false,
+    isZeroWidth = isZeroWidth,
     emoteType = when (type) {
         is ChatMessageEmoteType.ChannelBTTVEmote -> when {
             type.isShared -> R.string.emote_sheet_bttv_shared_emote

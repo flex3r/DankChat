@@ -6,8 +6,11 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.flxrs.dankchat.data.twitch.emote.ChatMessageEmoteType
+import com.flxrs.dankchat.data.twitch.emote.EmoteType
+import com.flxrs.dankchat.data.twitch.emote.GenericEmote
 import com.flxrs.dankchat.ui.chat.emote.EmoteSheetData
 import com.flxrs.dankchat.ui.chat.emote.toBasicEmoteInfoItem
+import com.flxrs.dankchat.ui.chat.emote.toEmoteSheetData
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
@@ -41,6 +44,15 @@ class EmoteInfoDialogTest {
         composeRule.onNodeWithText("Open emote link").performClick()
 
         assertEquals(listOf("https://chatvau.lt/emote/twitch/25"), openedLinks)
+    }
+
+    @Test
+    fun `zero width emote is labeled`() {
+        val emote = GenericEmote(code = "SoSnowy", url = "", lowResUrl = "", id = "1", scale = 1, emoteType = EmoteType.GlobalSevenTVEmote(null, null), isOverlayEmote = true)
+
+        showEmote(emote.toEmoteSheetData())
+
+        composeRule.onNodeWithText("(Zero Width)").assertIsDisplayed()
     }
 
     private fun showEmote(emote: EmoteSheetData) {
