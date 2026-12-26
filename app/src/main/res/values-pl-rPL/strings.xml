@@ -678,6 +678,7 @@ Aby zapewnić tą usługę, wspomniany serwis tymczasowo przechowuje wiadomości
     <string name="preference_eventsub_debug_summary">Wyświetla dane debugowania związane z EventSub jako wiadomości systemowe</string>
     <string name="preference_revoke_token_title">Unieważnij token i uruchom ponownie</string>
     <string name="preference_revoke_token_summary">Unieważnia bieżący token i restartuje aplikację</string>
+    <string name="preference_revoke_token_failed">Nie udało się unieważnić tokenu</string>
     <string name="preference_fetch_streams_title">Pokaż informacje transmisji</string>
     <string name="preference_fetch_streams_summary">Okresowo pobiera informacje o transmisji otwartych kanałów. Wymagane do uruchomienia wbudowanej transmisji. </string>
     <string name="preference_auto_disable_input_title">Wyłącz wejście, jeżeli nie jesteś połączony do chatu</string>
@@ -866,6 +867,7 @@ Aby zapewnić tą usługę, wspomniany serwis tymczasowo przechowuje wiadomości
     <string name="emote_sheet_bttv_global_emote">Globalna Emotka BTTV</string>
     <string name="emote_sheet_seventv_channel_emote">Emotki 7TV Kanału</string>
     <string name="emote_sheet_seventv_global_emote">Globalna Emotka 7TV</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias od %1$s</string>
     <string name="emote_sheet_created_by">Stworzone przez %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Zerowa Szerokość)</string>
