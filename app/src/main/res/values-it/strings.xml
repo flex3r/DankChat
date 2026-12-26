@@ -653,6 +653,7 @@
     <string name="preference_eventsub_debug_summary">Mostra informazioni di debug relative a EventSub come messaggi di sistema</string>
     <string name="preference_revoke_token_title">Revoca token e riavvia</string>
     <string name="preference_revoke_token_summary">Invalida il token attuale e riavvia l\'applicazione</string>
+    <string name="preference_revoke_token_failed">Impossibile revocare il token</string>
     <string name="preference_fetch_streams_title">Recupera informazioni sulla live</string>
     <string name="preference_fetch_streams_summary">Recupera periodicamente le informazioni sulla live dei canali aperti. Necessario per avviare la live incorporata.</string>
     <string name="preference_auto_disable_input_title">Disabilita l\'input se non connesso alla chat</string>
@@ -839,6 +840,7 @@
     <string name="emote_sheet_bttv_global_emote">Emote BTTV Globali</string>
     <string name="emote_sheet_seventv_channel_emote">Emote 7TV del Canale</string>
     <string name="emote_sheet_seventv_global_emote">Emote 7TV Globali</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias di %1$s</string>
     <string name="emote_sheet_created_by">Creato da %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Larghezza zero)</string>
