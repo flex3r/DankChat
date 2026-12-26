@@ -309,7 +309,7 @@ class CommandRepository(
 
         val response =
             when {
-                ignoresRepository.removeUserBlock(targetId, target).isSuccess -> R.string.cmd_unblock_success
+                ignoresRepository.removeUserBlock(targetId).isSuccess -> R.string.cmd_unblock_success
                 else -> R.string.cmd_unblock_error
             }
         return CommandResult.AcceptedWithResponse(TextResource.Res(response, persistentListOf(target.toString())))

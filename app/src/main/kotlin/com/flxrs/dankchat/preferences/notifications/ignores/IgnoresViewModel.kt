@@ -123,7 +123,7 @@ class IgnoresViewModel(
                     return@launch
                 }
                 twitchBlocks.removeAt(position)
-                ignoresRepository.removeUserBlock(item.userId, item.username).getOrElse {
+                ignoresRepository.removeUserBlock(item.userId).getOrElse {
                     twitchBlocks.add(position.coerceAtMost(twitchBlocks.size), item)
                     eventChannel.trySend(IgnoreEvent.UnblockError(item))
                     return@launch

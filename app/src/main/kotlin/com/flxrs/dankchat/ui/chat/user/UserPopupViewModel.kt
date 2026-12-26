@@ -60,8 +60,8 @@ class UserPopupViewModel(
         ignoresRepository.addUserBlock(targetUserId, targetUsername)
     }
 
-    fun unblockUser() = updateStateWith { targetUserId, targetUsername ->
-        ignoresRepository.removeUserBlock(targetUserId, targetUsername)
+    fun unblockUser() = updateStateWith { targetUserId, _ ->
+        ignoresRepository.removeUserBlock(targetUserId)
     }
 
     fun setIgnoreHighlights(ignored: Boolean) {

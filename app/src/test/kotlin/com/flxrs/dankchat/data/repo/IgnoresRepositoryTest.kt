@@ -83,6 +83,32 @@ internal class IgnoresRepositoryTest {
     }
 
     @Test
+    fun `successful unblock removes the block`() = runTest(testDispatcher) {
+        val helixApiClient =
+            mockk<HelixApiClient> {
+                coEvery { blockUser("id".toUserId()) } returns Result.success(Unit)
+                coEvery { unblockUser("id".toUserId()) } returns Result.success(Unit)
+            }
+        val repository = createRepository(helixApiClient = helixApiClient)
+        repository.addUserBlock("id".toUserId(), "user".toUserName())
+
+        repository.removeUserBlock("id".toUserId())
+
+        assertFalse(repository.isUserBlocked("id".toUserId()))
+    }
+
+    @Test
+    fun `user blocked twice with different name casing is listed once`() = runTest(testDispatcher) {
+        val helixApiClient = mockk<HelixApiClient> { coEvery { blockUser("id".toUserId()) } returns Result.success(Unit) }
+        val repository = createRepository(helixApiClient = helixApiClient)
+
+        repository.addUserBlock("id".toUserId(), "user".toUserName())
+        repository.addUserBlock("id".toUserId(), "User".toUserName())
+
+        assertEquals(expected = 1, actual = repository.twitchBlocks.value.size)
+    }
+
+    @Test
     fun `failed unblock is reported and keeps the block`() = runTest(testDispatcher) {
         val helixApiClient =
             mockk<HelixApiClient> {
@@ -92,7 +118,7 @@ internal class IgnoresRepositoryTest {
         val repository = createRepository(helixApiClient = helixApiClient)
         repository.addUserBlock("id".toUserId(), "user".toUserName())
 
-        val result = repository.removeUserBlock("id".toUserId(), "user".toUserName())
+        val result = repository.removeUserBlock("id".toUserId())
 
         assertTrue(result.isFailure)
         assertTrue(repository.isUserBlocked("id".toUserId()))

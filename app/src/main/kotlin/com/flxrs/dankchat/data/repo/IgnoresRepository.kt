@@ -138,15 +138,14 @@ class IgnoresRepository(
         targetUserId: UserId,
         targetUsername: UserName,
     ): Result<Unit> = helixApiClient.blockUser(targetUserId).onSuccess {
-        _twitchBlocks.update { blocks -> blocks + TwitchBlock(id = targetUserId, name = targetUsername) }
+        _twitchBlocks.update { blocks -> blocks.without(targetUserId) + TwitchBlock(id = targetUserId, name = targetUsername) }
     }
 
-    suspend fun removeUserBlock(
-        targetUserId: UserId,
-        targetUsername: UserName,
-    ): Result<Unit> = helixApiClient.unblockUser(targetUserId).onSuccess {
-        _twitchBlocks.update { blocks -> blocks - TwitchBlock(id = targetUserId, name = targetUsername) }
+    suspend fun removeUserBlock(targetUserId: UserId): Result<Unit> = helixApiClient.unblockUser(targetUserId).onSuccess {
+        _twitchBlocks.update { blocks -> blocks.without(targetUserId) }
     }
+
+    private fun Set<TwitchBlock>.without(userId: UserId): Set<TwitchBlock> = filterNot { it.id == userId }.toSet()
 
     fun clearIgnores() = _twitchBlocks.update { emptySet() }
 
