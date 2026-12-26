@@ -58,6 +58,7 @@ import com.flxrs.dankchat.preferences.components.PreferenceSummary
 import com.flxrs.dankchat.ui.chat.messages.common.launchCustomTab
 import com.flxrs.dankchat.utils.compose.ContentAlpha
 import com.flxrs.dankchat.utils.compose.CustomTabsWarmupEffect
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -100,7 +101,7 @@ private fun DankChatAccountScreen(
     val saveFailedMessage = stringResource(R.string.dankchat_badge_save_failed)
 
     LaunchedEffect(eventsWrapper) {
-        eventsWrapper.events.collect {
+        eventsWrapper.events.collectLatest {
             when (it) {
                 DankChatAccountEvent.SaveFailed -> snackbarHost.showSnackbar(saveFailedMessage)
 
