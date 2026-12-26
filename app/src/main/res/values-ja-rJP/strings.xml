@@ -643,6 +643,7 @@
     <string name="preference_eventsub_debug_summary">EventSub関連のデバッグ情報をシステムメッセージとして表示します</string>
     <string name="preference_revoke_token_title">トークンを失効させて再起動</string>
     <string name="preference_revoke_token_summary">現在のトークンを無効化してアプリを再起動します</string>
+    <string name="preference_revoke_token_failed">トークンを失効できませんでした</string>
     <string name="preference_fetch_streams_title">ストリーム情報を取得</string>
     <string name="preference_fetch_streams_summary">オープンチャンネルのストリーム情報を定期的に取得。埋め込みストリームを開始するために必要。</string>
     <string name="preference_auto_disable_input_title">チャットに接続されていない場合は入力を無効化</string>
@@ -828,6 +829,7 @@
     <string name="emote_sheet_bttv_global_emote">グローバルBTTVエモート</string>
     <string name="emote_sheet_seventv_channel_emote">チャンネル7TVエモート</string>
     <string name="emote_sheet_seventv_global_emote">グローバル7TVエモート</string>
+    <string name="emote_sheet_cheermote">チアエモート</string>
     <string name="emote_sheet_alias_of">%1$sのエイリアス</string>
     <string name="emote_sheet_created_by">%1$sが作成</string>
     <string name="emote_sheet_zero_width_emote">(Zero Width)</string>
