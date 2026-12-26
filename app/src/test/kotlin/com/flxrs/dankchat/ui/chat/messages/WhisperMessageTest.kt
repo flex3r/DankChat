@@ -6,19 +6,26 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.node.DelegatableNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.TextUnit
 import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.ui.chat.ChatMessageUiState
 import com.flxrs.dankchat.ui.chat.emote.EmoteAnimationCoordinator
 import com.flxrs.dankchat.ui.chat.emote.LocalEmoteAnimationCoordinator
+import com.flxrs.dankchat.ui.chat.messages.common.timestampSpanStyle
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -41,6 +48,18 @@ class WhisperMessageTest {
     val composeRule = createComposeRule()
 
     private val coordinator: EmoteAnimationCoordinator = mockk(relaxed = true)
+    private var fontSize by mutableFloatStateOf(14f)
+
+    @Test
+    fun `timestamp follows the font size`() {
+        setContent()
+        assertEquals(timestampSpanStyle(14f, Color.Black).fontSize, timestampFontSize())
+
+        fontSize = 24f
+        composeRule.waitForIdle()
+
+        assertEquals(timestampSpanStyle(24f, Color.Black).fontSize, timestampFontSize())
+    }
 
     @Test
     fun `pressing the text shows the ripple`() {
@@ -63,13 +82,21 @@ class WhisperMessageTest {
         CompositionLocalProvider(LocalEmoteAnimationCoordinator provides coordinator) {
             WhisperMessageComposable(
                 message = MESSAGE,
-                fontSize = 14f,
+                fontSize = fontSize,
                 onUserClick = { _, _, _, _, _ -> },
                 onMessageLongClick = { _, _ -> },
                 onEmoteClick = {},
                 onTap = {},
             )
         }
+    }
+
+    private fun timestampFontSize(): TextUnit {
+        val config = composeRule.onNodeWithText(TEXT, substring = true).fetchSemanticsNode().config
+        val text = config.getOrNull(SemanticsProperties.Text).orEmpty().first()
+        return text.spanStyles
+            .first { it.start == 0 }
+            .item.fontSize
     }
 
     private class PressCounter : IndicationNodeFactory {

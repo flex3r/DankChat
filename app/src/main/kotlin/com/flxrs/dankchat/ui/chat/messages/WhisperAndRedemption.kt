@@ -141,7 +141,7 @@ private fun WhisperMessageText(
 
     // Build annotated string with text content
     val (annotatedString, messageStart) =
-        remember(message, defaultTextColor, senderColor, recipientColor, linkColor) {
+        remember(message, defaultTextColor, senderColor, recipientColor, linkColor, fontSize) {
             var messageStart = 0
             val text = buildAnnotatedString {
                 // Timestamp
