@@ -642,6 +642,7 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_eventsub_debug_summary">Tulostaa EventSubiin liittyvää virheenkorjaustietoa järjestelmäviesteinä</string>
     <string name="preference_revoke_token_title">Peruuta tunnus ja käynnistä uudelleen</string>
     <string name="preference_revoke_token_summary">Mitätöi nykyisen tunnuksen ja käynnistää sovelluksen uudelleen</string>
+    <string name="preference_revoke_token_failed">Tunnuksen peruuttaminen epäonnistui</string>
     <string name="preference_emote_animation_clock_title">Synkronoidut emote-animaatiot</string>
     <string name="preference_emote_animation_clock_summary">Animoi emotet yhtä aikaa, jotta näyttö piirretään uudelleen harvemmin</string>
     <string name="oauth_expired_title">Kirjautuminen vanhentunut!</string>
@@ -793,6 +794,7 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="emote_sheet_bttv_global_emote">Globaali BTTV-emote</string>
     <string name="emote_sheet_seventv_channel_emote">Kanavan 7TV-emote</string>
     <string name="emote_sheet_seventv_global_emote">Globaali 7TV-emote</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias emotelle %1$s</string>
     <string name="emote_sheet_created_by">Tekijä: %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Nollaleveys)</string>
