@@ -653,6 +653,7 @@
     <string name="preference_eventsub_debug_summary">Exibe saída de depuração relacionada ao EventSub como mensagens do sistema</string>
     <string name="preference_revoke_token_title">Revogar token e reiniciar</string>
     <string name="preference_revoke_token_summary">Invalida o token atual e reinicia o aplicativo</string>
+    <string name="preference_revoke_token_failed">Falha ao revogar o token</string>
     <string name="preference_fetch_streams_title">Buscar informações de transmissão </string>
     <string name="preference_fetch_streams_summary">Busca periodicamente informações de transmissão de canais abertos. Necessário para iniciar a transmissão incorporada.</string>
     <string name="preference_auto_disable_input_title">Desativar a caixa de entrada se não estiver conectado</string>
@@ -839,6 +840,7 @@
     <string name="emote_sheet_bttv_global_emote">Emote Global BTTV</string>
     <string name="emote_sheet_seventv_channel_emote">Emote 7TV do Canal</string>
     <string name="emote_sheet_seventv_global_emote">Emote Global 7TV</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Apelido de %1$s</string>
     <string name="emote_sheet_created_by">Criado por %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Sobreposição)</string>
