@@ -7,6 +7,7 @@ import com.flxrs.dankchat.data.api.helix.HelixError
 import com.flxrs.dankchat.data.api.helix.dto.BanRequestDataDto
 import com.flxrs.dankchat.data.api.helix.dto.BanRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.ChatSettingsRequestDto
+import com.flxrs.dankchat.data.api.helix.dto.MarkerDto
 import com.flxrs.dankchat.data.api.helix.dto.ModifyChannelRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.StreamCategoryDto
 import com.flxrs.dankchat.data.api.helix.dto.UserDto
@@ -230,6 +231,22 @@ internal class TwitchCommandRepositoryTest {
             CommandResult.AcceptedTwitchCommand(
                 TwitchCommand.Followers,
                 TextResource.Res(R.string.cmd_room_already_followers, persistentListOf("0m")),
+            ),
+            result,
+        )
+    }
+
+    @Test
+    fun `marker leaves out an empty description`() = runTest {
+        val marker = MarkerDto(id = "1", description = "", createdAt = "2026-12-26T10:00:00Z", positionSeconds = 89)
+        coEvery { helixApiClient.postMarker(any()) } returns Result.success(marker)
+
+        val result = repository.handleTwitchCommand(TwitchCommand.Marker, context(trigger = "/marker", args = emptyList()))
+
+        assertEquals(
+            CommandResult.AcceptedTwitchCommand(
+                TwitchCommand.Marker,
+                TextResource.Res(R.string.cmd_success_marker, persistentListOf("1m 29s", "")),
             ),
             result,
         )

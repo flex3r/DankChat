@@ -604,7 +604,10 @@ class TwitchCommandRepository(
 
         return helixApiClient.postMarker(request).fold(
             onSuccess = { result ->
-                val markerDescription = result.description?.let { ": \"$it\"" }.orEmpty()
+                val markerDescription = result.description
+                    ?.ifBlank { null }
+                    ?.let { ": \"$it\"" }
+                    .orEmpty()
                 val response = TextResource.Res(R.string.cmd_success_marker, persistentListOf(DateTimeUtils.formatSeconds(result.positionSeconds), markerDescription))
                 CommandResult.AcceptedTwitchCommand(command, response)
             },
