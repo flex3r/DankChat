@@ -688,7 +688,8 @@ class TwitchCommandRepository(
             }
 
         if (duration != null && duration == context.roomState.followerModeDuration) {
-            return CommandResult.AcceptedTwitchCommand(command, response = TextResource.Res(R.string.cmd_room_already_followers, persistentListOf(DateTimeUtils.formatSeconds(duration * 60))))
+            val currentDuration = if (duration == 0) "0m" else DateTimeUtils.formatSeconds(duration * 60)
+            return CommandResult.AcceptedTwitchCommand(command, response = TextResource.Res(R.string.cmd_room_already_followers, persistentListOf(currentDuration)))
         }
 
         val request = ChatSettingsRequestDto(followerMode = true, followerModeDuration = duration)

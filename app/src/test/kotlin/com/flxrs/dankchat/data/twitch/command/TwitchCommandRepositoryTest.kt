@@ -19,6 +19,7 @@ import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.data.twitch.message.RoomState
+import com.flxrs.dankchat.data.twitch.message.RoomStateTag
 import com.flxrs.dankchat.utils.TextResource
 import io.ktor.http.HttpStatusCode
 import io.mockk.coEvery
@@ -216,6 +217,22 @@ internal class TwitchCommandRepositoryTest {
         )
 
         assertEquals(CommandResult.AcceptedTwitchCommand(TwitchCommand.Followers), result)
+    }
+
+    @Test
+    fun `followers reports the current duration when it is zero`() = runTest {
+        val context = context(trigger = "/followers", args = listOf("0"))
+        val roomState = context.roomState.copy(tags = context.roomState.tags + (RoomStateTag.FOLLOW to 0))
+
+        val result = repository.handleTwitchCommand(TwitchCommand.Followers, context.copy(roomState = roomState))
+
+        assertEquals(
+            CommandResult.AcceptedTwitchCommand(
+                TwitchCommand.Followers,
+                TextResource.Res(R.string.cmd_room_already_followers, persistentListOf("0m")),
+            ),
+            result,
+        )
     }
 
     private fun context(
