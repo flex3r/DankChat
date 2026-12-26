@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -30,10 +31,14 @@ fun AudioOnlyBar(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shape = MaterialTheme.shapes.extraLarge
     Surface(
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = shape,
         color = MaterialTheme.colorScheme.toolbarPillColor,
-        modifier = modifier.clickable(onClick = onExpandVideo),
+        modifier =
+            modifier
+                .clip(shape)
+                .clickable(onClick = onExpandVideo),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
