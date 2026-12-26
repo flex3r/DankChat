@@ -1011,6 +1011,7 @@ fun MainScreen(
                             enabled = inputState.enabled,
                             hasLastMessage = inputState.hasLastMessage,
                             isStreamActive = currentStream != null,
+                            isAudioOnly = isAudioOnly,
                             hasStreamData = hasStreamData,
                             isFullscreen = isFullscreen,
                             isTTSEnabled = mainState.isTTSEnabled,

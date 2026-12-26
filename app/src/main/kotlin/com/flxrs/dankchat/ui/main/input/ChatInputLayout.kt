@@ -442,6 +442,7 @@ fun ChatInputLayout(
                         canSend = canSend,
                         hasLastMessage = hasLastMessage,
                         isStreamActive = isStreamActive,
+                        isAudioOnly = isAudioOnly,
                         isFullscreen = isFullscreen,
                         isTTSEnabled = isTTSEnabled,
                         isTheaterMode = isTheaterMode,
@@ -568,6 +569,7 @@ fun ChatInputLayout(
                         enabled = enabled,
                         hasLastMessage = hasLastMessage,
                         isStreamActive = isStreamActive,
+                        isAudioOnly = isAudioOnly,
                         hasStreamData = hasStreamData,
                         isFullscreen = isFullscreen,
                         isTTSEnabled = isTTSEnabled,
@@ -689,6 +691,7 @@ private fun InputActionButton(
     enabled: Boolean,
     hasLastMessage: Boolean,
     isStreamActive: Boolean,
+    isAudioOnly: Boolean,
     isFullscreen: Boolean,
     isTTSEnabled: Boolean,
     isTheaterMode: Boolean,
@@ -788,7 +791,7 @@ private fun InputActionButton(
             InputAction.Search, InputAction.Fullscreen, InputAction.HideInput, InputAction.TTS, InputAction.Debug -> true
             InputAction.LastMessage -> enabled && hasLastMessage
             InputAction.Stream, InputAction.ModActions -> enabled
-            InputAction.Theater -> enabled && isStreamActive
+            InputAction.Theater -> enabled && isStreamActive && !isAudioOnly
         }
 
     when (action) {
@@ -906,6 +909,7 @@ private fun InputActionsRow(
     canSend: Boolean,
     hasLastMessage: Boolean,
     isStreamActive: Boolean,
+    isAudioOnly: Boolean,
     isFullscreen: Boolean,
     isTTSEnabled: Boolean,
     isTheaterMode: Boolean,
@@ -990,6 +994,7 @@ private fun InputActionsRow(
                     enabled = enabled,
                     hasLastMessage = hasLastMessage,
                     isStreamActive = isStreamActive,
+                    isAudioOnly = isAudioOnly,
                     isFullscreen = isFullscreen,
                     isTTSEnabled = isTTSEnabled,
                     isTheaterMode = isTheaterMode,
@@ -1029,6 +1034,7 @@ private fun EndAlignedActionGroup(
     enabled: Boolean,
     hasLastMessage: Boolean,
     isStreamActive: Boolean,
+    isAudioOnly: Boolean,
     isFullscreen: Boolean,
     isTTSEnabled: Boolean,
     isTheaterMode: Boolean,
@@ -1090,6 +1096,7 @@ private fun EndAlignedActionGroup(
                         enabled = enabled,
                         hasLastMessage = hasLastMessage,
                         isStreamActive = isStreamActive,
+                        isAudioOnly = isAudioOnly,
                         isFullscreen = isFullscreen,
                         isTTSEnabled = isTTSEnabled,
                         isTheaterMode = isTheaterMode,

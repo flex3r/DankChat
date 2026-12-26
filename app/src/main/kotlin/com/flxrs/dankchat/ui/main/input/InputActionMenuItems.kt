@@ -28,6 +28,7 @@ data class InputActionsState(
     val enabled: Boolean,
     val hasLastMessage: Boolean,
     val isStreamActive: Boolean,
+    val isAudioOnly: Boolean,
     val hasStreamData: Boolean,
     val isFullscreen: Boolean,
     val isTTSEnabled: Boolean,
@@ -108,7 +109,7 @@ private fun InputAction.toMenuItem(state: InputActionsState): InputActionMenuIte
 
             InputAction.Theater -> {
                 when {
-                    !state.isStreamActive -> return null
+                    !state.isStreamActive || state.isAudioOnly -> return null
                     state.isTheaterMode -> R.string.menu_exit_theater_mode to Icons.Default.Theaters
                     else -> R.string.menu_theater_mode to Icons.Default.Theaters
                 }
@@ -142,5 +143,5 @@ private fun InputAction.isEnabled(state: InputActionsState): Boolean = when (thi
     InputAction.Search, InputAction.Fullscreen, InputAction.HideInput, InputAction.TTS, InputAction.Debug -> true
     InputAction.LastMessage -> state.enabled && state.hasLastMessage
     InputAction.Stream, InputAction.ModActions -> state.enabled
-    InputAction.Theater -> state.enabled && state.isStreamActive
+    InputAction.Theater -> state.enabled && state.isStreamActive && !state.isAudioOnly
 }
