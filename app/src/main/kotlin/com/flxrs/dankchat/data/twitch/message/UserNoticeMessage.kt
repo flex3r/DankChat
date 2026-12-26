@@ -38,11 +38,9 @@ data class UserNoticeMessage(
             message: IrcMessage,
             findChannel: (UserId) -> UserName?,
         ): UserNoticeMessage? = with(message) {
-            var msgId = tags["msg-id"]
-            var mirrored = msgId == "sharedchatnotice"
-            if (mirrored) {
-                msgId = tags["source-msg-id"]
-            } else {
+            val msgId = tags.noticeMsgId
+            var mirrored = tags["msg-id"] == SHARED_CHAT_NOTICE_MSG_ID
+            if (!mirrored) {
                 val roomId = tags["room-id"]
                 val sourceRoomId = tags["source-room-id"]
                 if (roomId != null && sourceRoomId != null) {
@@ -102,15 +100,23 @@ data class UserNoticeMessage(
     }
 }
 
+private const val SHARED_CHAT_NOTICE_MSG_ID = "sharedchatnotice"
+
+internal val Map<String, String>.noticeMsgId: String?
+    get() = when (val msgId = this["msg-id"]) {
+        SHARED_CHAT_NOTICE_MSG_ID -> this["source-msg-id"]
+        else -> msgId
+    }
+
 // TODO split into different user notice message types
 val UserNoticeMessage.isSub: Boolean
-    get() = tags["msg-id"].let { it != "announcement" && it !in UserNoticeMessage.MILESTONE_MSG_IDS }
+    get() = tags.noticeMsgId.let { it != "announcement" && it !in UserNoticeMessage.MILESTONE_MSG_IDS }
 
 val UserNoticeMessage.isAnnouncement: Boolean
-    get() = tags["msg-id"] == "announcement"
+    get() = tags.noticeMsgId == "announcement"
 
 val UserNoticeMessage.announcementColor: AnnouncementColor
     get() = AnnouncementColor.parse(tags["msg-param-color"])
 
 val UserNoticeMessage.isMilestone: Boolean
-    get() = tags["msg-id"] in UserNoticeMessage.MILESTONE_MSG_IDS
+    get() = tags.noticeMsgId in UserNoticeMessage.MILESTONE_MSG_IDS

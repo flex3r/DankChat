@@ -118,7 +118,7 @@ val PrivMessage.isSub: Boolean
     get() = tags["msg-id"] in SUB_MSG_IDS
 
 val PrivMessage.isAnnouncement: Boolean
-    get() = tags["msg-id"] == "announcement"
+    get() = tags.noticeMsgId == "announcement"
 
 val PrivMessage.announcementColor: AnnouncementColor
     get() = AnnouncementColor.parse(tags["msg-param-color"])

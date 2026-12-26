@@ -81,4 +81,18 @@ internal class UserNoticeMessageTest {
         assertEquals(expected = true, actual = notice.isMilestone)
         assertEquals(expected = false, actual = notice.isSub)
     }
+
+    @Test
+    fun `announcement mirrored from a shared chat is an announcement`() {
+        val msg =
+            "@badge-info=;badges=staff/1;color=#DAA520;display-name=lahoooo;emotes=;flags=;id=01cd601f-bc3f-49d5-ab4b-136fa9d6ec22;login=lahoooo;mod=0;msg-id=sharedchatnotice;msg-param-color=GREEN;room-id=11148817;source-badge-info=;source-badges=staff/1,moderator/1;source-id=4083dadc-9f20-40f9-ba92-949ebf6bc294;source-msg-id=announcement;source-room-id=1025594235;subscriber=0;system-msg=;tmi-sent-ts=1726118378465;user-id=612865661;user-type=staff;vip=0 :tmi.twitch.tv USERNOTICE #pajlada :hi"
+        val notice = UserNoticeMessage.parseUserNotice(IrcMessage.parse(msg)) { null }
+
+        assertNotNull(notice)
+        assertEquals(expected = true, actual = notice.isAnnouncement)
+        assertEquals(expected = false, actual = notice.isSub)
+        assertEquals(expected = AnnouncementColor.Green, actual = notice.announcementColor)
+        assertEquals(expected = true, actual = notice.childMessage?.isAnnouncement)
+        assertEquals(expected = false, actual = notice.childMessage?.isSub)
+    }
 }
