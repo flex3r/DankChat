@@ -250,7 +250,7 @@ fun MainScreen(
 
     val inputState by chatInputViewModel.uiState(sheetNavigationViewModel.fullScreenSheetState, mentionViewModel.currentTab).collectAsStateWithLifecycle()
     val isKeyboardVisible = isImeVisible || isImeOpening
-    var backProgress by remember { mutableFloatStateOf(0f) }
+    var backProgress by remember(inputState.isEmoteMenuOpen) { mutableFloatStateOf(0f) }
 
     // Stream state
     val streamVmState by streamViewModel.streamState.collectAsStateWithLifecycle()
@@ -297,7 +297,6 @@ fun MainScreen(
                 backProgress = event.progress
             }
             chatInputViewModel.setEmoteMenuOpen(false)
-            backProgress = 0f
         } catch (_: Exception) {
             backProgress = 0f
         }

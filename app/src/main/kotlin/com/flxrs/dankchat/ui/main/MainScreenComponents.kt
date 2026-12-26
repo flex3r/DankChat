@@ -88,6 +88,7 @@ import com.flxrs.dankchat.ui.chat.emotemenu.EmoteMenu
 import com.flxrs.dankchat.ui.chat.messages.common.launchCustomTab
 import com.flxrs.dankchat.ui.chat.messages.common.launchPartialCustomTab
 import com.flxrs.dankchat.ui.main.stream.StreamViewModel
+import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -541,17 +542,18 @@ internal fun EmoteMenuOverlay(
         exit = slideOutVertically(animationSpec = tween(durationMillis = 140), targetOffsetY = { it }),
         modifier = modifier,
     ) {
+        val shownBackProgress = rememberWhileOpen(isOpen = isVisible, value = backProgress)
         Box(
             modifier =
                 Modifier
                     .fillMaxWidth()
                     .height(totalMenuHeight)
                     .graphicsLayer {
-                        val scale = 1f - (backProgress * 0.1f)
+                        val scale = 1f - (shownBackProgress * 0.1f)
                         scaleX = scale
                         scaleY = scale
-                        alpha = 1f - backProgress
-                        translationY = backProgress * 100f
+                        alpha = 1f - shownBackProgress
+                        translationY = shownBackProgress * 100f
                     }.background(MaterialTheme.colorScheme.surfaceContainerHighest),
         ) {
             EmoteMenu(
