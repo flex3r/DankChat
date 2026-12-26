@@ -306,7 +306,7 @@ class ChatEventProcessor(
             when (eventMessage.data.status) {
                 AutomodMessageStatus.Approved -> AutomodMessage.Status.Approved
                 AutomodMessageStatus.Denied -> AutomodMessage.Status.Denied
-                AutomodMessageStatus.Expired -> AutomodMessage.Status.Expired
+                AutomodMessageStatus.Expired, AutomodMessageStatus.Invalid -> AutomodMessage.Status.Expired
             }
         chatMessageRepository.updateAutomodMessageStatus(eventMessage.channelName, eventMessage.data.messageId, newStatus)
     }
@@ -351,7 +351,7 @@ class ChatEventProcessor(
             when (data.status) {
                 AutomodMessageStatus.Approved -> TextResource.Res(R.string.automod_user_accepted)
                 AutomodMessageStatus.Denied -> TextResource.Res(R.string.automod_user_denied)
-                AutomodMessageStatus.Expired -> TextResource.Res(R.string.automod_status_expired)
+                AutomodMessageStatus.Expired, AutomodMessageStatus.Invalid -> TextResource.Res(R.string.automod_status_expired)
             }
         val automodMsg =
             AutomodMessage(
@@ -369,7 +369,7 @@ class ChatEventProcessor(
                     when (data.status) {
                         AutomodMessageStatus.Approved -> AutomodMessage.Status.Approved
                         AutomodMessageStatus.Denied -> AutomodMessage.Status.Denied
-                        AutomodMessageStatus.Expired -> AutomodMessage.Status.Expired
+                        AutomodMessageStatus.Expired, AutomodMessageStatus.Invalid -> AutomodMessage.Status.Expired
                     },
             )
         chatMessageRepository.addMessages(eventMessage.channelName, listOf(ChatItem(automodMsg, importance = ChatImportance.SYSTEM)))

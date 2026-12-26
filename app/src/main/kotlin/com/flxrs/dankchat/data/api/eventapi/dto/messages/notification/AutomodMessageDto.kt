@@ -180,4 +180,7 @@ enum class AutomodMessageStatus {
 
     @SerialName("expired")
     Expired,
+
+    @SerialName("invalid")
+    Invalid,
 }
