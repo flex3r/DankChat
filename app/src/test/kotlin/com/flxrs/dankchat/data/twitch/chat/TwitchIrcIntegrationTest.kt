@@ -63,6 +63,7 @@ internal class ChatConnectionTest {
         userName: String? = null,
         oAuth: String? = null,
         pongTimeout: Duration = 10.seconds,
+        joinCheckDelay: Duration = 10.seconds,
         activeChannel: UserName? = null,
     ): ChatConnection {
         val authDataStore: AuthDataStore =
@@ -79,6 +80,7 @@ internal class ChatConnectionTest {
             activeChannel = MutableStateFlow(activeChannel),
             url = mockServer.url,
             pongTimeout = pongTimeout,
+            joinCheckDelay = joinCheckDelay,
         ).also {
             connection = it
         }
@@ -450,6 +452,27 @@ internal class ChatConnectionTest {
 
                 delay(2.seconds)
                 assertEquals(2, mockServer.sentFrames.count { it.startsWith("CAP REQ") })
+            }
+        }
+    }
+
+    @Test
+    fun `unanswered join is reported after a reconnect`() = runTest {
+        withContext(Dispatchers.Default) {
+            withTimeout(15.seconds) {
+                mockServer.respondToJoin = false
+                mockServer.enqueueUpgrade()
+
+                val conn = createConnection(userName = "testuser", oAuth = "oauth:abc123", joinCheckDelay = 3.seconds)
+                conn.joinChannels(listOf("ch1".toUserName()))
+                conn.connect()
+                mockServer.frames.first { it.startsWith("JOIN") }
+
+                mockServer.closeClientConnection()
+
+                val timedOut = conn.messages.filterIsInstance<ChatEvent.JoinTimedOut>().first()
+                assertEquals("ch1".toUserName(), timedOut.channel)
+                assertEquals(2, mockServer.sentFrames.count { it.startsWith("JOIN") })
             }
         }
     }

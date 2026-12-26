@@ -86,6 +86,7 @@ class ChatConnection(
     private val activeChannel: StateFlow<UserName?>,
     private val url: String = IRC_URL,
     private val pongTimeout: Duration = PONG_TIMEOUT,
+    private val joinCheckDelay: Duration = JOIN_CHECK_DELAY,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + dispatchersProvider.default)
     private val client =
@@ -452,11 +453,10 @@ class ChatConnection(
         val anonymous = isAnonymous
         val checkDelay = when {
             anonymous -> ANONYMOUS_JOIN_CHECK_DELAY
-            else -> JOIN_CHECK_DELAY
+            else -> joinCheckDelay
         }
         delay(checkDelay)
         if (session !== joinSession || !_connected.value) {
-            channelsAttemptedToJoin.removeAll(channelsToCheck.toSet())
             return@launch
         }
 

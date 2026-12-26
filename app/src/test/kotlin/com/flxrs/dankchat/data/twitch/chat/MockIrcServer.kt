@@ -19,6 +19,9 @@ class MockIrcServer : AutoCloseable {
     var respondToPing = true
 
     @Volatile
+    var respondToJoin = true
+
+    @Volatile
     private var serverSocket: WebSocket? = null
     private val sockets = CopyOnWriteArrayList<WebSocket>()
     val sentFrames = CopyOnWriteArrayList<String>()
@@ -92,7 +95,7 @@ class MockIrcServer : AutoCloseable {
                 sendMotd(webSocket, nick)
             }
 
-            line.startsWith("JOIN ") -> {
+            line.startsWith("JOIN ") && respondToJoin -> {
                 val channels = line.removePrefix("JOIN ").split(",")
                 channels.forEach { channel ->
                     val ch = channel.trim()
