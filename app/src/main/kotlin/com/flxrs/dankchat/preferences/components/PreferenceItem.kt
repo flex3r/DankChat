@@ -223,8 +223,6 @@ private fun VerticalPreferenceItemWrapper(
     icon: ImageVector? = null,
     summary: String? = null,
     isEnabled: Boolean = true,
-    onClick: () -> Unit = {},
-    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     Column(
@@ -232,12 +230,7 @@ private fun VerticalPreferenceItemWrapper(
             Modifier
                 .fillMaxWidth()
                 .heightIn(48.dp)
-                .clickable(
-                    enabled = isEnabled,
-                    onClick = onClick,
-                    interactionSource = interactionSource,
-                    indication = ripple(),
-                ).padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Row(
