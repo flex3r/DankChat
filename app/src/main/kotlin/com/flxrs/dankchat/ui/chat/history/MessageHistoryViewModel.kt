@@ -1,7 +1,6 @@
 package com.flxrs.dankchat.ui.chat.history
 
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.placeCursorAtEnd
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
@@ -20,7 +19,6 @@ import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import com.flxrs.dankchat.ui.chat.ChatDisplaySettings
 import com.flxrs.dankchat.ui.chat.ChatMessageMapper
 import com.flxrs.dankchat.ui.chat.ChatMessageMappingCache
-import com.flxrs.dankchat.ui.chat.ChatMessageUiState
 import com.flxrs.dankchat.ui.chat.CheckeredMessageTracker
 import com.flxrs.dankchat.ui.chat.search.ChatItemFilter
 import com.flxrs.dankchat.ui.chat.search.ChatSearchFilter
@@ -57,6 +55,7 @@ import org.koin.core.annotation.KoinViewModel
 @KoinViewModel
 class MessageHistoryViewModel(
     @InjectedParam initialChannel: HistoryChannel,
+    @InjectedParam initialQuery: String,
     chatMessageRepository: ChatMessageRepository,
     usersRepository: UsersRepository,
     chatMessageMapper: ChatMessageMapper,
@@ -103,8 +102,13 @@ class MessageHistoryViewModel(
         _selectedChannel.value = channel
     }
 
-    val searchFieldState = TextFieldState()
-    private var appliedOpenId: Long? = null
+    val searchFieldState =
+        TextFieldState(
+            initialText = when {
+                initialQuery.isEmpty() || initialQuery.endsWith(' ') -> initialQuery
+                else -> "$initialQuery "
+            },
+        )
 
     private val searchQuery =
         snapshotFlow { searchFieldState.text.toString() }
@@ -118,23 +122,23 @@ class MessageHistoryViewModel(
             .distinctUntilChanged()
 
     // Shared so the global chat merge runs once per message instead of once per collector
-    private val messagesFlow: Flow<List<ChatItem>> =
+    private val messagesFlow: Flow<ChannelMessages> =
         _selectedChannel
             .flatMapLatest { channel ->
                 when (channel) {
                     is HistoryChannel.Global -> chatMessageRepository.getAllChat()
                     is HistoryChannel.Channel -> chatMessageRepository.getChat(channel.name)
-                }
+                }.map { ChannelMessages(channel, it) }
             }.shareIn(viewModelScope, SharingStarted.WhileSubscribed(5000), replay = 1)
 
-    val historyUiStates: Flow<ImmutableList<ChatMessageUiState>> =
+    val uiState: StateFlow<MessageHistoryUiState> =
         combine(
             messagesFlow,
             filters,
             appearanceSettingsDataStore.settings,
             chatSettingsDataStore.settings,
-        ) { messages, activeFilters, appearanceSettings, chatSettings ->
-            mappingCache
+        ) { (channel, messages), activeFilters, appearanceSettings, chatSettings ->
+            val uiMessages = mappingCache
                 .mapWithHighlightLayout(
                     items = messages.filter { it.message !is SystemMessage && ChatItemFilter.matches(it, activeFilters) },
                     chatSettings = chatSettings,
@@ -150,7 +154,9 @@ class MessageHistoryViewModel(
                         isAlternateBackground = altBg,
                     )
                 }.toImmutableList()
+            MessageHistoryUiState.Loaded(channel, uiMessages)
         }.flowOn(dispatchersProvider.default)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), MessageHistoryUiState.Loading)
 
     private val users: StateFlow<ImmutableSet<DisplayName>> =
         _selectedChannel
@@ -178,7 +184,7 @@ class MessageHistoryViewModel(
             .distinctUntilChanged()
             .flatMapLatest { needed ->
                 when {
-                    needed -> messagesFlow.map { items ->
+                    needed -> messagesFlow.map { (_, items) ->
                         items
                             .asSequence()
                             .map { it.message }
@@ -201,29 +207,6 @@ class MessageHistoryViewModel(
         ) { query, userSet, badges ->
             SearchFilterSuggestions.filter(query, users = userSet, badgeNames = badges).toImmutableList()
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), persistentListOf())
-
-    // Runs again when the sheet is recreated while open, which must not reset what the user picked since
-    fun open(
-        openId: Long,
-        channel: HistoryChannel,
-        query: String,
-    ) {
-        if (openId == appliedOpenId) {
-            return
-        }
-        appliedOpenId = openId
-        selectChannel(channel)
-
-        if (query.isNotEmpty()) {
-            val normalizedQuery = if (query.endsWith(' ')) query else "$query "
-            searchFieldState.edit {
-                replace(0, length, normalizedQuery)
-                placeCursorAtEnd()
-            }
-        } else {
-            searchFieldState.clearText()
-        }
-    }
 
     fun insertText(text: String) {
         searchFieldState.edit {
@@ -254,4 +237,9 @@ class MessageHistoryViewModel(
             selection = TextRange(newText.length)
         }
     }
+
+    private data class ChannelMessages(
+        val channel: HistoryChannel,
+        val messages: List<ChatItem>,
+    )
 }

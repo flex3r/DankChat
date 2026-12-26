@@ -54,6 +54,11 @@ class SheetNavigationViewModel(
             override val viewModelStore = ViewModelStore()
         }
 
+    val historyViewModelStoreOwner: ViewModelStoreOwner =
+        object : ViewModelStoreOwner {
+            override val viewModelStore = ViewModelStore()
+        }
+
     private val _inputSheetState = MutableStateFlow<InputSheetState>(InputSheetState.Closed)
 
     val sheetState: StateFlow<SheetNavigationState> =
@@ -84,6 +89,7 @@ class SheetNavigationViewModel(
         channel: HistoryChannel,
         initialFilter: String = "",
     ) {
+        historyViewModelStoreOwner.viewModelStore.clear()
         _fullScreenSheetState.value = FullScreenSheetState.History(channel, initialFilter, openId = ++openCount)
     }
 
@@ -101,6 +107,7 @@ class SheetNavigationViewModel(
 
     override fun onCleared() {
         repliesViewModelStoreOwner.viewModelStore.clear()
+        historyViewModelStoreOwner.viewModelStore.clear()
     }
 
     companion object {

@@ -19,7 +19,6 @@ import kotlin.test.assertEquals
 internal class MessageHistoryViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val forsen = HistoryChannel.Channel("forsen".toUserName())
-    private val nymn = HistoryChannel.Channel("nymn".toUserName())
 
     @BeforeEach
     fun setup() {
@@ -43,32 +42,26 @@ internal class MessageHistoryViewModelTest {
     }
 
     @Test
-    fun `picked channel and query are kept while the sheet stays open`() {
-        val viewModel = createViewModel()
-        viewModel.open(openId = 1, channel = forsen, query = "")
-        viewModel.selectChannel(nymn)
-        viewModel.insertText("has:link")
-
-        viewModel.open(openId = 1, channel = forsen, query = "")
-
-        assertEquals(expected = nymn, actual = viewModel.selectedChannel.value)
-        assertEquals(expected = "has:link", actual = viewModel.searchFieldState.text.toString())
-    }
-
-    @Test
-    fun `opening the sheet again applies its channel and query`() {
-        val viewModel = createViewModel()
-        viewModel.open(openId = 1, channel = forsen, query = "")
-        viewModel.selectChannel(nymn)
-
-        viewModel.open(openId = 2, channel = forsen, query = "from:pajlada")
+    fun `starts with the channel and query it is opened with`() {
+        val viewModel = createViewModel(channel = forsen, query = "from:pajlada")
 
         assertEquals(expected = forsen, actual = viewModel.selectedChannel.value)
         assertEquals(expected = "from:pajlada ", actual = viewModel.searchFieldState.text.toString())
     }
 
-    private fun createViewModel() = MessageHistoryViewModel(
-        initialChannel = HistoryChannel.Global,
+    @Test
+    fun `starts with an empty search without a query`() {
+        val viewModel = createViewModel(channel = forsen)
+
+        assertEquals(expected = "", actual = viewModel.searchFieldState.text.toString())
+    }
+
+    private fun createViewModel(
+        channel: HistoryChannel = HistoryChannel.Global,
+        query: String = "",
+    ) = MessageHistoryViewModel(
+        initialChannel = channel,
+        initialQuery = query,
         chatMessageRepository = mockk(relaxed = true),
         usersRepository = mockk(),
         chatMessageMapper = mockk(),

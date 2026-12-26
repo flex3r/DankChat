@@ -3,6 +3,8 @@ package com.flxrs.dankchat.ui.main.sheet
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -86,6 +88,7 @@ import com.flxrs.dankchat.ui.chat.ChatScrollState
 import com.flxrs.dankchat.ui.chat.ScrollDirectionTracker
 import com.flxrs.dankchat.ui.chat.emote.EmoteInfoViewModel
 import com.flxrs.dankchat.ui.chat.history.HistoryChannel
+import com.flxrs.dankchat.ui.chat.history.MessageHistoryUiState
 import com.flxrs.dankchat.ui.chat.history.MessageHistoryViewModel
 import com.flxrs.dankchat.ui.chat.message.MessageOptionsParams
 import com.flxrs.dankchat.ui.chat.message.MessageOptionsViewModel
@@ -95,7 +98,6 @@ import com.flxrs.dankchat.ui.main.input.SuggestionDropdown
 import com.flxrs.dankchat.utils.compose.bottomInsetsPadding
 import com.flxrs.dankchat.utils.compose.predictiveBackScale
 import com.flxrs.dankchat.utils.compose.selectedIndicatorBar
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -113,7 +115,7 @@ fun MessageHistorySheet(
     val messageOptionsViewModel: MessageOptionsViewModel = koinViewModel()
 
     val displaySettings by viewModel.chatDisplaySettings.collectAsStateWithLifecycle()
-    val messages by viewModel.historyUiStates.collectAsStateWithLifecycle(initialValue = persistentListOf())
+    val historyState by viewModel.uiState.collectAsStateWithLifecycle()
     val filterSuggestions by viewModel.filterSuggestions.collectAsStateWithLifecycle()
     val availableChannels by viewModel.availableChannels.collectAsStateWithLifecycle()
     val selectedChannel by viewModel.selectedChannel.collectAsStateWithLifecycle()
@@ -184,14 +186,21 @@ fun MessageHistorySheet(
                 }.background(sheetBackgroundColor),
     ) {
         AnimatedContent(
-            targetState = selectedChannel,
+            targetState = historyState,
             transitionSpec = {
-                (fadeIn(tween(300, delayMillis = 100)) + scaleIn(tween(300, delayMillis = 100), initialScale = 0.92f))
-                    .togetherWith(fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.92f))
+                when (initialState) {
+                    is MessageHistoryUiState.Loading -> EnterTransition.None togetherWith ExitTransition.None
+
+                    is MessageHistoryUiState.Loaded ->
+                        (fadeIn(tween(300, delayMillis = 100)) + scaleIn(tween(300, delayMillis = 100), initialScale = 0.92f))
+                            .togetherWith(fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.92f))
+                }
             },
+            contentKey = { (it as? MessageHistoryUiState.Loaded)?.channel },
             label = "HistoryChannelSwitch",
             modifier = Modifier.fillMaxSize(),
-        ) { channel ->
+        ) { state ->
+            val (channel, messages) = state as? MessageHistoryUiState.Loaded ?: return@AnimatedContent
             Box(
                 modifier = Modifier
                     .fillMaxSize()

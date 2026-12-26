@@ -9,7 +9,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -114,13 +113,13 @@ private fun HistorySheetContent(
     onDismiss: () -> Unit,
     backEnabled: Boolean,
 ) {
+    val sheetNavigationViewModel: SheetNavigationViewModel = koinViewModel()
     val viewModel: MessageHistoryViewModel =
         koinViewModel(
-            parameters = { parametersOf(historyChannel) },
+            key = openId.toString(),
+            viewModelStoreOwner = sheetNavigationViewModel.historyViewModelStoreOwner,
+            parameters = { parametersOf(historyChannel, initialFilter) },
         )
-    SideEffect(openId) {
-        viewModel.open(openId, historyChannel, initialFilter)
-    }
     MessageHistorySheet(
         viewModel = viewModel,
         scrollStateFor = scrollStateFor,
