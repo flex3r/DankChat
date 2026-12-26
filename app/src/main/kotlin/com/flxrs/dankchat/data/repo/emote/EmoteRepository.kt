@@ -619,13 +619,24 @@ class EmoteRepository(
         channelEmoteStates[channel]?.update {
             it.copy(ffzEmotes = ffzEmotes)
         }
-        ffzResult.room.modBadgeUrls?.let {
-            val url = it["4"] ?: it["2"] ?: it["1"] ?: return@let
-            ffzModBadges[channel] = "${url.withLeadingHttps}/rounded"
-        }
-        ffzResult.room.vipBadgeUrls?.let {
-            val url = it["4"] ?: it["2"] ?: it["1"] ?: return@let
-            ffzVipBadges[channel] = url.withLeadingHttps
+        ffzModBadges.setOrRemove(
+            channel,
+            ffzResult.room.modBadgeUrls
+                ?.largestBadgeUrl()
+                ?.let { "$it/rounded" },
+        )
+        ffzVipBadges.setOrRemove(channel, ffzResult.room.vipBadgeUrls?.largestBadgeUrl())
+    }
+
+    private fun Map<String, String?>.largestBadgeUrl(): String? = (this["4"] ?: this["2"] ?: this["1"])?.withLeadingHttps
+
+    private fun MutableMap<UserName, String>.setOrRemove(
+        channel: UserName,
+        url: String?,
+    ) {
+        when (url) {
+            null -> remove(channel)
+            else -> put(channel, url)
         }
     }
 

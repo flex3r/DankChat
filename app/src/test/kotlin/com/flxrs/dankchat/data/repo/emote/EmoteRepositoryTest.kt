@@ -1,9 +1,12 @@
 package com.flxrs.dankchat.data.repo.emote
 
 import com.flxrs.dankchat.data.DisplayName
+import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.api.bttv.dto.BTTVGlobalEmoteDto
 import com.flxrs.dankchat.data.api.cache.CachedUserEmotes
 import com.flxrs.dankchat.data.api.cache.UserEmoteCache
+import com.flxrs.dankchat.data.api.ffz.dto.FFZChannelDto
+import com.flxrs.dankchat.data.api.ffz.dto.FFZRoomDto
 import com.flxrs.dankchat.data.api.helix.HelixApiClient
 import com.flxrs.dankchat.data.api.helix.dto.UserEmoteDto
 import com.flxrs.dankchat.data.api.seventv.dto.SevenTVEmoteSetDto
@@ -622,6 +625,29 @@ internal class EmoteRepositoryTest {
 
         assertNull(emoteRepository.getChannelForSevenTVEmoteSet("set"))
         assertEquals(expected = "user", actual = emoteRepository.getSevenTVUserDetails(channel)?.id)
+    }
+
+    @Test
+    fun `removed FFZ badges fall back to the Twitch badges`() = runBlocking {
+        every { dispatchersProvider.default } returns Dispatchers.Unconfined
+        val channel = "forsen".toUserName()
+        emoteRepository.createFlowsIfNecessary(listOf(channel))
+        val urls = mapOf("1" to "//cdn/1", "4" to "//cdn/4")
+
+        emoteRepository.setFFZEmotes(channel, FFZChannelDto(FFZRoomDto(modBadgeUrls = urls, vipBadgeUrls = urls), sets = emptyMap()))
+        assertEquals("https://cdn/4/rounded", assertIs<Badge.FFZModBadge>(parsedBadges(channel, "moderator/1").single()).url)
+        assertEquals("https://cdn/4", assertIs<Badge.FFZVipBadge>(parsedBadges(channel, "vip/1").single()).url)
+
+        emoteRepository.setFFZEmotes(channel, FFZChannelDto(FFZRoomDto(modBadgeUrls = null, vipBadgeUrls = null), sets = emptyMap()))
+        assertEquals(emptyList(), parsedBadges(channel, "moderator/1,vip/1").filter { it is Badge.FFZModBadge || it is Badge.FFZVipBadge })
+    }
+
+    private suspend fun parsedBadges(
+        channel: UserName,
+        badges: String,
+    ): List<Badge> {
+        val message = IrcMessage.parse("@badges=$badges;display-name=Chatter;emotes=;id=1;room-id=1;user-id=2 :chatter!chatter@chatter.tmi.twitch.tv PRIVMSG #$channel :hi")
+        return assertIs<PrivMessage>(emoteRepository.parseEmotesAndBadges(PrivMessage.parsePrivMessage(message) { channel })).badges
     }
 
     private fun gifMessage(
