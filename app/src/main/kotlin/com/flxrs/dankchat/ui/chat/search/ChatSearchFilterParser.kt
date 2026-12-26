@@ -22,6 +22,10 @@ object ChatSearchFilterParser {
         if (token.isBlank()) return null
 
         val (negate, raw) = extractNegation(token)
+        if (raw.isEmpty()) {
+            return null
+        }
+
         val colonIndex = raw.indexOf(':')
 
         if (colonIndex > 0) {
