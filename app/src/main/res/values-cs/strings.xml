@@ -680,6 +680,7 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_eventsub_debug_summary">Zobrazuje ladící výstup týkající se EventSub jako systémové zprávy</string>
     <string name="preference_revoke_token_title">Zrušit token a restartovat</string>
     <string name="preference_revoke_token_summary">Zneplatní aktuální token a restartuje aplikaci</string>
+    <string name="preference_revoke_token_failed">Token se nepodařilo zrušit</string>
     <string name="preference_fetch_streams_title">Načítat informace o streamu</string>
     <string name="preference_fetch_streams_summary">Pravidelně načítá informace o streamech přidaných kanálů. Nutné pro spuštění vloženého streamu.</string>
     <string name="preference_auto_disable_input_title">Zakázat vstupní pole, pokud není navázáno připojení k chatu</string>
@@ -868,6 +869,7 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="emote_sheet_bttv_global_emote">Globální BTTV emotikon</string>
     <string name="emote_sheet_seventv_channel_emote">7TV emotikon kanálu</string>
     <string name="emote_sheet_seventv_global_emote">Globální 7TV emotikon</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">Alias pro %1$s</string>
     <string name="emote_sheet_created_by">Vytvořil %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Nulová šířka)</string>
