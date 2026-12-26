@@ -101,9 +101,16 @@ data class PrivMessage(
     }
 }
 
-// The source channel is added as well, its own copy of the message already pings
-val Message.isSharedChatDuplicate: Boolean
-    get() = this is PrivMessage && sourceChannel != null
+// Copies in a shared chat have their own id, the source id is the id of the original on all of them
+val Message.sharedChatSourceId: String
+    get() = (this as? PrivMessage)
+        ?.tags
+        ?.get("source-id")
+        .orEmpty()
+        .ifEmpty { id }
+
+val Message.isSharedChatCopy: Boolean
+    get() = this is PrivMessage && !tags["source-room-id"].isNullOrEmpty() && tags["source-room-id"] != tags["room-id"]
 
 private val SUB_MSG_IDS = UserNoticeMessage.USER_NOTICE_MSG_IDS_WITH_MESSAGE - "announcement" - UserNoticeMessage.MILESTONE_MSG_IDS
 

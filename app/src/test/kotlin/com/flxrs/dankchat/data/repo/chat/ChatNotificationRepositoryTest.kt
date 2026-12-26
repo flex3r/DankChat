@@ -1,7 +1,9 @@
 package com.flxrs.dankchat.data.repo.chat
 
 import com.flxrs.dankchat.data.chat.ChatItem
+import com.flxrs.dankchat.data.irc.IrcMessage
 import com.flxrs.dankchat.data.toUserName
+import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.data.twitch.message.WhisperMessage
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.chat.ChatSettings
@@ -88,5 +90,44 @@ internal class ChatNotificationRepositoryTest {
         assertTrue(repository.mentions.value.isEmpty())
         assertTrue(repository.whispers.value.isEmpty())
         assertEquals(mapOf(WhisperMessage.WHISPER_CHANNEL to 0, channel to 0), repository.channelMentionCount.value)
+    }
+
+    @Test
+    fun `history lists a shared chat mention once with the copy of its source channel`() {
+        val source = sharedMention(id = "source", channel = "twitch", roomId = "12826")
+        val copy = sharedMention(id = "copy", channel = "twitchrivals", roomId = "197886470")
+
+        repository.addMentionsDeduped(listOf(copy))
+        repository.addMentionsDeduped(listOf(source))
+        repository.addMentionsDeduped(listOf(copy))
+
+        assertEquals(listOf(source), repository.mentions.value)
+    }
+
+    @Test
+    fun `mentions outside of shared chat are all listed`() {
+        val live = mention("@id=live;room-id=12826;tmi-sent-ts=1", channel = "twitch")
+        val history = mention("@id=history;room-id=12826;source-id;source-room-id;tmi-sent-ts=2", channel = "twitch")
+        val laterHistory = mention("@id=later;room-id=12826;source-id;source-room-id;tmi-sent-ts=3", channel = "twitch")
+
+        repository.addMentions(listOf(live))
+        repository.addMentionsDeduped(listOf(history, laterHistory))
+
+        assertEquals(listOf(live, history, laterHistory), repository.mentions.value)
+    }
+
+    private fun sharedMention(
+        id: String,
+        channel: String,
+        roomId: String,
+    ) = mention("@id=$id;room-id=$roomId;source-id=source;source-room-id=12826;tmi-sent-ts=1725918561648", channel)
+
+    // Room states are missing while history loads on startup, so the source channel stays unknown
+    private fun mention(
+        tags: String,
+        channel: String,
+    ): ChatItem {
+        val message = IrcMessage.parse("$tags :twitchdev!twitchdev@twitchdev.tmi.twitch.tv PRIVMSG #$channel :Howdy!")
+        return ChatItem(PrivMessage.parsePrivMessage(message, findChannel = { null }), isMentionTab = true)
     }
 }

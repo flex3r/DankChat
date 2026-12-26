@@ -73,6 +73,7 @@ class ChatEventProcessor(
     private val chatNotificationRepository: ChatNotificationRepository,
     private val chatChannelProvider: ChatChannelProvider,
     private val recentMessagesHandler: RecentMessagesHandler,
+    private val sharedChatDeduplicator: SharedChatDeduplicator,
     private val userStateRepository: UserStateRepository,
     private val usersRepository: UsersRepository,
     private val pinnedMessageRepository: PinnedMessageRepository,
@@ -158,7 +159,7 @@ class ChatEventProcessor(
         isReconnect: Boolean = false,
     ) {
         val result = recentMessagesHandler.load(channel, isReconnect)
-        chatNotificationRepository.addMentionsDeduped(result.mentionItems)
+        chatNotificationRepository.addMentionsDeduped(sharedChatDeduplicator.withoutDuplicates(result.mentionItems))
         usersRepository.updateUsers(channel, result.userSuggestions)
     }
 
@@ -507,7 +508,7 @@ class ChatEventProcessor(
         chatNotificationRepository.addWhisper(item)
         chatMessageRepository.broadcastWhisperIfEnabled(item)
         chatNotificationRepository.incrementMentionCount(WhisperMessage.WHISPER_CHANNEL, 1)
-        chatNotificationRepository.emitMessages(listOf(item))
+        chatNotificationRepository.emitNotificationMessages(listOf(item))
     }
 
     private suspend fun handleMessage(ircMessage: IrcMessage) {
@@ -576,7 +577,10 @@ class ChatEventProcessor(
         chatMessageRepository.addMessages(channel, items)
         chatNotificationRepository.emitMessages(items)
 
-        val mentions = items.toMentionTabItems()
+        val countedItems = sharedChatDeduplicator.withoutDuplicates(items)
+        chatNotificationRepository.emitNotificationMessages(countedItems)
+
+        val mentions = countedItems.toMentionTabItems()
         if (mentions.isNotEmpty()) {
             chatNotificationRepository.addMentions(mentions)
         }

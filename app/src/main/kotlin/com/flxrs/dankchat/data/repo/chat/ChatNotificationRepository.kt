@@ -4,6 +4,8 @@ import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.chat.ChatItem
 import com.flxrs.dankchat.data.twitch.message.ModerationMessage
 import com.flxrs.dankchat.data.twitch.message.WhisperMessage
+import com.flxrs.dankchat.data.twitch.message.isSharedChatCopy
+import com.flxrs.dankchat.data.twitch.message.sharedChatSourceId
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import com.flxrs.dankchat.utils.extensions.addAndLimit
@@ -42,6 +44,7 @@ class ChatNotificationRepository(
 
     // A collector that falls behind loses its own oldest batches, the others still get every batch
     private val _messageUpdates = MutableSharedFlow<List<ChatItem>>(replay = 0, extraBufferCapacity = 10, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    private val _notificationUpdates = MutableSharedFlow<List<ChatItem>>(replay = 0, extraBufferCapacity = 10, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     private val _channelMentionCount = MutableStateFlow<PersistentMap<UserName, Int>>(persistentMapOf())
     private val _unreadMessagesMap = MutableStateFlow<PersistentMap<UserName, Boolean>>(persistentMapOf())
     private val _notificationClearRequests = MutableSharedFlow<NotificationClearScope>(extraBufferCapacity = 16)
@@ -52,6 +55,7 @@ class ChatNotificationRepository(
     private val scrollBackLength get() = scrollBackLengthFlow.value
 
     val messageUpdates: SharedFlow<List<ChatItem>> = _messageUpdates.asSharedFlow()
+    val notificationUpdates: SharedFlow<List<ChatItem>> = _notificationUpdates.asSharedFlow()
     val channelMentionCount: StateFlow<Map<UserName, Int>> = _channelMentionCount.asStateFlow()
     val unreadMessagesMap: StateFlow<Map<UserName, Boolean>> = _unreadMessagesMap.asStateFlow()
     val notificationClearRequests: SharedFlow<NotificationClearScope> = _notificationClearRequests.asSharedFlow()
@@ -92,7 +96,9 @@ class ChatNotificationRepository(
         if (items.isEmpty()) return
         _mentions.update { current ->
             (current + items)
-                .distinctBy { it.message.id }
+                // A copy can load before its source channel is known, the original replaces it
+                .sortedBy { it.message.isSharedChatCopy }
+                .distinctBy { it.message.sharedChatSourceId }
                 .sortedBy { it.message.timestamp }
                 .toImmutableList()
         }
@@ -110,6 +116,10 @@ class ChatNotificationRepository(
 
     fun emitMessages(items: List<ChatItem>) {
         _messageUpdates.tryEmit(items)
+    }
+
+    fun emitNotificationMessages(items: List<ChatItem>) {
+        _notificationUpdates.tryEmit(items)
     }
 
     fun setUnreadIfInactive(channel: UserName) {

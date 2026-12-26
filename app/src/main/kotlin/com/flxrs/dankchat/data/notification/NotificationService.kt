@@ -119,11 +119,11 @@ class NotificationService :
                         }
 
                         AppLifecycle.Background -> {
-                            chatNotificationRepository.messageUpdates
+                            chatNotificationRepository.notificationUpdates
                         }
                     }
                 }
-                // Message updates are events, so never conflate them or stall the emitter while icons load
+                // Notification updates are events, so never conflate them or stall the emitter while icons load
                 .buffer(Channel.UNLIMITED)
                 .collect { items ->
                     val settings = notificationsSettingsDataStore.current()
