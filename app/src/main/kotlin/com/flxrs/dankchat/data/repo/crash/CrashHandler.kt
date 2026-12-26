@@ -88,7 +88,7 @@ class CrashHandler(
                 val isNew = fingerprint !in current.knownFingerprints
                 current.copy(
                     crashes = (listOf(entry) + current.crashes).take(MAX_CRASHES),
-                    hasUnshownCrash = isNew,
+                    hasUnshownCrash = current.hasUnshownCrash || isNew,
                     knownFingerprints = current.knownFingerprints + fingerprint,
                 )
             }
