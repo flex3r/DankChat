@@ -660,6 +660,7 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_eventsub_debug_summary">EventSub ile ilgili hata ayıklama çıktısını sistem mesajları olarak gösterir</string>
     <string name="preference_revoke_token_title">Jetonu iptal et ve yeniden başlat</string>
     <string name="preference_revoke_token_summary">Mevcut jetonu geçersiz kılar ve uygulamayı yeniden başlatır</string>
+    <string name="preference_revoke_token_failed">Jeton iptal edilemedi</string>
     <string name="preference_fetch_streams_title">Yayın bilgisini al</string>
     <string name="preference_fetch_streams_summary">Süreli olarak açık kanalların yayın bilgilerini alır. Gömülü yayın başlatmak için gereklidir.</string>
     <string name="preference_auto_disable_input_title">Sohbet bağlı değilse girdiyi kapat</string>
@@ -846,6 +847,7 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="emote_sheet_bttv_global_emote">Küresel BTTV İfadesi</string>
     <string name="emote_sheet_seventv_channel_emote">Kanal 7TV İfadesi</string>
     <string name="emote_sheet_seventv_global_emote">Küresel 7TV İfadesi</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">%1$s ifadesinin takma adı</string>
     <string name="emote_sheet_created_by">%1$s tarafından oluşturuldu</string>
     <string name="emote_sheet_zero_width_emote">(Sıfır En)</string>
