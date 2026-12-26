@@ -69,7 +69,7 @@ fun Modifier.swipeDownToHide(
     onHide: () -> Unit,
 ): Modifier {
     if (!enabled) return this
-    return this.pointerInput(true) {
+    return this.pointerInput(thresholdPx) {
         awaitEachGesture {
             awaitFirstDown(pass = PointerEventPass.Initial, requireUnconsumed = false)
             var totalDragY = 0f
