@@ -103,7 +103,7 @@ class ChatSettingsViewModel(
 
                 is ChatSettingsInteraction.Emotes -> {
                     chatSettingsDataStore.update { it.copy(visibleEmotes = interaction.value) }
-                    if (initial.visibleEmotes != interaction.value) {
+                    if (initial.visibleEmotes.toSet() != interaction.value.toSet()) {
                         _events.emit(ChatSettingsEvent.RestartRequired)
                     }
                 }
