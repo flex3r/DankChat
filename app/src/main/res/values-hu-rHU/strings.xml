@@ -653,6 +653,7 @@
     <string name="preference_eventsub_debug_summary">EventSubhoz kapcsolódó hibakeresési adatokat jelenít meg rendszerüzenetként</string>
     <string name="preference_revoke_token_title">Token visszavonása és újraindítás</string>
     <string name="preference_revoke_token_summary">Érvényteleníti a jelenlegi tokent és újraindítja az alkalmazást</string>
+    <string name="preference_revoke_token_failed">Nem sikerült visszavonni a tokent</string>
     <string name="preference_fetch_streams_title">Élő adás információinak lekérése</string>
     <string name="preference_fetch_streams_summary">Rendszeresen lekéri a megnyitott csatornák élő adás információit. Szükséges a beágyazott élő adás elindításához.</string>
     <string name="preference_auto_disable_input_title">Bemenet kikapcsolása ha nincs csatlakoztatva a chatre</string>
@@ -839,6 +840,7 @@
     <string name="emote_sheet_bttv_global_emote">Globális BTTV hangulatjel</string>
     <string name="emote_sheet_seventv_channel_emote">A csatorna 7TV hangulatjelei</string>
     <string name="emote_sheet_seventv_global_emote">Globális 7TV hangulatjel</string>
+    <string name="emote_sheet_cheermote">Cheermote</string>
     <string name="emote_sheet_alias_of">A %1$s álneve</string>
     <string name="emote_sheet_created_by">Létrehozta %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Zéró szélességű)</string>
