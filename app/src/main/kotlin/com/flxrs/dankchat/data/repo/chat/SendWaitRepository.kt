@@ -1,5 +1,6 @@
 package com.flxrs.dankchat.data.repo.chat
 
+import android.os.SystemClock
 import com.flxrs.dankchat.data.UserName
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -26,7 +27,7 @@ class SendWaitRepository {
 
                 else -> flow {
                     while (true) {
-                        val remainingMillis = wait.endsAtElapsedMillis - elapsedRealtimeMillis()
+                        val remainingMillis = wait.endsAtElapsedMillis - SystemClock.elapsedRealtime()
                         if (remainingMillis <= 0) {
                             clear(channel, wait)
                             emit(null)
@@ -107,7 +108,7 @@ class SendWaitRepository {
         if (durationSeconds <= 0) {
             return
         }
-        val wait = SendWait(elapsedRealtimeMillis() + durationSeconds * 1000L, reason)
+        val wait = SendWait(SystemClock.elapsedRealtime() + durationSeconds * 1000L, reason)
         waits.update { it + (channel to wait) }
     }
 
@@ -146,5 +147,3 @@ private data class SendWait(
 )
 
 private enum class SendWaitReason { SlowMode, Timeout }
-
-private fun elapsedRealtimeMillis(): Long = System.nanoTime() / 1_000_000

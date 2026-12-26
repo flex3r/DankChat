@@ -1,8 +1,14 @@
 package com.flxrs.dankchat.data.repo.chat
 
+import android.os.SystemClock
 import com.flxrs.dankchat.data.toUserName
+import io.mockk.every
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -10,6 +16,27 @@ import kotlin.test.assertNull
 internal class SendWaitRepositoryTest {
     private val channel = "forsen".toUserName()
     private val repository = SendWaitRepository()
+    private var elapsedRealtime = 0L
+
+    @BeforeEach
+    fun setup() {
+        mockkStatic(SystemClock::class)
+        every { SystemClock.elapsedRealtime() } answers { elapsedRealtime }
+    }
+
+    @AfterEach
+    fun tearDown() = unmockkStatic(SystemClock::class)
+
+    @Test
+    fun `countdown includes the time the device was asleep`() = runTest {
+        repository.startTimeout(channel, durationSeconds = 600)
+
+        elapsedRealtime += 300_000
+        assertEquals(300, repository.getRemainingSeconds(channel).first())
+
+        elapsedRealtime += 300_000
+        assertNull(repository.getRemainingSeconds(channel).first())
+    }
 
     @Test
     fun `slow mode starts a countdown after sending`() = runTest {
