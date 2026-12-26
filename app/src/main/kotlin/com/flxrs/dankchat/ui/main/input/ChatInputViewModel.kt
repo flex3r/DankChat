@@ -760,12 +760,16 @@ internal fun computeSuggestionReplacement(
     var start = cursorPos
     while (start > 0 && text[start - 1] != separator) start--
 
-    val replacement = suggestionText + separator
+    val replacement =
+        when (text.getOrNull(cursorPos)) {
+            separator -> suggestionText
+            else -> suggestionText + separator
+        }
     return SuggestionReplacementResult(
         replaceStart = start,
         replaceEnd = cursorPos,
         replacement = replacement,
-        newCursorPos = start + replacement.length,
+        newCursorPos = start + suggestionText.length + 1,
     )
 }
 

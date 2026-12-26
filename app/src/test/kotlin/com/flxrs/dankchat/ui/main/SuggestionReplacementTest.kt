@@ -39,7 +39,7 @@ internal class SuggestionReplacementTest {
         val result = computeSuggestionReplacement(text, cursorPos = 8, suggestionText = "asd")
 
         val newText = text.replaceRange(result.replaceStart, result.replaceEnd, result.replacement)
-        assertEquals(expected = "hello asd  world", actual = newText)
+        assertEquals(expected = "hello asd world", actual = newText)
         assertEquals(expected = 10, actual = result.newCursorPos)
     }
 
@@ -62,7 +62,7 @@ internal class SuggestionReplacementTest {
         val result = computeSuggestionReplacement(text, cursorPos = 9, suggestionText = "@user123")
 
         val newText = text.replaceRange(result.replaceStart, result.replaceEnd, result.replacement)
-        assertEquals(expected = "hello @user123  more text", actual = newText)
+        assertEquals(expected = "hello @user123 more text", actual = newText)
         assertEquals(expected = 15, actual = result.newCursorPos)
     }
 
