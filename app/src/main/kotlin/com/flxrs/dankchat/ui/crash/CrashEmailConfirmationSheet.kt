@@ -4,8 +4,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -113,6 +115,7 @@ fun CrashEmailConfirmationSheet(
                     checked = includeLogs,
                     onCheckedChange = null,
                 )
+                Spacer(Modifier.width(4.dp))
                 Text(
                     text = stringResource(R.string.crash_email_confirm_include_logs),
                     style = MaterialTheme.typography.bodyMedium,
