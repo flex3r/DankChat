@@ -27,7 +27,7 @@ fun DraggableHandle(
                 .width(24.dp)
                 .fillMaxHeight()
                 .pointerInput(Unit) {
-                    detectHorizontalDragGestures(onDragEnd = onDragEnd) { _, dragAmount ->
+                    detectHorizontalDragGestures(onDragEnd = onDragEnd, onDragCancel = onDragEnd) { _, dragAmount ->
                         onDrag(dragAmount)
                     }
                 },
