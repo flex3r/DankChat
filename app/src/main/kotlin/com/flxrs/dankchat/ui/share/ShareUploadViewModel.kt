@@ -46,7 +46,14 @@ class ShareUploadViewModel(
             return@launch
         }
 
-        val result = withContext(dispatchersProvider.io) { dataRepository.uploadMedia(file) }
+        val result =
+            withContext(dispatchersProvider.io) {
+                try {
+                    dataRepository.uploadMedia(file)
+                } finally {
+                    file.delete()
+                }
+            }
         _state.value =
             result.fold(
                 onSuccess = { url -> ShareUploadState.Success(url) },
@@ -58,10 +65,13 @@ class ShareUploadViewModel(
     }
 
     private suspend fun copyToMediaFile(uri: Uri): File? = withContext(dispatchersProvider.io) {
+        val copy =
+            runCatchingCancellable {
+                val mimeType = application.contentResolver.getType(uri)
+                val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType) ?: "tmp"
+                createMediaFile(application, extension)
+            }.getOrNull() ?: return@withContext null
         runCatchingCancellable {
-            val mimeType = application.contentResolver.getType(uri)
-            val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType) ?: "tmp"
-            val copy = createMediaFile(application, extension)
             application.contentResolver.openInputStream(uri)?.use { input ->
                 copy.outputStream().use { input.copyTo(it) }
             }
@@ -69,7 +79,7 @@ class ShareUploadViewModel(
                 copy.removeExifAttributes()
             }
             copy
-        }.getOrNull()
+        }.onFailure { copy.delete() }.getOrNull()
     }
 }
 
