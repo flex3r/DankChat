@@ -99,6 +99,7 @@ fun WhisperMessageComposable(
                 message = message,
                 fontSize = fontSize,
                 backgroundColor = backgroundColor,
+                interactionSource = interactionSource,
                 onUserClick = onUserClick,
                 onMessageLongClick = onMessageLongClick,
                 onEmoteClick = onEmoteClick,
@@ -126,6 +127,7 @@ private fun WhisperMessageText(
     message: ChatMessageUiState.WhisperMessageUi,
     fontSize: Float,
     backgroundColor: Color,
+    interactionSource: MutableInteractionSource,
     onUserClick: (userId: String?, userName: String, displayName: String, badges: List<BadgeUi>, isLongPress: Boolean) -> Unit,
     onMessageLongClick: (messageId: String, fullMessage: String) -> Unit,
     onEmoteClick: (emotes: List<EmoteSheetData>) -> Unit,
@@ -231,6 +233,7 @@ private fun WhisperMessageText(
         emotes = message.emotes,
         fontSize = fontSize,
         asciiArtStart = messageStart.takeIf { message.isAsciiArt },
+        interactionSource = interactionSource,
         onEmoteClick = onEmoteClick,
         onBackgroundClick = { onTap?.invoke() },
         onTextClick = { offset ->
