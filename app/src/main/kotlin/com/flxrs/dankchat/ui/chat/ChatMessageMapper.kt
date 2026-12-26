@@ -718,7 +718,7 @@ class ChatMessageMapper(
         chatSettings: ChatSettings,
         textAlpha: Float,
     ): ChatMessageUiState.PointRedemptionMessageUi {
-        val backgroundColors = getHighlightColors(HighlightType.ChannelPointRedemption)
+        val backgroundColors = highlights.toBackgroundColors()
         val timestamp =
             if (chatSettings.showTimestamps && timestamp > 0L) {
                 DateTimeUtils.timestampToLocalTime(timestamp, chatSettings.formatter)
@@ -742,6 +742,7 @@ class ChatMessageMapper(
             cost = cost,
             rewardImageUrl = rewardImageUrl,
             requiresUserInput = requiresUserInput,
+            isHighlighted = highlights.isNotEmpty(),
         )
     }
 

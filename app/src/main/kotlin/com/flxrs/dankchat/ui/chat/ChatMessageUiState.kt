@@ -152,7 +152,7 @@ sealed interface ChatMessageUiState {
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
         override val enableRipple: Boolean = false,
-        override val isHighlighted: Boolean = true,
+        override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
         override val showDividerBelow: Boolean = false,
