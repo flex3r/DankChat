@@ -678,6 +678,7 @@
     <string name="preference_eventsub_debug_summary">Выводит отладочную информацию по EventSub в виде системных сообщений</string>
     <string name="preference_revoke_token_title">Отозвать токен и перезапустить</string>
     <string name="preference_revoke_token_summary">Аннулирует текущий токен и перезапускает приложение</string>
+    <string name="preference_revoke_token_failed">Не удалось отозвать токен</string>
     <string name="preference_fetch_streams_title">Получать информацию о трансляции</string>
     <string name="preference_fetch_streams_summary">Периодически извлекать потоковую информацию об открытых каналах. Требуется для запуска встроенной трансляции.</string>
     <string name="preference_auto_disable_input_title">Отключить ввод, если нет подключения к чату</string>

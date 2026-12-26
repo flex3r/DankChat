@@ -705,6 +705,7 @@
     <string name="preference_eventsub_debug_summary">Prints debug output related to EventSub as system messages</string>
     <string name="preference_revoke_token_title">Revoke token and restart</string>
     <string name="preference_revoke_token_summary">Invalidates the current token and restarts the app</string>
+    <string name="preference_revoke_token_failed">Failed to revoke token</string>
     <string name="preference_reset_onboarding_category" translatable="false">Onboarding</string>
     <string name="preference_reset_onboarding_title" translatable="false">Reset onboarding</string>
     <string name="preference_reset_onboarding_summary" translatable="false">Clears onboarding completion, shows onboarding flow on next restart</string>

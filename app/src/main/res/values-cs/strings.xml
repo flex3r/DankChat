@@ -680,6 +680,7 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_eventsub_debug_summary">Zobrazuje ladící výstup týkající se EventSub jako systémové zprávy</string>
     <string name="preference_revoke_token_title">Zrušit token a restartovat</string>
     <string name="preference_revoke_token_summary">Zneplatní aktuální token a restartuje aplikaci</string>
+    <string name="preference_revoke_token_failed">Token se nepodařilo zrušit</string>
     <string name="preference_fetch_streams_title">Načítat informace o streamu</string>
     <string name="preference_fetch_streams_summary">Pravidelně načítá informace o streamech přidaných kanálů. Nutné pro spuštění vloženého streamu.</string>
     <string name="preference_auto_disable_input_title">Zakázat vstupní pole, pokud není navázáno připojení k chatu</string>

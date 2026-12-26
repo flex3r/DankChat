@@ -661,6 +661,7 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_eventsub_debug_summary">Mostra la sortida de depuració relacionada amb EventSub com a missatges del sistema</string>
     <string name="preference_revoke_token_title">Revoca el token i reinicia</string>
     <string name="preference_revoke_token_summary">Invalida el token actual i reinicia l\'aplicació</string>
+    <string name="preference_revoke_token_failed">No s\'ha pogut revocar el token</string>
     <string name="preference_fetch_streams_title">Buscar informació de l\'emissió</string>
     <string name="preference_fetch_streams_summary">Busca periòdicament informació de l\'emissió dels canals oberts. Necessari per a iniciar emissions incorporades.</string>
     <string name="preference_auto_disable_input_title">Desactiva l\'entrada si no s\'està connectat al xat</string>

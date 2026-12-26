@@ -660,6 +660,7 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_eventsub_debug_summary">EventSub ile ilgili hata ayıklama çıktısını sistem mesajları olarak gösterir</string>
     <string name="preference_revoke_token_title">Jetonu iptal et ve yeniden başlat</string>
     <string name="preference_revoke_token_summary">Mevcut jetonu geçersiz kılar ve uygulamayı yeniden başlatır</string>
+    <string name="preference_revoke_token_failed">Jeton iptal edilemedi</string>
     <string name="preference_fetch_streams_title">Yayın bilgisini al</string>
     <string name="preference_fetch_streams_summary">Süreli olarak açık kanalların yayın bilgilerini alır. Gömülü yayın başlatmak için gereklidir.</string>
     <string name="preference_auto_disable_input_title">Sohbet bağlı değilse girdiyi kapat</string>

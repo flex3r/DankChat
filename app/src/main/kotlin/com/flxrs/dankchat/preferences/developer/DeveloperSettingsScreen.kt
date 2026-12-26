@@ -107,6 +107,7 @@ fun DeveloperSettingsScreen(
     val context = LocalContext.current
     val restartRequiredTitle = stringResource(R.string.restart_required)
     val restartRequiredAction = stringResource(R.string.restart)
+    val revokeTokenFailedMessage = stringResource(R.string.preference_revoke_token_failed)
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(viewModel) {
@@ -126,6 +127,10 @@ fun DeveloperSettingsScreen(
 
                 DeveloperSettingsEvent.ImmediateRestart -> {
                     ProcessPhoenix.triggerRebirth(context)
+                }
+
+                DeveloperSettingsEvent.RevokeTokenFailed -> {
+                    snackbarHostState.showSnackbar(revokeTokenFailedMessage)
                 }
             }
         }

@@ -653,6 +653,7 @@
     <string name="preference_eventsub_debug_summary">EventSubқа қатысты жөндеу ақпаратын жүйелік хабарлар ретінде көрсетеді</string>
     <string name="preference_revoke_token_title">Токенді қайтарып алу және қайта іске қосу</string>
     <string name="preference_revoke_token_summary">Ағымдағы токенді жарамсыз етіп, қолданбаны қайта іске қосады</string>
+    <string name="preference_revoke_token_failed">Токенді қайтарып алу мүмкін болмады</string>
     <string name="preference_fetch_streams_title">Ағын ақпаратын алу</string>
     <string name="preference_fetch_streams_summary">Ашық арналардың ағын ақпаратын мерзімді түрде алады. Ендірілген ағынды бастау үшін қажет.</string>
     <string name="preference_auto_disable_input_title">Чатқа қосылмаған болса енгізуді өшіру</string>

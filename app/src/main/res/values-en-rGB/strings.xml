@@ -642,6 +642,7 @@ Check this guide for help: https://wiki.chatterino.com/Image%20Uploader/</string
     <string name="preference_eventsub_debug_summary">Prints debug output related to EventSub as system messages</string>
     <string name="preference_revoke_token_title">Revoke token and restart</string>
     <string name="preference_revoke_token_summary">Invalidates the current token and restarts the app</string>
+    <string name="preference_revoke_token_failed">Failed to revoke token</string>
     <string name="preference_emote_animation_clock_title">Synchronised emote animations</string>
     <string name="preference_emote_animation_clock_summary">Advances animated emotes together to reduce redraws</string>
     <string name="preference_stream_live_messages_title">Show live status messages</string>

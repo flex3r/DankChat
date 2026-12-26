@@ -670,6 +670,7 @@ Mira esta guía para más ayuda: https://wiki.chatterino.com/Image%20Uploader/</
     <string name="preference_eventsub_debug_summary">Muestra información de depuración relacionada con EventSub como mensajes del sistema</string>
     <string name="preference_revoke_token_title">Revocar token y reiniciar</string>
     <string name="preference_revoke_token_summary">Invalida el token actual y reinicia la aplicación</string>
+    <string name="preference_revoke_token_failed">No se pudo revocar el token</string>
     <string name="preference_fetch_streams_title">Obtener información del stream</string>
     <string name="preference_fetch_streams_summary">Obtener periódicamente la información de los canales abiertos. Requerido para visualizar streams.</string>
     <string name="preference_auto_disable_input_title">Desactivar entrada si no se conecta al chat</string>

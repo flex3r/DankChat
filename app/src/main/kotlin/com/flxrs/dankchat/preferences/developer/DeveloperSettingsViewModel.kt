@@ -110,8 +110,10 @@ class DeveloperSettingsViewModel(
                 is DeveloperSettingsInteraction.RevokeToken -> {
                     val token = authDataStore.oAuthKey?.withoutOAuthPrefix ?: return@launch
                     val clientId = authDataStore.clientId
-                    authApiClient.revokeToken(token, clientId)
-                    _events.emit(DeveloperSettingsEvent.ImmediateRestart)
+                    authApiClient.revokeToken(token, clientId).fold(
+                        onSuccess = { _events.emit(DeveloperSettingsEvent.ImmediateRestart) },
+                        onFailure = { _events.emit(DeveloperSettingsEvent.RevokeTokenFailed) },
+                    )
                 }
             }
         }

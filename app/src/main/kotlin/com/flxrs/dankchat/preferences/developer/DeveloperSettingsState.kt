@@ -4,6 +4,8 @@ sealed interface DeveloperSettingsEvent {
     data object RestartRequired : DeveloperSettingsEvent
 
     data object ImmediateRestart : DeveloperSettingsEvent
+
+    data object RevokeTokenFailed : DeveloperSettingsEvent
 }
 
 sealed interface DeveloperSettingsInteraction {

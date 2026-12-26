@@ -649,6 +649,7 @@
     <string name="preference_eventsub_debug_summary">將 EventSub 相關除錯資訊以系統訊息顯示</string>
     <string name="preference_revoke_token_title">撤銷權杖並重新啟動</string>
     <string name="preference_revoke_token_summary">使目前的權杖失效並重新啟動應用程式</string>
+    <string name="preference_revoke_token_failed">無法撤銷權杖</string>
     <string name="preference_fetch_streams_title">擷取實況資訊</string>
     <string name="preference_fetch_streams_summary">定期擷取開啟頻道的實況資訊
 啟用嵌入式實況的必要功能</string>

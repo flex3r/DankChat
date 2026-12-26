@@ -663,6 +663,7 @@
     <string name="preference_eventsub_debug_summary">Apresenta saída de depuração relacionada com o EventSub como mensagens do sistema</string>
     <string name="preference_revoke_token_title">Revogar token e reiniciar</string>
     <string name="preference_revoke_token_summary">Invalida o token atual e reinicia a aplicação</string>
+    <string name="preference_revoke_token_failed">Falha ao revogar o token</string>
     <string name="preference_fetch_streams_title">Mostrar informação da stream</string>
     <string name="preference_fetch_streams_summary">Busca periodicamente informações de transmissão dos canais abertos. Obrigatório para iniciar o stream incorporado.</string>
     <string name="preference_auto_disable_input_title">Desativar a entrada se não estiver conectado ao chat</string>

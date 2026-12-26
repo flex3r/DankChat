@@ -673,6 +673,7 @@
     <string name="preference_eventsub_debug_summary">Выводзіць адладачную інфармацыю пра EventSub як сістэмныя паведамленні</string>
     <string name="preference_revoke_token_title">Адклікаць токен і перазапусціць</string>
     <string name="preference_revoke_token_summary">Робіць бягучы токен несапраўдным і перазапускае праграму</string>
+    <string name="preference_revoke_token_failed">Не атрымалася адклікаць токен</string>
     <string name="preference_fetch_streams_title">Атрымоўваць інфармацыю пра трансляцыю</string>
     <string name="preference_fetch_streams_summary">Перыядычна здабываць струменевую інфармацыю пра адкрытыя каналы. Патрабуецца для запуску ўбудаванай трансляцыі.</string>
     <string name="preference_auto_disable_input_title">Адключыць увод, калі няма падлучэння да чату</string>

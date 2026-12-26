@@ -592,6 +592,7 @@
     <string name="preference_eventsub_debug_summary">EventSub ସମ୍ବନ୍ଧୀୟ ଡିବଗ୍ ତଥ୍ୟ ସିଷ୍ଟମ ମେସେଜ୍ ଭାବରେ ଦେଖାଏ</string>
     <string name="preference_revoke_token_title">ଟୋକେନ୍ ବାତିଲ କରନ୍ତୁ ଏବଂ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="preference_revoke_token_summary">ବର୍ତ୍ତମାନର ଟୋକେନ୍ ଅବୈଧ କରି ଆପ୍ ପୁନଃଆରମ୍ଭ କରେ</string>
+    <string name="preference_revoke_token_failed">ଟୋକେନ୍ ବାତିଲ କରିବାରେ ବିଫଳ</string>
     <string name="preference_fetch_streams_title">ଷ୍ଟ୍ରିମ୍ ସୂଚନା ଆଣ</string>
     <string name="preference_fetch_streams_summary">ପର୍ଯ୍ୟାୟକ୍ରମେ ଖୋଲା ଚ୍ୟାନେଲଗୁଡିକର ଷ୍ଟ୍ରିମ୍ ସୂଚନା ଆଣେ। ଏମ୍ବେଡ୍ ହୋଇଥିବା ଷ୍ଟ୍ରିମ୍ ଆରମ୍ଭ କରିବା ଆବଶ୍ୟକ</string>
     <string name="preference_auto_disable_input_title">ଚାଟ୍ ସହିତ ସଂଯୁକ୍ତ ନଥିଲେ ଇନପୁଟ୍ ଅକ୍ଷମ କରନ୍ତୁ</string>

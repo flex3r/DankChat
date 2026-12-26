@@ -680,6 +680,7 @@
     <string name="preference_eventsub_debug_summary">Виводить налагоджувальну інформацію щодо EventSub як системні повідомлення</string>
     <string name="preference_revoke_token_title">Відкликати токен і перезапустити</string>
     <string name="preference_revoke_token_summary">Анулює поточний токен і перезапускає застосунок</string>
+    <string name="preference_revoke_token_failed">Не вдалося відкликати токен</string>
     <string name="preference_fetch_streams_title">Отримувати інформацію про стрім</string>
     <string name="preference_fetch_streams_summary">Періодично отримує інформацію про відкриті канали. Необхідно щоб відкрити вбудований плеєр.</string>
     <string name="preference_auto_disable_input_title">Вимикати поле вводу поки відсутнє з\'єднання з чатом</string>

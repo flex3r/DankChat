@@ -624,6 +624,7 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="preference_eventsub_debug_summary">Приказује дебаг излаз везан за EventSub као системске поруке</string>
     <string name="preference_revoke_token_title">Опозови токен и рестартуј</string>
     <string name="preference_revoke_token_summary">Поништава тренутни токен и рестартује апликацију</string>
+    <string name="preference_revoke_token_failed">Опозивање токена није успело</string>
     <string name="preference_emote_animation_clock_title">Синхронизоване анимације емотикона</string>
     <string name="preference_emote_animation_clock_summary">Покреће анимиране емотиконе заједно да би се екран ређе поново исцртавао</string>
     <string name="preference_stream_live_messages_title">Prikaži poruke o statusu strima</string>

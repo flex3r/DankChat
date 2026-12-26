@@ -668,6 +668,7 @@ Le service stocke temporairement les messages pour les chaînes que vous (et les
     <string name="preference_eventsub_debug_summary">Affiche les informations de débogage liées à EventSub sous forme de messages système</string>
     <string name="preference_revoke_token_title">Révoquer le jeton et redémarrer</string>
     <string name="preference_revoke_token_summary">Invalide le jeton actuel et redémarre l\'application</string>
+    <string name="preference_revoke_token_failed">Échec de la révocation du jeton</string>
     <string name="preference_fetch_streams_title">Récupérer les informations du live</string>
     <string name="preference_fetch_streams_summary">Récupère périodiquement les informations du live de la chaîne ouverte. Requis pour démarrer le stream intégré.</string>
     <string name="preference_auto_disable_input_title">Désactiver l\'entrée si non connectée au chat</string>

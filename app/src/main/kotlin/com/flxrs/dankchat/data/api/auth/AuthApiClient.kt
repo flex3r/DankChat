@@ -3,12 +3,14 @@ package com.flxrs.dankchat.data.api.auth
 import com.flxrs.dankchat.data.api.ApiException
 import com.flxrs.dankchat.data.api.auth.dto.ValidateDto
 import com.flxrs.dankchat.data.api.auth.dto.ValidateErrorDto
+import com.flxrs.dankchat.data.api.throwApiErrorOnFailure
 import com.flxrs.dankchat.data.auth.AuthSettings
 import com.flxrs.dankchat.utils.extensions.decodeOrNull
 import com.flxrs.dankchat.utils.extensions.runCatchingCancellable
 import io.ktor.client.call.body
 import io.ktor.client.statement.bodyAsText
 import io.ktor.client.statement.request
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.isSuccess
 import kotlinx.serialization.json.Json
 import org.koin.core.annotation.Single
@@ -36,7 +38,11 @@ class AuthApiClient(
         token: String,
         clientId: String,
     ): Result<Unit> = runCatchingCancellable {
-        authApi.revokeToken(token, clientId)
+        val response = authApi.revokeToken(token, clientId)
+        // 400 = token already invalid
+        if (response.status != HttpStatusCode.BadRequest) {
+            response.throwApiErrorOnFailure(json)
+        }
     }
 
     fun validateScopes(scopes: List<String>): Boolean = scopes.containsAll(SCOPES)
