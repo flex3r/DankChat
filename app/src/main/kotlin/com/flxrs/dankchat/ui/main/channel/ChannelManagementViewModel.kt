@@ -11,6 +11,7 @@ import com.flxrs.dankchat.data.repo.chat.ChatChannelProvider
 import com.flxrs.dankchat.data.repo.chat.ChatConnector
 import com.flxrs.dankchat.data.repo.chat.ChatNotificationRepository
 import com.flxrs.dankchat.data.repo.chat.ChatRepository
+import com.flxrs.dankchat.data.repo.data.DataRepository
 import com.flxrs.dankchat.domain.ChannelDataCoordinator
 import com.flxrs.dankchat.preferences.DankChatPreferenceStore
 import com.flxrs.dankchat.preferences.model.ChannelWithRename
@@ -37,6 +38,7 @@ class ChannelManagementViewModel(
     private val chatRepository: ChatRepository,
     private val chatChannelProvider: ChatChannelProvider,
     private val chatConnector: ChatConnector,
+    private val dataRepository: DataRepository,
     private val chatNotificationRepository: ChatNotificationRepository,
     private val ignoresRepository: IgnoresRepository,
     private val channelRepository: ChannelRepository,
@@ -126,6 +128,7 @@ class ChannelManagementViewModel(
 
     fun reconnect() {
         chatConnector.reconnect()
+        viewModelScope.launch { dataRepository.reconnect() }
     }
 
     fun setChannelNotificationsEnabled(
