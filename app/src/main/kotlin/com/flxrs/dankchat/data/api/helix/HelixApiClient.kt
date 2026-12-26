@@ -506,9 +506,9 @@ class HelixApiClient(
             return this
         }
 
-        val errorBody = json.decodeOrNull<HelixErrorDto>(bodyAsText()) ?: throw HelixApiException(HelixError.Unknown, status, request.url, status.description)
-        val message = errorBody.message
         val betterStatus = HttpStatusCode.fromValue(status.value)
+        val errorBody = json.decodeOrNull<HelixErrorDto>(bodyAsText()) ?: throw HelixApiException(HelixError.Unknown, betterStatus, request.url, betterStatus.toString())
+        val message = errorBody.message.ifBlank { betterStatus.toString() }
         val error =
             when (betterStatus) {
                 HttpStatusCode.BadRequest -> {
