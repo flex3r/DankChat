@@ -15,6 +15,7 @@ import kotlinx.coroutines.withTimeout
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -65,6 +66,17 @@ internal class UploadClientTest {
         val result = client.uploadMedia(mediaFile())
 
         assertEquals(expected = "https://example.com/image.png", actual = result.getOrThrow().imageLink)
+    }
+
+    @Test
+    fun `failed uploads over HTTP 2 report the status`() = runBlocking {
+        server.protocols = listOf(Protocol.H2_PRIOR_KNOWLEDGE)
+        val httpClient = OkHttpClient.Builder().protocols(server.protocols).build()
+        server.enqueue(MockResponse.Builder().code(413).build())
+
+        val result = UploadClient(httpClient, toolsSettingsDataStore, dispatchersProvider).uploadMedia(mediaFile())
+
+        assertEquals(expected = "413 Payload Too Large", actual = result.exceptionOrNull()?.message)
     }
 
     @Test

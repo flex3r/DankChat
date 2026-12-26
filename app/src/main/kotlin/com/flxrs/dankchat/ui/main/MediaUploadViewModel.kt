@@ -6,7 +6,6 @@ import android.webkit.MimeTypeMap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.flxrs.dankchat.data.api.ApiException
 import com.flxrs.dankchat.data.repo.data.DataRepository
 import com.flxrs.dankchat.di.DispatchersProvider
 import com.flxrs.dankchat.utils.createMediaFile
@@ -73,12 +72,7 @@ class MediaUploadViewModel(
                 mainEventBus.emitEvent(MainEvent.UploadSuccess(url))
             },
             onFailure = { throwable ->
-                val message =
-                    when (throwable) {
-                        is ApiException -> "${throwable.status} ${throwable.message}"
-                        else -> throwable.message
-                    }
-                mainEventBus.emitEvent(MainEvent.UploadFailed(message))
+                mainEventBus.emitEvent(MainEvent.UploadFailed(throwable.message))
             },
         )
     }

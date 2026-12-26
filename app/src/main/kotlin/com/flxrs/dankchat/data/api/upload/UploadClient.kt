@@ -113,7 +113,8 @@ class UploadClient(
                 logger.error { "Upload failed with ${response.code} ${response.message}" }
                 val url = URLBuilder(response.request.url.toString()).build()
                 response.close()
-                Result.failure(ApiException(HttpStatusCode.fromValue(response.code), url, response.message))
+                val status = HttpStatusCode.fromValue(response.code)
+                Result.failure(ApiException(status, url, message = status.toString()))
             }
         }
     }
