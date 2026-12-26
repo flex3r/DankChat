@@ -125,6 +125,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -153,6 +154,7 @@ internal val INPUT_ACTIONS_ROW_PADDING = 8.dp
 internal val SEND_BUTTON_SIZE = 44.dp
 private val INPUT_FIELD_MIN_HEIGHT = 48.dp
 private val INPUT_MIN_BOTTOM_PADDING = 8.dp
+private val COMPACT_TEXT_FIELD_MIN_WIDTH = 140.dp
 internal val SEND_BUTTON_SPACING = 4.dp
 
 @Composable
@@ -367,9 +369,14 @@ fun ChatInputLayout(
                             onEmoteClick = onEmoteClick,
                             modifier = Modifier.size(40.dp),
                         )
-                        chatTextField(Modifier.weight(1f), TextFieldDefaults.contentPaddingWithLabel(end = 8.dp, top = 4.dp, bottom = 4.dp))
-                        if (uiState.showSendWaitTimer) {
-                            SendWaitTimer()
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            chatTextField(Modifier.weight(1f), TextFieldDefaults.contentPaddingWithLabel(end = 8.dp, top = 4.dp, bottom = 4.dp))
+                            if (uiState.showSendWaitTimer) {
+                                SendWaitTimer(reservedWidth = COMPACT_TEXT_FIELD_MIN_WIDTH)
+                            }
                         }
                         if (onNewWhisper != null) {
                             IconButton(
@@ -981,10 +988,13 @@ private fun InputActionsRow(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
-
-            if (showSendWaitTimer) {
-                SendWaitTimer()
+            Box(
+                contentAlignment = Alignment.CenterEnd,
+                modifier = Modifier.weight(1f),
+            ) {
+                if (showSendWaitTimer) {
+                    SendWaitTimer()
+                }
             }
 
             // End-aligned group: overflow + actions + whisper + send
@@ -1263,15 +1273,29 @@ private fun ChatTextField(
 
 // Collects the per-second countdown on its own so only this text recomposes while it ticks
 @Composable
-private fun SendWaitTimer(viewModel: SendWaitTimerViewModel = koinViewModel()) {
+private fun SendWaitTimer(
+    reservedWidth: Dp = 0.dp,
+    viewModel: SendWaitTimerViewModel = koinViewModel(),
+) {
     val remainingTime = viewModel.remainingTime.collectAsStateWithLifecycle().value
     if (remainingTime != null) {
         Text(
             text = remainingTime,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(horizontal = 4.dp),
+            maxLines = 1,
+            modifier = Modifier
+                .hideIfTooNarrow(reservedWidth)
+                .padding(horizontal = 4.dp),
         )
+    }
+}
+
+private fun Modifier.hideIfTooNarrow(reservedWidth: Dp): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+    when {
+        placeable.width + reservedWidth.roundToPx() <= constraints.maxWidth -> layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+        else -> layout(0, 0) {}
     }
 }
 
