@@ -1,6 +1,7 @@
 package com.flxrs.dankchat.data.api.helix
 
 import com.flxrs.dankchat.data.api.helix.dto.SendChatMessageRequestDto
+import com.flxrs.dankchat.data.api.helix.dto.ShieldModeRequestDto
 import com.flxrs.dankchat.data.auth.AuthDataStore
 import com.flxrs.dankchat.data.auth.StartupValidationHolder
 import com.flxrs.dankchat.data.toUserId
@@ -49,6 +50,18 @@ internal class HelixApiClientTest {
     fun tearDown() {
         httpClient.close()
         server.close()
+    }
+
+    @Test
+    fun `shield mode can be turned off when it was never activated`() = runBlocking {
+        enqueue(
+            code = 200,
+            body = """{"data":[{"is_active":false,"moderator_id":"","moderator_login":"","moderator_name":"","last_activated_at":""}]}""",
+        )
+
+        val result = client.putShieldMode(userId, userId, ShieldModeRequestDto(isActive = false))
+
+        assertEquals(expected = false, actual = result.getOrThrow().isActive)
     }
 
     @Test

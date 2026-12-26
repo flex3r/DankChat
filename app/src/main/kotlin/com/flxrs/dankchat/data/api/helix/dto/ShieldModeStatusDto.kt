@@ -6,7 +6,6 @@ import com.flxrs.dankchat.data.UserId
 import com.flxrs.dankchat.data.UserName
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlin.time.Instant
 
 @Keep
 @Serializable
@@ -15,5 +14,4 @@ data class ShieldModeStatusDto(
     @SerialName("moderator_id") val moderatorId: UserId,
     @SerialName("moderator_login") val moderatorLogin: UserName,
     @SerialName("moderator_name") val moderatorName: DisplayName,
-    @SerialName("last_activated_at") val lastActivatedAt: Instant,
 )
