@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Crowdin only supports one and other for these languages -->
+    <issue id="MissingQuantity">
+        <ignore regexp="For locale &quot;(ca|es|fr|it|pt)&quot; .* quantity should also be defined: `many`" />
+    </issue>
+</lint>
