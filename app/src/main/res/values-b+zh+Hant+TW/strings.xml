@@ -26,8 +26,8 @@
     <string name="channel_blocked_message">已封鎖此頻道</string>
     <string name="no_channels_added">尚未新增頻道</string>
     <string name="no_channels_added_body">新增頻道以開始聊天</string>
-    <string name="enable_channel_notifications">為 %1$s 啟用背景通知</string>
-    <string name="disable_channel_notifications">為 %1$s 停用背景通知</string>
+    <string name="enable_channel_notifications">為%1$s啟用背景通知</string>
+    <string name="disable_channel_notifications">為%1$s停用背景通知</string>
     <string name="channel_background_notifications">背景通知</string>
     <string name="confirm_logout_title">確認登出</string>
     <string name="confirm_logout_message">您確定要登出嗎?</string>
@@ -134,9 +134,9 @@
     <string name="system_message_7tv_emote_added" comment="flex3rs added 7TV emote asd.">%1$s新增了7TV表情%2$s。</string>
     <string name="system_message_7tv_emote_renamed" comment="flex3rs renamed 7TV emote asd to ASD.">%1$s重新命名了7TV表情%2$s成%3$s。</string>
     <string name="system_message_7tv_emote_removed" comment="flex3rs removed 7TV emote asd.">%1$s移除了7TV表情%2$s。</string>
-    <string name="system_message_stream_live">%1$s 開始直播了！</string>
-    <string name="system_message_stream_live_with_title">%1$s 正在直播：%2$s</string>
-    <string name="system_message_stream_offline">%1$s 已結束直播</string>
+    <string name="system_message_stream_live">%1$s開始直播了！</string>
+    <string name="system_message_stream_live_with_title">%1$s正在直播：%2$s</string>
+    <string name="system_message_stream_offline">%1$s已結束直播</string>
     <!-- Send errors -->
     <string name="system_message_send_not_logged_in">未登入</string>
     <string name="system_message_send_channel_not_resolved">無法解析 %1$s 的頻道 ID</string>
@@ -148,7 +148,7 @@
     <string name="system_message_send_rate_limited">已被限速，請稍後再試</string>
     <string name="system_message_send_failed">發送失敗：%1$s</string>
     <!-- Pinned messages -->
-    <string name="pinned_by" comment="Pinned by flex3rs">由 %1$s 釘選</string>
+    <string name="pinned_by" comment="Pinned by flex3rs">由%1$s釘選</string>
     <string name="pinned_message_unpin">取消釘選</string>
     <string name="pinned_message_collapse">收合釘選訊息</string>
     <string name="pinned_message_show">顯示釘選訊息</string>
@@ -163,9 +163,9 @@
     <string name="automod_status_denied">已拒絕</string>
     <string name="automod_ban_user">封鎖使用者</string>
     <string name="automod_status_expired">已過期</string>
-    <string name="automod_user_held">嘿！你的訊息正在被版主審核中，尚未發送。</string>
-    <string name="automod_user_accepted">版主已接受你的訊息。</string>
-    <string name="automod_user_denied">版主已拒絕你的訊息。</string>
+    <string name="automod_user_held">嘿！你的訊息正在被管理員審核中，尚未發送。</string>
+    <string name="automod_user_accepted">管理員已接受你的訊息。</string>
+    <string name="automod_user_denied">管理員已拒絕你的訊息。</string>
     <string name="automod_reason_category" comment="aggressive (level 2)">%1$s (等級 %2$d)</string>
     <plurals name="automod_reason_blocked_terms">
         <item quantity="other">符合 %1$d 個封鎖詞彙 %2$s</item>
@@ -201,8 +201,8 @@
     <!-- Simple actions -->
     <string name="mod_untimeout" comment="flex3rs untimedout user123">%1$s 解除了 %2$s 的禁言</string>
     <string name="mod_unban" comment="flex3rs unbanned user123">%1$s 解除了 %2$s 的封鎖</string>
-    <string name="mod_modded" comment="flex3rs modded user123">%1$s 將 %2$s 設為管理員</string>
-    <string name="mod_unmodded" comment="flex3rs unmodded user123">%1$s 取消了 %2$s 的管理員身份</string>
+    <string name="mod_modded" comment="flex3rs modded user123">%1$s將%2$s設為管理員</string>
+    <string name="mod_unmodded" comment="flex3rs unmodded user123">%1$s取消了%2$s的管理員身份</string>
     <string name="mod_vip_added" comment="flex3rs has added user123 as a VIP of this channel">%1$s 已將 %2$s 新增為此頻道的 VIP</string>
     <string name="mod_vip_removed" comment="flex3rs has removed user123 as a VIP of this channel">%1$s 已將 %2$s 從此頻道的 VIP 中移除</string>
     <string name="mod_warn" comment="flex3rs has warned user123">%1$s 已警告了 %2$s</string>
@@ -264,7 +264,7 @@
     <string name="replies_title">回覆串</string>
     <string name="whispers">悄悄話</string>
     <string name="notification_whisper_mention">%1$s 傳送了一則悄悄話給您</string>
-    <string name="notification_whisper_conversation_title">來自 @%1$s 的悄悄話</string>
+    <string name="notification_whisper_conversation_title">來自@%1$s的悄悄話</string>
     <string name="mentions">提及</string>
     <string name="confirm_channel_removal_title">確認移除頻道</string>
     <string name="confirm_channel_removal_message">您確定要將此頻道移除嗎？</string>
@@ -443,7 +443,7 @@
     <string name="preference_roomstate_summary">顯示目前聊天室狀態，如訂閱者聊天模式</string>
     <string name="preference_always_show_pinned_message_title">一律顯示釘選訊息</string>
     <string name="preference_always_show_pinned_message_summary">停用釘選訊息橫幅的自動收合</string>
-    <string name="preference_always_show_pinned_message_moderator_note">Twitch 可能只會向版主顯示釘選訊息</string>
+    <string name="preference_always_show_pinned_message_moderator_note">Twitch可能只會向管理員顯示釘選訊息</string>
     <string name="preference_show_stream_title_in_live_message_title">在開播訊息中顯示直播標題</string>
     <string name="preference_compact_channel_info_title">精簡頻道資訊</string>
     <string name="preference_compact_channel_info_summary">將聊天室狀態與實況資訊顯示在同一行</string>
@@ -514,8 +514,8 @@
     <string name="preference_show_timed_out_messages_title">顯示被靜音的訊息</string>
     <string name="preference_show_whispers_inline_title">在聊天室中顯示悄悄話</string>
     <string name="preference_show_whispers_inline_summary">在所有開啟的頻道中顯示傳送和接收的悄悄話</string>
-    <string name="preference_show_twitch_gifs_title">顯示 Twitch 動圖 (GIF)</string>
-    <string name="preference_animations_title">播放表情、徽章與 GIF 動畫</string>
+    <string name="preference_show_twitch_gifs_title">顯示Twitch動圖(GIF)</string>
+    <string name="preference_animations_title">播放表情、徽章與GIF動畫</string>
     <string name="preference_line_separator_title">透過格線分隔訊息</string>
     <string name="preference_keep_screen_on_title">保持螢幕恆開</string>
     <string name="preference_font_size_title">字型大小</string>
@@ -561,7 +561,7 @@
     <string name="preference_tts_message_ignore_command_message">在文字朗讀時忽略以指令前綴（!、$、%、+、-、~）開頭的訊息</string>
     <string name="preference_tts_message_ignore_command_title">忽略指令</string>
     <string name="preference_tts_ignore_user_name_numbers_title">忽略使用者名中的數字</string>
-    <string name="preference_tts_ignore_user_name_numbers_summary">朗讀使用者名時略過數字，例如將 john1990 讀作 john</string>
+    <string name="preference_tts_ignore_user_name_numbers_summary">朗讀使用者名時略過數字，例如將 john1990讀作john</string>
     <string name="preference_tts_volume_title">音量</string>
     <string name="preference_tts_audio_ducking_title">音訊閃避</string>
     <string name="preference_tts_audio_ducking_summary">TTS朗讀時降低其他應用程式的音量</string>
@@ -572,16 +572,16 @@
     <string name="preference_scrollback_length_title">訊息回調長度</string>
     <string name="preference_show_username_title">顯示使用者名</string>
     <string name="preference_visible_badges_title">顯示徽章</string>
-    <string name="preference_dankchat_account_title">DankChat 帳戶</string>
+    <string name="preference_dankchat_account_title">DankChat帳戶</string>
     <string name="dankchat_badge_automatic">自動</string>
     <string name="dankchat_badge_automatic_summary">目前為 %1$s</string>
     <string name="dankchat_badge_none">不顯示徽章</string>
-    <string name="dankchat_badge_empty">您還沒有 DankChat 徽章。</string>
-    <string name="dankchat_badge_logged_out">登入後即可選擇您的 DankChat 徽章</string>
-    <string name="dankchat_badge_unsupported">您的登入無法在此使用，請改到 dank.chat 選擇您的徽章。</string>
-    <string name="dankchat_badge_load_failed">無法載入您的 DankChat 徽章</string>
+    <string name="dankchat_badge_empty">您還沒有DankChat徽章。</string>
+    <string name="dankchat_badge_logged_out">登入後即可選擇您的DankChat徽章</string>
+    <string name="dankchat_badge_unsupported">您的登入無法在此使用，請改到dank.chat選擇您的徽章。</string>
+    <string name="dankchat_badge_load_failed">無法載入您的DankChat徽章</string>
     <string name="dankchat_badge_save_failed">無法儲存您的徽章選擇</string>
-    <string name="dankchat_account_manage_title">在 dank.chat 管理帳戶</string>
+    <string name="dankchat_account_manage_title">在dank.chat管理帳戶</string>
     <string name="dankchat_account_manage_summary">下載您的資料或刪除您的帳戶</string>
     <string name="preference_prefer_emote_suggestions_title">優先顯示表情符號建議</string>
     <string name="preference_prefer_emote_suggestions_summary">優先建議符合關鍵字的表情符號，而非使用者名稱</string>
@@ -593,7 +593,7 @@
     <string name="preference_bold_username_mentions_title">粗體用戶名稱</string>
     <string name="preference_bold_username_mentions_summary">讓被提及的用戶名稱更顯眼</string>
     <string name="preference_color_username_mentions_title">為用戶名稱上色</string>
-    <string name="preference_color_username_mentions_summary">可用時使用用戶的 Twitch 顏色顯示被提及的用戶名稱</string>
+    <string name="preference_color_username_mentions_summary">可用時使用用戶的Twitch顏色顯示被提及的用戶名稱</string>
     <string name="preference_tts_force_english_title">強制使用英文</string>
     <string name="preference_tts_force_english_summary">強制文字朗讀使用英文，而非系統預設語言</string>
     <string name="preference_visible_emotes_title">顯示第三方表情符號</string>
@@ -626,10 +626,10 @@
     <string name="import_data_newer_version">此備份是由較新版本的 DankChat 建立的</string>
     <string name="clipboard_no_export">剪貼簿中沒有匯出的資料</string>
     <plurals name="channels_exported">
-        <item quantity="other">已匯出 %1$d 個頻道</item>
+        <item quantity="other">已匯出%1$d個頻道</item>
     </plurals>
     <plurals name="channels_imported">
-        <item quantity="other">已新增 %1$d 個頻道</item>
+        <item quantity="other">已新增%1$d個頻道</item>
     </plurals>
     <string name="channels_import_none_new">這些頻道都已新增</string>
     <string name="preference_tts_user_ignore_list_title">使用者忽略清單</string>
@@ -651,8 +651,7 @@
     <string name="preference_revoke_token_summary">使目前的權杖失效並重新啟動應用程式</string>
     <string name="preference_revoke_token_failed">無法撤銷權杖</string>
     <string name="preference_fetch_streams_title">擷取實況資訊</string>
-    <string name="preference_fetch_streams_summary">定期擷取開啟頻道的實況資訊
-啟用嵌入式實況的必要功能</string>
+    <string name="preference_fetch_streams_summary">定期擷取開啟頻道的實況資訊，啟用嵌入式實況的必要功能</string>
     <string name="preference_auto_disable_input_title">未連線至聊天室時停用輸入框</string>
     <string name="preference_repeated_sending_title">啟用重複送訊</string>
     <string name="preference_repeated_sending_summary">使在按住送出按鈕時可以連續送出訊息</string>
@@ -685,14 +684,14 @@
     <string name="preference_battery_part_busy_summary">在背景時暫時離開繁忙的頻道</string>
     <string name="preference_battery_busy_threshold_title">訊息速率門檻</string>
     <string name="preference_battery_busy_threshold_summary">超過%1$s的頻道將被暫停</string>
-    <string name="battery_busy_threshold_entry_100">每分鐘 100 則訊息</string>
-    <string name="battery_busy_threshold_entry_200">每分鐘 200 則訊息</string>
-    <string name="battery_busy_threshold_entry_400">每分鐘 400 則訊息</string>
+    <string name="battery_busy_threshold_entry_100">每分鐘100則訊息</string>
+    <string name="battery_busy_threshold_entry_200">每分鐘200則訊息</string>
+    <string name="battery_busy_threshold_entry_400">每分鐘400則訊息</string>
     <string name="preference_battery_delay_title">背景延遲</string>
-    <string name="preference_battery_delay_summary">進入背景 %1$s後才會套用暫停</string>
-    <string name="battery_delay_entry_five_minutes">5 分鐘</string>
-    <string name="battery_delay_entry_ten_minutes">10 分鐘</string>
-    <string name="battery_delay_entry_thirty_minutes">30 分鐘</string>
+    <string name="preference_battery_delay_summary">進入背景%1$s後才會套用暫停</string>
+    <string name="battery_delay_entry_five_minutes">5分鐘</string>
+    <string name="battery_delay_entry_ten_minutes">10分鐘</string>
+    <string name="battery_delay_entry_thirty_minutes">30分鐘</string>
     <string name="preference_battery_pause_events_title">暫停事件服務</string>
     <string name="preference_battery_pause_events_summary">在背景時中斷頻道點數與管理事件的連線</string>
     <string name="preference_battery_pause_7tv_title">暫停即時表情符號更新</string>
@@ -746,7 +745,7 @@
     <string name="ignores_twitch_title">管理封鎖的Twitch使用者</string>
     <string name="preference_notification_whisper_title">悄悄話時產生通知</string>
     <string name="preference_notification_profile_pictures_title">顯示個人檔案頭像</string>
-    <string name="preference_notification_profile_pictures_summary">使用頻道與使用者的個人檔案頭像，而非 DankChat 圖示</string>
+    <string name="preference_notification_profile_pictures_summary">使用頻道與使用者的個人檔案頭像，而非DankChat圖示</string>
     <string name="login_outdated_title">登入已過期!</string>
     <string name="login_outdated_message">您的登入已過期並將缺失部分功能的存取。請再次登入。</string>
     <string name="custom_user_display_title">自訂使用者顯示</string>
@@ -871,8 +870,8 @@
     <string name="badge_broadcaster">實況主</string>
     <string name="badge_admin">管理員</string>
     <string name="badge_staff">工作人員</string>
-    <string name="badge_moderator">版主</string>
-    <string name="badge_lead_moderator">主要版主</string>
+    <string name="badge_moderator">管理員</string>
+    <string name="badge_lead_moderator">主導管理員</string>
     <string name="badge_verified">已驗證</string>
     <string name="badge_vip">VIP</string>
     <string name="badge_founder">創始者</string>
