@@ -16,12 +16,10 @@ import kotlinx.collections.immutable.persistentListOf
 @Immutable
 sealed interface ChatMessageUiState {
     val id: String
-    val tag: Int // Used for invalidating/updating messages when emotes/badges change
     val timestamp: String
     val lightBackgroundColor: Color
     val darkBackgroundColor: Color
     val textAlpha: Float
-    val enableRipple: Boolean
     val isHighlighted: Boolean
     val roundedTopCorners: Boolean
     val roundedBottomCorners: Boolean
@@ -30,12 +28,10 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class PrivMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean,
         override val isHighlighted: Boolean,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -65,12 +61,10 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class SystemMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -82,12 +76,10 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class NoticeMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -99,12 +91,10 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class UserNoticeMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -116,18 +106,15 @@ sealed interface ChatMessageUiState {
         val links: ImmutableList<LinkUi> = persistentListOf(),
         val displayName: String = "",
         val rawNameColor: Int = Message.DEFAULT_COLOR,
-        val shouldHighlight: Boolean,
     ) : ChatMessageUiState
 
     @Immutable
     data class ModerationMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -146,33 +133,28 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class PointRedemptionMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
         override val showDividerBelow: Boolean = false,
-        val nameText: String?,
+        val nameText: String,
         val rawNameColor: Int,
         val title: String,
         val cost: Int,
         val rewardImageUrl: String,
-        val requiresUserInput: Boolean,
     ) : ChatMessageUiState
 
     @Immutable
     data class DateSeparatorUi(
         override val id: String,
-        override val tag: Int = 0,
         override val timestamp: String,
         override val lightBackgroundColor: Color = Color.Transparent,
         override val darkBackgroundColor: Color = Color.Transparent,
         override val textAlpha: Float = 0.5f,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -183,12 +165,10 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class AutomodMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean = false,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -209,12 +189,10 @@ sealed interface ChatMessageUiState {
     @Immutable
     data class WhisperMessageUi(
         override val id: String,
-        override val tag: Int,
         override val timestamp: String,
         override val lightBackgroundColor: Color,
         override val darkBackgroundColor: Color,
         override val textAlpha: Float,
-        override val enableRipple: Boolean,
         override val isHighlighted: Boolean = false,
         override val roundedTopCorners: Boolean = false,
         override val roundedBottomCorners: Boolean = false,
@@ -265,9 +243,6 @@ data class EmoteUi(
     val code: String,
     val urls: ImmutableList<String>,
     val position: IntRange,
-    val isAnimated: Boolean,
-    val isTwitch: Boolean,
-    val scale: Int,
     val emotes: ImmutableList<ChatMessageEmote>, // For click handling
     val cheerAmount: Int? = null,
     val cheerColor: Color? = null,

@@ -103,7 +103,6 @@ internal class ModerationMessageSpansTest {
         arguments: ImmutableList<Any> = persistentListOf(moderation.reason.orEmpty()),
     ) = ChatMessageUiState.ModerationMessageUi(
         id = moderation.id,
-        tag = 0,
         timestamp = "",
         lightBackgroundColor = Color.Transparent,
         darkBackgroundColor = Color.Transparent,

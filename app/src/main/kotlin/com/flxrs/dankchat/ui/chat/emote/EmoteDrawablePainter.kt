@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.unit.LayoutDirection
 
 @Stable
 class EmoteDrawablePainter(
@@ -36,8 +35,6 @@ class EmoteDrawablePainter(
                 Size(drawable.intrinsicWidth.toFloat(), drawable.intrinsicHeight.toFloat())
             }
         }
-
-    override fun applyLayoutDirection(layoutDirection: LayoutDirection): Boolean = false
 
     override fun DrawScope.onDraw() {
         // Read invalidateTick so animation frames invalidate this draw scope

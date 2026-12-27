@@ -9,9 +9,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BlacklistedUserDao {
-    @Query("SELECT * FROM blacklisted_user_highlight WHERE id = :id")
-    suspend fun getBlacklistedUser(id: Long): BlacklistedUserEntity
-
     @Query("SELECT * FROM blacklisted_user_highlight")
     fun getBlacklistedUserFlow(): Flow<List<BlacklistedUserEntity>>
 

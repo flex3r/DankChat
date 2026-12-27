@@ -9,9 +9,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface UserHighlightDao {
-    @Query("SELECT * FROM user_highlight WHERE id = :id")
-    suspend fun getUserHighlight(id: Long): UserHighlightEntity
-
     @Query("SELECT * FROM user_highlight")
     suspend fun getUserHighlights(): List<UserHighlightEntity>
 

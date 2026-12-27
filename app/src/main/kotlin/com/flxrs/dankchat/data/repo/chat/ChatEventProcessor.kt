@@ -188,7 +188,6 @@ class ChatEventProcessor(
         chatConnector.pubSubEvents.collect { pubSubMessage ->
             when (pubSubMessage) {
                 is PubSubMessage.PointRedemption -> handlePubSubReward(pubSubMessage)
-                is PubSubMessage.ModeratorAction -> handlePubSubModeration(pubSubMessage)
                 is PubSubMessage.PinnedChatUpdate -> handlePubSubPinnedChatUpdate(pubSubMessage)
             }
         }
@@ -198,7 +197,7 @@ class ChatEventProcessor(
         when {
             pubSubMessage.removed -> pinnedMessageRepository.clear(pubSubMessage.channelName)
 
-            // Fetch off the collector so Helix calls never hold up redemptions and moderation events
+            // Fetch off the collector so Helix calls never hold up redemptions
             else -> scope.launch { pinnedMessageRepository.fetch(pubSubMessage.channelName) }
         }
     }
@@ -243,17 +242,6 @@ class ChatEventProcessor(
                 chatMessageRepository.addMessages(pubSubMessage.channelName, listOf(ChatItem(message)))
             }
         }
-    }
-
-    private fun handlePubSubModeration(pubSubMessage: PubSubMessage.ModeratorAction) {
-        val (timestamp, channelId, data) = pubSubMessage
-        val channelName = channelRepository.tryGetUserNameById(channelId) ?: return
-        val message =
-            runCatching {
-                ModerationMessage.parseModerationAction(timestamp, channelName, data)
-            }.getOrElse { return }
-
-        chatMessageRepository.applyModerationMessage(message)
     }
 
     private fun handleEventSubModeration(eventMessage: ModerationAction) {

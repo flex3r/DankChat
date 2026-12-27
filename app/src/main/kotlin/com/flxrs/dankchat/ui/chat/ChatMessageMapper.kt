@@ -12,7 +12,6 @@ import com.flxrs.dankchat.data.repo.chat.UsersRepository
 import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.toUserName
-import com.flxrs.dankchat.data.twitch.emote.ChatMessageEmoteType
 import com.flxrs.dankchat.data.twitch.message.AnnouncementColor
 import com.flxrs.dankchat.data.twitch.message.AutomodMessage
 import com.flxrs.dankchat.data.twitch.message.Highlight
@@ -73,7 +72,6 @@ class ChatMessageMapper(
         return when (val msg = item.message) {
             is SystemMessage -> {
                 msg.toSystemMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     isAlternateBackground = isAlternateBackground,
                     textAlpha = textAlpha,
@@ -82,7 +80,6 @@ class ChatMessageMapper(
 
             is NoticeMessage -> {
                 msg.toNoticeMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     isAlternateBackground = isAlternateBackground,
                     textAlpha = textAlpha,
@@ -91,7 +88,6 @@ class ChatMessageMapper(
 
             is UserNoticeMessage -> {
                 msg.toUserNoticeMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     isAlternateBackground = isAlternateBackground,
                     textAlpha = textAlpha,
@@ -100,7 +96,6 @@ class ChatMessageMapper(
 
             is PrivMessage -> {
                 msg.toPrivMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     isAlternateBackground = isAlternateBackground,
                     isMentionTab = item.isMentionTab,
@@ -111,7 +106,6 @@ class ChatMessageMapper(
 
             is AutomodMessage -> {
                 msg.toAutomodMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     textAlpha = textAlpha,
                 )
@@ -119,7 +113,6 @@ class ChatMessageMapper(
 
             is ModerationMessage -> {
                 msg.toModerationMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     preferenceStore = preferenceStore,
                     isAlternateBackground = isAlternateBackground,
@@ -129,7 +122,6 @@ class ChatMessageMapper(
 
             is PointRedemptionMessage -> {
                 msg.toPointRedemptionMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     textAlpha = textAlpha,
                 )
@@ -137,7 +129,6 @@ class ChatMessageMapper(
 
             is WhisperMessage -> {
                 msg.toWhisperMessageUi(
-                    tag = item.tag,
                     chatSettings = chatSettings,
                     isAlternateBackground = isAlternateBackground,
                     textAlpha = textAlpha,
@@ -148,7 +139,6 @@ class ChatMessageMapper(
     }
 
     private fun SystemMessage.toSystemMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         isAlternateBackground: Boolean,
         textAlpha: Float,
@@ -333,7 +323,6 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.SystemMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
@@ -344,7 +333,6 @@ class ChatMessageMapper(
     }
 
     private fun NoticeMessage.toNoticeMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         isAlternateBackground: Boolean,
         textAlpha: Float,
@@ -359,7 +347,6 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.NoticeMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
@@ -370,7 +357,6 @@ class ChatMessageMapper(
     }
 
     private fun UserNoticeMessage.toUserNoticeMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         isAlternateBackground: Boolean,
         textAlpha: Float,
@@ -405,7 +391,6 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.UserNoticeMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
@@ -418,12 +403,10 @@ class ChatMessageMapper(
             links = findLinks(message).toImmutableList(),
             displayName = displayName,
             rawNameColor = rawNameColor,
-            shouldHighlight = highlightType != null,
         )
     }
 
     private fun ModerationMessage.toModerationMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         preferenceStore: DankChatPreferenceStore,
         isAlternateBackground: Boolean,
@@ -453,7 +436,6 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.ModerationMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
@@ -471,7 +453,6 @@ class ChatMessageMapper(
     }
 
     private fun AutomodMessage.toAutomodMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         textAlpha: Float,
     ): ChatMessageUiState.AutomodMessageUi {
@@ -492,7 +473,6 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.AutomodMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = Color.Unspecified,
             darkBackgroundColor = Color.Unspecified,
@@ -523,7 +503,6 @@ class ChatMessageMapper(
     }
 
     private fun PrivMessage.toPrivMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         isAlternateBackground: Boolean,
         isMentionTab: Boolean,
@@ -567,36 +546,11 @@ class ChatMessageMapper(
             emotes
                 .groupBy { it.position }
                 .map { (position, emoteGroup) ->
-                    // Check if any emote in the group is animated - we need to check the type
-                    val hasAnimated =
-                        emoteGroup.any { emote ->
-                            when (emote.type) {
-                                is ChatMessageEmoteType.TwitchEmote -> false
-
-                                // Twitch emotes can be animated but we don't have that info here
-                                is ChatMessageEmoteType.ChannelFFZEmote,
-                                is ChatMessageEmoteType.GlobalFFZEmote,
-                                is ChatMessageEmoteType.ChannelBTTVEmote,
-                                is ChatMessageEmoteType.GlobalBTTVEmote,
-                                -> true
-
-                                // Assume third-party can be animated
-                                is ChatMessageEmoteType.ChannelSevenTVEmote,
-                                is ChatMessageEmoteType.GlobalSevenTVEmote,
-                                -> true
-
-                                is ChatMessageEmoteType.Cheermote -> true
-                            }
-                        }
-
                     val firstEmote = emoteGroup.first()
                     EmoteUi(
                         code = firstEmote.code,
                         urls = emoteGroup.map { it.url }.toImmutableList(),
                         position = position,
-                        isAnimated = hasAnimated,
-                        isTwitch = emoteGroup.any { it.isTwitch },
-                        scale = firstEmote.scale,
                         emotes = emoteGroup.toImmutableList(),
                         cheerAmount = firstEmote.cheerAmount,
                         cheerColor = firstEmote.cheerColor?.let { Color(it) },
@@ -680,12 +634,10 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.PrivMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
             textAlpha = textAlpha,
-            enableRipple = true,
             isHighlighted = highlights.isNotEmpty(),
             channel = channel,
             userId = userId,
@@ -714,7 +666,6 @@ class ChatMessageMapper(
     }
 
     private fun PointRedemptionMessage.toPointRedemptionMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         textAlpha: Float,
     ): ChatMessageUiState.PointRedemptionMessageUi {
@@ -726,28 +677,24 @@ class ChatMessageMapper(
                 ""
             }
 
-        val nameText = if (!requiresUserInput) aliasOrFormattedName else null
         val nameColor = resolveCachedNameColor(name, null, null, chatSettings)
 
         return ChatMessageUiState.PointRedemptionMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
             textAlpha = textAlpha,
-            nameText = nameText,
+            nameText = aliasOrFormattedName,
             rawNameColor = nameColor,
             title = title,
             cost = cost,
             rewardImageUrl = rewardImageUrl,
-            requiresUserInput = requiresUserInput,
             isHighlighted = highlights.isNotEmpty(),
         )
     }
 
     private fun WhisperMessage.toWhisperMessageUi(
-        tag: Int,
         chatSettings: ChatSettings,
         isAlternateBackground: Boolean,
         textAlpha: Float,
@@ -782,34 +729,11 @@ class ChatMessageMapper(
             emotes
                 .groupBy { it.position }
                 .map { (position, emoteGroup) ->
-                    // Check if any emote in the group is animated
-                    val hasAnimated =
-                        emoteGroup.any { emote ->
-                            when (emote.type) {
-                                is ChatMessageEmoteType.TwitchEmote -> false
-
-                                is ChatMessageEmoteType.ChannelFFZEmote,
-                                is ChatMessageEmoteType.GlobalFFZEmote,
-                                is ChatMessageEmoteType.ChannelBTTVEmote,
-                                is ChatMessageEmoteType.GlobalBTTVEmote,
-                                -> true
-
-                                is ChatMessageEmoteType.ChannelSevenTVEmote,
-                                is ChatMessageEmoteType.GlobalSevenTVEmote,
-                                -> true
-
-                                is ChatMessageEmoteType.Cheermote -> true
-                            }
-                        }
-
                     val firstEmote = emoteGroup.first()
                     EmoteUi(
                         code = firstEmote.code,
                         urls = emoteGroup.map { it.url }.toImmutableList(),
                         position = position,
-                        isAnimated = hasAnimated,
-                        isTwitch = emoteGroup.any { it.isTwitch },
-                        scale = firstEmote.scale,
                         emotes = emoteGroup.toImmutableList(),
                         cheerAmount = firstEmote.cheerAmount,
                         cheerColor = firstEmote.cheerColor?.let { Color(it) },
@@ -832,12 +756,10 @@ class ChatMessageMapper(
 
         return ChatMessageUiState.WhisperMessageUi(
             id = id,
-            tag = tag,
             timestamp = timestamp,
             lightBackgroundColor = backgroundColors.light,
             darkBackgroundColor = backgroundColors.dark,
             textAlpha = textAlpha,
-            enableRipple = true,
             isHighlighted = inlineWhisperHighlight != null,
             userId = userId ?: error("Whisper must have userId"),
             userName = name,

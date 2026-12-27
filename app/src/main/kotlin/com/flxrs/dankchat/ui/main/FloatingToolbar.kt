@@ -13,7 +13,6 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -54,7 +53,6 @@ import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.Badge
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -76,7 +74,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -133,7 +130,6 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.roundToInt
 
 @Suppress("MultipleEmitters")
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun FloatingToolbar(
     tabState: ChannelTabUiState,
@@ -164,7 +160,6 @@ fun FloatingToolbar(
     isEmoteMenuOpen: Boolean = false,
     onCloseEmoteMenu: () -> Unit = {},
     onMenuVisibleChange: (Boolean) -> Unit = {},
-    streamToolbarAlpha: () -> Float = { 1f },
 ) {
     val density = LocalDensity.current
     val popupMaxWidthPx = LocalWindowInfo.current.containerSize.width
@@ -194,7 +189,6 @@ fun FloatingToolbar(
     val totalTabs = tabState.tabs.size
     val selectedIndex = composePagerState.currentPage
     val tabScrollState = rememberScrollState()
-    rememberCoroutineScope()
 
     val hasOverflow by remember { derivedStateOf { tabScrollState.maxValue > 0 } }
 
@@ -251,8 +245,7 @@ fun FloatingToolbar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(top = if (hasStream) streamHeightDp + 8.dp else 0.dp)
-                .graphicsLayer { alpha = streamToolbarAlpha() },
+                .padding(top = if (hasStream) streamHeightDp + 8.dp else 0.dp),
     ) {
         val scrimColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
         val topInset = topInsetPx.toFloat()

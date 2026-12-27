@@ -940,10 +940,6 @@ class TwitchCommandRepository(
                 TextResource.Res(R.string.cmd_error_recipient_blocked)
             }
 
-            HelixError.RateLimited -> {
-                TextResource.Res(R.string.cmd_error_rate_limited)
-            }
-
             HelixError.WhisperRateLimited -> {
                 TextResource.Res(R.string.cmd_error_whisper_rate_limited)
             }
@@ -1031,14 +1027,6 @@ class TwitchCommandRepository(
                     formatted != null -> TextResource.Res(R.string.cmd_error_out_of_range, persistentListOf(formatted))
                     else -> message?.let { TextResource.Plain(it) } ?: TextResource.Res(R.string.cmd_error_unknown)
                 }
-            }
-
-            HelixError.MessageAlreadyProcessed -> {
-                TextResource.Res(R.string.cmd_error_message_already_processed)
-            }
-
-            HelixError.MessageNotFound -> {
-                TextResource.Res(R.string.cmd_error_message_not_found)
             }
 
             HelixError.MessageTooLarge -> {

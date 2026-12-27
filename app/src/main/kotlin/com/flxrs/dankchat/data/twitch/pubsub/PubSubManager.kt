@@ -6,9 +6,7 @@ import com.flxrs.dankchat.data.auth.StartupValidationHolder
 import com.flxrs.dankchat.data.repo.channel.Channel
 import com.flxrs.dankchat.data.repo.channel.ChannelRepository
 import com.flxrs.dankchat.data.repo.chat.ChatChannelProvider
-import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.di.DispatchersProvider
-import com.flxrs.dankchat.preferences.developer.DeveloperSettingsDataStore
 import com.flxrs.dankchat.utils.ForegroundServiceState
 import com.flxrs.dankchat.utils.extensions.withoutOAuthPrefix
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -39,7 +37,6 @@ private val logger = KotlinLogging.logger("PubSubManager")
 class PubSubManager(
     private val channelRepository: ChannelRepository,
     private val chatChannelProvider: ChatChannelProvider,
-    private val developerSettingsDataStore: DeveloperSettingsDataStore,
     private val authDataStore: AuthDataStore,
     private val startupValidationHolder: StartupValidationHolder,
     private val foregroundServiceState: ForegroundServiceState,
@@ -72,9 +69,8 @@ class PubSubManager(
             combine(
                 authDataStore.settings.map { Triple(it.isLoggedIn, it.userId, it.oAuthKey) }.distinctUntilChanged(),
                 chatChannelProvider.channels.filterNotNull(),
-                developerSettingsDataStore.settings.map { it.shouldUsePubSub }.distinctUntilChanged(),
                 pausedInBackground,
-            ) { (isLoggedIn, userId, oAuthKey), channels, shouldUsePubSub, paused ->
+            ) { (isLoggedIn, userId, oAuthKey), channels, paused ->
                 ConnectionParams(
                     identity =
                         when {
@@ -82,9 +78,8 @@ class PubSubManager(
                             else -> null
                         },
                     channels = channels,
-                    shouldUsePubSub = shouldUsePubSub,
                 )
-            }.collect { (identity, channels, shouldUsePubSub) ->
+            }.collect { (identity, channels) ->
                 mutex.withLock {
                     if (identity == null) {
                         closeAll()
@@ -93,17 +88,17 @@ class PubSubManager(
                     }
 
                     val resolved = channelRepository.getChannels(channels)
-                    val topics = buildTopics(identity.userId, resolved, shouldUsePubSub)
+                    val topics = buildTopics(resolved)
                     when (identity) {
                         // Connections stay open across channel changes, only the changed topics are sent
                         connectedIdentity -> {
-                            updateTopics(topics, identity.oAuth)
+                            updateTopics(topics)
                         }
 
                         else -> {
                             closeAll()
-                            logger.info { "[PubSub] rebuilding connections for ${resolved.size} channels, ${topics.size} topics (pubsub=$shouldUsePubSub)" }
-                            listen(topics, identity.oAuth)
+                            logger.info { "[PubSub] rebuilding connections for ${resolved.size} channels, ${topics.size} topics" }
+                            listen(topics)
                             connectedIdentity = identity
                         }
                     }
@@ -124,25 +119,14 @@ class PubSubManager(
 
     fun reconnectIfNecessary() = resetCollectionWith { reconnectIfNecessary() }
 
-    private fun buildTopics(
-        userId: String,
-        channels: List<Channel>,
-        shouldUsePubSub: Boolean,
-    ): Set<PubSubTopic> = buildSet {
-        val uid = userId.toUserId()
+    private fun buildTopics(channels: List<Channel>): Set<PubSubTopic> = buildSet {
         for (channel in channels) {
             add(PubSubTopic.PointRedemptions(channelId = channel.id, channelName = channel.name))
             add(PubSubTopic.PinnedChatUpdates(channelId = channel.id, channelName = channel.name))
-            if (shouldUsePubSub) {
-                add(PubSubTopic.ModeratorActions(userId = uid, channelId = channel.id, channelName = channel.name))
-            }
         }
     }
 
-    private fun updateTopics(
-        topics: Set<PubSubTopic>,
-        oAuth: String,
-    ) {
+    private fun updateTopics(topics: Set<PubSubTopic>) {
         val listenedTopics = connections.flatMap { it.listenedTopics }.toSet()
         val removedTopics = listenedTopics - topics
         val addedTopics = topics - listenedTopics
@@ -162,14 +146,11 @@ class PubSubManager(
         }
 
         if (addedTopics.isNotEmpty()) {
-            listen(addedTopics, oAuth)
+            listen(addedTopics)
         }
     }
 
-    private fun listen(
-        topics: Set<PubSubTopic>,
-        oAuth: String,
-    ) {
+    private fun listen(topics: Set<PubSubTopic>) {
         val remainingTopics =
             connections.fold(topics) { acc, conn ->
                 conn.listen(acc)
@@ -189,7 +170,6 @@ class PubSubManager(
                         tag = "#${connections.size}",
                         client = client,
                         scope = scope,
-                        oAuth = oAuth,
                         jsonFormat = json,
                         serviceActive = foregroundServiceState.active,
                     )
@@ -207,7 +187,6 @@ class PubSubManager(
     private data class ConnectionParams(
         val identity: Identity?,
         val channels: List<UserName>,
-        val shouldUsePubSub: Boolean,
     )
 
     private fun closeAll() {

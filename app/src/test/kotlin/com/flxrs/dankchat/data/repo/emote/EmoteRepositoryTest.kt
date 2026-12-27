@@ -498,10 +498,9 @@ internal class EmoteRepositoryTest {
                 mapOf(
                     campaignSetId to
                         BadgeSet(
-                            id = campaignSetId,
                             versions =
                                 mapOf(
-                                    "1" to BadgeVersion(id = "1", title = "FeelsDankMan", imageUrlLow = "1x", imageUrlMedium = "2x", imageUrlHigh = "4x"),
+                                    "1" to BadgeVersion(title = "FeelsDankMan", imageUrlHigh = "4x"),
                                 ),
                         ),
                 ),

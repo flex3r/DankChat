@@ -9,6 +9,5 @@ data class CommandContext(
     val channel: UserName,
     val channelId: UserId,
     val roomState: RoomState,
-    val originalMessage: String,
     val args: List<String>,
 )

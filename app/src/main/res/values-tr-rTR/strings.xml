@@ -7,14 +7,11 @@
     <string name="reload_emotes">İfadeleri yenile</string>
     <string name="reconnect">Yeniden bağlan</string>
     <string name="clear_chat">Sohbeti temizle</string>
-    <string name="add_dialog_title">Kanal ekle</string>
     <string name="edit_dialog_title">Kanal adını değiştir</string>
     <string name="dialog_ok">Tamam</string>
     <string name="save">Kaydet</string>
     <string name="dialog_cancel">İptal</string>
     <string name="dialog_dismiss">Reddet</string>
-    <string name="error_dialog_copy">Kopyala</string>
-    <string name="error_dialog_title">Hata yakalandı: %1$s</string>
     <string name="add_channel">Kanal ekle</string>
     <string name="add_channels">Kanal ekle</string>
     <string name="manage_channels">Kanalları yönet</string>
@@ -23,15 +20,12 @@
     <string name="channel">Kanal</string>
     <string name="open_channel">Kanalı aç</string>
     <string name="remove_channel">Kanalı kaldır</string>
-    <string name="channel_blocked_message">Kanal engellendi</string>
     <string name="no_channels_added">Eklenmiş kanal yok</string>
     <string name="no_channels_added_body">Sohbete başlamak için bir kanal ekleyin</string>
     <string name="enable_channel_notifications">%1$s için arka plan bildirimlerini aç</string>
     <string name="disable_channel_notifications">%1$s için arka plan bildirimlerini kapat</string>
     <string name="channel_background_notifications">Arka plan bildirimleri</string>
-    <string name="confirm_logout_title">Çıkışı onayla</string>
     <string name="confirm_logout_message">Çıkış yapmak istediğinize emin misiniz?</string>
-    <string name="confirm_logout_question">Çıkış yapılsın mı?</string>
     <string name="confirm_logout_positive_button">Çıkış</string>
     <string name="upload_media">Medya yükle</string>
     <string name="take_picture">Fotoğraf çek</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Mesaj kopyalandı</string>
     <string name="snackbar_message_id_copied">Mesaj ID\'si kopyalandı</string>
     <string name="snackbar_link_copied">Bağlantı kopyalandı</string>
-    <string name="snackbar_error_copied">Hata bilgisi kopyalandı</string>
     <string name="notification_stop">Durdur</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat arkaplanda çalışıyor</string>
     <string name="emote_menu_hint">İfade menüsünü aç</string>
     <string name="no_recent_emotes">Son kullanılan emote yok</string>
-    <string name="login_title">Twitch.tv\'ye giriş yap</string>
     <string name="hint_connected">Sohbete başla</string>
     <string name="hint_disconnected">Bağlantı kesildi</string>
     <string name="hint_not_logged_int">Giriş yapılmadı</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Panoya kopyalandı</string>
     <string name="share_upload_copy">URL kopyala</string>
     <string name="snackbar_retry">Yeniden dene</string>
-    <string name="snackbar_data_reloaded">İfadeler yenilendi</string>
     <string name="snackbar_data_load_failed_cause">Veri yüklenemedi: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Birden çok hata ile veri yüklenemedi:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">DankChat Rozetleri</string>
@@ -128,7 +119,6 @@
     <string name="system_message_history_unavailable">Mesaj tarihi servisi kullanılamıyor</string>
     <string name="system_message_history_recovering">Mesaj tarihi servisi iyileşiyor, mesaj tarihinde boşluklar olabilir.</string>
     <string name="system_message_history_ignored">Bu kanal servis dışında olduğu için mesaj tarihi kullanılamıyor.</string>
-    <string name="system_message_no_history">Son mesajlar entegrasyonundan ayrıldığınız için tarihsel mesajları görmüyorsunuz.</string>
     <string name="system_message_ffz_emotes_failed">FFZ ifadeleri yüklenemedi (Hata %1$s)</string>
     <string name="system_message_bttv_emotes_failed">BTTV ifadeleri yüklenemedi (Hata %1$s)</string>
     <string name="system_message_7tv_emotes_failed">7TV ifadeleri yüklenemedi (Hata %1$s)</string>
@@ -252,20 +242,10 @@
         <item quantity="one">\u0020(%1$d kez)</item>
         <item quantity="other">\u0020(%1$d kez)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Mesaj silindi &gt;</string>
     <string name="multi_entry_header_regex">Düzenli ifade</string>
     <string name="multi_entry_invalid_regex">Geçersiz düzenli ifade</string>
     <string name="multi_entry_add_entry">Girdi ekle</string>
     <string name="login_expired">Giriş süresi doldu! Yeniden giriş yapmayı deneyin.</string>
-    <string name="message_history_disclaimer_title">Mesaj tarihi açıklaması</string>
-    <string name="message_history_disclaimer_message">DankChat başlangıçta bir üçüncü taraf servisten tarihi mesajları yükler.
-Mesajları almak için DankChat açtığınız kanalların adını bu servise gönderir.
-Servis bu hizmeti verebilmek için sizin (ve başkalarının) ziyaret ettiği kanalları geçici olarak depolar.
-
-- Bu özelliği kullanmamak için aşağıda \"Reddet\"e basabilir ya da daha sonra mesaj tarihi yüklenmesini ayarlarda devre dışı bırakabilirsiniz.
-- https://recent-messages.robotty.de/ adresini ziyaret ederek bu servis hakkında daha çok öğrenebilir ya da kendi kanalınız için mesaj tarihini devre dışı bırakabilirsiniz.</string>
-    <string name="dialog_optin">Katıl</string>
-    <string name="dialog_optout">Ayrıl</string>
     <string name="more">Daha fazla</string>
     <string name="mentions_title">Bahsetmeler / Fısıltılar</string>
     <string name="replies_title">Yanıt Akışı</string>
@@ -273,15 +253,9 @@ Servis bu hizmeti verebilmek için sizin (ve başkalarının) ziyaret ettiği ka
     <string name="notification_whisper_mention">%1$s size bir fısıltı gönderdi</string>
     <string name="notification_whisper_conversation_title">\@%1$s kullanıcısından fısıltı</string>
     <string name="mentions">Bahsetmeler</string>
-    <string name="confirm_channel_removal_title">Kanalı kaldırmayı onayla</string>
-    <string name="confirm_channel_removal_message">Bu kanalı kaldırmak istediğinizden emin misiniz?</string>
     <string name="confirm_channel_removal_message_named">\"%1$s\" kanalını kaldırmak istediğinize emin misiniz?</string>
-    <string name="confirm_channel_removal_question">Bu kanal kaldırılsın mı?</string>
-    <string name="confirm_channel_removal_question_named">\"%1$s\" kanalı kaldırılsın mı?</string>
     <string name="confirm_channel_removal_positive_button">Kaldır</string>
-    <string name="confirm_channel_block_title">Kanal engelini onayla</string>
     <string name="confirm_channel_block_message_named">\"%1$s\" kanalını engellemek istediğinize emin misiniz?</string>
-    <string name="confirm_channel_block_question_named">\"%1$s\" kanalı engellensin mi?</string>
     <string name="user_popup_block">Engelle</string>
     <string name="user_popup_unblock">Engeli kaldır</string>
     <string name="user_popup_mention">Kullanıcıdan bahset</string>
@@ -290,9 +264,6 @@ Servis bu hizmeti verebilmek için sizin (ve başkalarının) ziyaret ettiği ka
     <string name="user_popup_created">Oluşturuldu: %1$s</string>
     <string name="user_popup_following_since">%1$s tarihinden beri takipte</string>
     <string name="user_popup_not_following">Takip etmiyor</string>
-    <string name="user_popup_avatar_description">Profil resmi</string>
-    <string name="user_popup_error">Kullanıcı verisi yüklenemedi: %1$s</string>
-    <string name="confirm_user_block_title">Engellemeyi onayla</string>
     <string name="confirm_user_block_message">Bu kullanıcıyı engellemek istediğinizden emin misiniz?</string>
     <string name="confirm_user_block_positive_button">Engelle</string>
     <string name="restart_required">Değişikliklerin uygulanması için yeniden başlatma gerekiyor</string>
@@ -391,26 +362,14 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="user_popup_delete">Mesajı sil</string>
     <string name="user_popup_ban">Banla</string>
     <string name="user_popup_unban">Banı kaldır</string>
-    <string name="change_roomstate">Sohbet modları</string>
-    <string name="confirm_user_ban_title">Banı onayla</string>
     <string name="confirm_user_ban_message">Bu kullanıcıyı banlamak istediğinizden emin misiniz?</string>
-    <string name="confirm_user_ban_question">Bu kullanıcı banlansın mı?</string>
     <string name="confirm_user_ban_positive_button">Banla</string>
     <string name="confirm_user_timeout_title">Zaman aşımını onayla</string>
     <string name="confirm_user_timeout_positive_button">Zaman aşımı</string>
-    <string name="confirm_user_delete_title">Mesaj silmeyi onayla</string>
     <string name="confirm_user_delete_message">Bu mesajı silmek istediğinizden emin misiniz?</string>
-    <string name="confirm_user_delete_question">Bu mesaj silinsin mi?</string>
     <string name="confirm_user_delete_positive_button">Sil</string>
     <string name="confirm_pin_title">Sabitleme süresi</string>
     <string name="confirm_pin_positive_button">Sabitle</string>
-    <string name="confirm_clear_chat_question">Sohbet temizlensin mi?</string>
-    <string name="confirm_user_roomstate_title">Sohbet modlarını güncelle</string>
-    <string name="roomstate_emote">Yalnız ifadeler</string>
-    <string name="roomstate_subs">Yalnız aboneler</string>
-    <string name="roomstate_slow">Yavaş mod</string>
-    <string name="roomstate_r9k">R9K modu</string>
-    <string name="roomstate_follow">Takipçiler modu</string>
     <string name="seconds">Saniye</string>
     <string name="minutes">Dakika</string>
     <string name="add_command">Komut ekle</string>
@@ -442,10 +401,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="custom_login_error_fallback">Hata: %1$s</string>
     <string name="custom_login_error_empty_token">Jeton boş olamaz</string>
     <string name="custom_login_error_invalid_token">Jeton geçersiz</string>
-    <string name="badge_tooltip_moderator">Moderatör</string>
-    <string name="badge_tooltip_lead_moderator">Baş moderatör</string>
-    <string name="badge_tooltip_predictions">Tahmin: \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">Kademe %1$s</string>
     <string name="preference_timestamp_title">Zaman damgalarını göster</string>
     <string name="preference_mention_format_title">Bahsetme biçimi</string>
     <string name="preference_roomstate_title">Kanal modu bilgisini göster</string>
@@ -462,7 +417,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_notification_summary">Uygulama arkaplandayken sizden bahsedilince bildirim oluşturur</string>
     <string name="preference_notification_header">Bildirimler</string>
     <string name="preference_chat_header">Sohbet</string>
-    <string name="preference_general_header">Genel</string>
     <string name="preference_suggestions_header">Öneriler</string>
     <string name="preference_messages_header">Mesajlar</string>
     <string name="preference_message_tap_action_title">Mesaja dokunma eylemi</string>
@@ -477,8 +431,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_about_header">Hakkında</string>
     <string name="preference_appearance_header">Görünüm</string>
     <string name="preference_about_summary">DankChat %1$s @flex3rs ve katılımcılar tarafından yapıldı</string>
-    <string name="preference_show_input_title">Girdiyi göster</string>
-    <string name="preference_show_input_summary">Mesaj göndermek için girdiyi gösterir</string>
     <string name="preference_follow_system_title">Sistem varsayılanını izle</string>
     <string name="preference_true_dark_theme_title">AMOLED karanlık mod</string>
     <string name="preference_true_dark_theme_summary">OLED ekranlar için saf siyah arka plan</string>
@@ -577,7 +529,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Damalı Satırlar</string>
     <string name="preference_checkered_lines_summary">Her satırı değişik arkaplan parlaklığıyla ayır</string>
-    <string name="preference_supibot_suggestions_title">Supibot komut önerileri</string>
     <string name="preference_scrollback_length_title">Mesaj geri dönme uzunluğu</string>
     <string name="preference_show_username_title">Kullanıcı adını göster</string>
     <string name="preference_visible_badges_title">Görünür rozetler</string>
@@ -592,8 +543,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="dankchat_badge_save_failed">Rozet seçiminiz kaydedilemedi</string>
     <string name="dankchat_account_manage_title">Hesabı dank.chat üzerinde yönet</string>
     <string name="dankchat_account_manage_summary">Verilerinizi indirin veya hesabınızı silin</string>
-    <string name="preference_prefer_emote_suggestions_title">İfade önerilerini yeğle</string>
-    <string name="preference_prefer_emote_suggestions_summary">Kullanıcı önerileri yerine ifade önerilerine öncelik ver</string>
     <string name="preference_user_long_click_title">Kullanıcı adına uzun basma davranışı</string>
     <string name="preference_user_long_click_summary_on">Normal tıklama pencereyi açar, uzun tıklama bahseder</string>
     <string name="preference_user_long_click_summary_off">Normal tıklama bahseder, uzun tıklama pencereyi açar</string>
@@ -607,8 +556,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_tts_force_english_summary">TTS sesini sistem varsayılanı yerine İngilizce olmaya zorla</string>
     <string name="preference_visible_emotes_title">Görünür üçüncü taraf ifadeler</string>
     <string name="preference_about_tos">Twitch hizmet koşulları ile kullanıcı politikası:</string>
-    <string name="preference_show_chip_actions_title">Çip eylemlerini göster</string>
-    <string name="preference_show_chip_actions_summary">Tam ekranı açıp kapamak, yayınlar ve sohbet modlarını ayarlamak için çipler gösterir</string>
     <string name="preference_show_character_counter_title">Karakter sayacını göster</string>
     <string name="preference_show_character_counter_summary">Giriş alanında kod noktası sayısını görüntüler</string>
     <string name="preference_show_send_wait_timer_title">Yavaş mod ve zaman aşımı geri sayımını göster</string>
@@ -654,8 +601,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_rm_host_title">Özel son mesajlar sunucusu</string>
     <string name="preference_developer_category_general">Genel</string>
     <string name="preference_developer_category_auth">Kimlik doğrulama</string>
-    <string name="preference_eventsub_title">Twitch EventSub\'u etkinleştir</string>
-    <string name="preference_eventsub_summary">Kullanımdan kaldırılan PubSub yerine çeşitli gerçek zamanlı olaylar için EventSub kullanır</string>
     <string name="preference_eventsub_debug_title">EventSub hata ayıklama çıktısını etkinleştir</string>
     <string name="preference_eventsub_debug_summary">EventSub ile ilgili hata ayıklama çıktısını sistem mesajları olarak gösterir</string>
     <string name="preference_revoke_token_title">Jetonu iptal et ve yeniden başlat</string>
@@ -678,12 +623,9 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_stream_extensions_summary">Yayın oynatıcısının üzerinde uzantıları gösterir</string>
     <string name="preference_keep_stream_while_typing_title">Yazarken yayını görünür tut</string>
     <string name="preference_keep_stream_while_typing_summary">Klavye veya ifade menüsü sohbete az yer bıraksa bile yayını dikey modda gösterir</string>
-    <string name="preference_show_changelogs">Güncellemeden sonra değişiklik günlüklerini göster</string>
-    <string name="preference_whats_new_header">Yenilikler</string>
     <string name="preference_custom_login_title">Özel giriş</string>
     <string name="preference_bypass_command_handling_title">Twitch komut işlemeyi atla</string>
     <string name="preference_bypass_command_handling_summary">Twitch komutlarının yakalanmasını etkisizleştirir ve bunun yerine onları sohbete gönderir</string>
-    <string name="preference_chat_send_protocol_category">Sohbet gönderme protokolü</string>
     <string name="preference_helix_sending_title">Göndermek için Helix API kullan</string>
     <string name="preference_helix_sending_summary">Sohbet mesajlarını IRC yerine Twitch Helix API üzerinden gönderir</string>
     <string name="preference_7tv_live_updates_title">7TV canlı ifade güncellemeleri</string>
@@ -708,10 +650,8 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_battery_pause_7tv_title">Canlı ifade güncellemelerini duraklat</string>
     <string name="preference_battery_pause_7tv_summary">Arkaplandayken 7TV canlı ifade güncellemelerinin bağlantısını keser</string>
     <string name="battery_saver_channel_paused">Pil tasarrufu için sohbet duraklatıldı</string>
-    <string name="reset_media_uploader_dialog_title">Medya Yükleyici Ayarlarını Sıfırla</string>
     <string name="reset_media_uploader_dialog_message">Medya yükleyici ayarlarını varsayılana sıfırlamak istediğinize emin misiniz?</string>
     <string name="reset_media_uploader_dialog_positive">Sıfırla</string>
-    <string name="clear_recent_uploads_dialog_title">Son Yüklemeleri Temizle</string>
     <string name="clear_recent_uploads_dialog_message">Yükleme geçmişini temizlemeye emin misiniz? Yüklenmiş dosyalarınız silinmeyecektir.</string>
     <string name="clear">Temizle</string>
     <string name="pattern">Şablon</string>
@@ -766,7 +706,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="user_display_custom_alias_enable">Özel Takma Ad</string>
     <string name="pick_custom_user_color_title">Özel kullanıcı rengi seç</string>
     <string name="custom_user_display_summary">Kullanıcılar için özel bir ad ile renk ekle</string>
-    <string name="reply_to">Yanıtlanan</string>
     <string name="message_copy">Mesajı kopyala</string>
     <string name="message_copy_full">Tüm mesajı kopyala</string>
     <string name="message_reply">Mesajı yanıtla</string>
@@ -805,7 +744,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="crash_report_send">Sohbet raporu</string>
     <string name="crash_report_send_description">#flex3rs kanalına katılır ve göndermek için bir çökme özeti hazırlar</string>
     <string name="crash_report_email">E-posta raporu</string>
-    <string name="crash_report_email_description">Ayrıntılı bir çökme raporunu e-posta ile gönder</string>
     <string name="crash_email_confirm_title">Çökme raporunu e-posta ile gönder</string>
     <string name="crash_email_confirm_message">Aşağıdaki veriler rapora dahil edilecektir:</string>
     <string name="crash_email_confirm_stacktrace">Yığın izleme</string>
@@ -814,7 +752,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="preference_crash_viewer_summary">Son çökme raporlarını görüntüle</string>
     <string name="preference_crash_viewer_empty">Çökme raporu bulunamadı</string>
     <string name="crash_viewer_title">Çökme Raporu</string>
-    <string name="crash_viewer_share">Çökme raporunu paylaş</string>
     <string name="crash_viewer_delete">Sil</string>
     <string name="crash_viewer_clear_all">Tümünü temizle</string>
     <string name="crash_viewer_delete_confirm">Bu çökme raporu silinsin mi?</string>
@@ -833,8 +770,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="whisper_new_dialog_title">Fısıltı gönder</string>
     <string name="whisper_new_dialog_hint">Kullanıcı adı</string>
     <string name="whisper_new_dialog_start">Gönder</string>
-    <string name="reply_thread_not_found">Yanıt akışı bulunamadı</string>
-    <string name="message_not_found">Mesaj bulunamadı</string>
     <string name="emote_sheet_use">İfade kullan</string>
     <string name="emote_sheet_copy">Kopyala</string>
     <string name="emote_sheet_open_link">İfade bağlantısını aç</string>
@@ -851,12 +786,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="emote_sheet_alias_of">%1$s ifadesinin takma adı</string>
     <string name="emote_sheet_created_by">%1$s tarafından oluşturuldu</string>
     <string name="emote_sheet_zero_width_emote">(Sıfır En)</string>
-    <string name="emote_copied">İfade kopyalandı</string>
-    <string name="changelog_sheet_title">DankChat güncellendi!</string>
-    <string name="changelog_sheet_subtitle">v%1$s sürümündeki yenilikler:</string>
-    <string name="confirm_login_cancel_title">Giriş iptalini onayla</string>
-    <string name="confirm_login_cancel_message">Giriş sürecini iptal etmek istediğinizden emin misiniz?</string>
-    <string name="confirm_login_cancel_positive_button">Girişi iptal et</string>
     <string name="login_menu_zoom_out">Uzaklaştır</string>
     <string name="login_menu_zoom_in">Yakınlaştır</string>
     <string name="back">Geri git</string>
@@ -864,10 +793,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <plurals name="viewers_and_uptime">
         <item quantity="one">%1$d izleyiciyle %2$s süredir yayında</item>
         <item quantity="other">%1$d izleyiciyle %2$s süredir yayında</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d aylık</item>
-        <item quantity="other">%d aylık</item>
     </plurals>
     <string name="open_source_licenses">Açık Kaynaklı Lisanslar</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -882,7 +807,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="stream_info_uptime">Yayın süresi</string>
     <string name="preference_streaminfo_category_title">Yayın kategorisini göster</string>
     <string name="preference_streaminfo_category_summary">Yayın kategorisini de göster</string>
-    <string name="toggle_input">Girişi Değiştir</string>
     <string name="badge_broadcaster">Yayıncı</string>
     <string name="badge_admin">Yönetici</string>
     <string name="badge_staff">Ekip</string>
@@ -897,8 +821,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="choose_highlight_color">Renk Seç</string>
     <string name="color_picker_brightness">Parlaklık</string>
     <string name="color_picker_opacity">Opaklık</string>
-    <string name="toggle_app_bar">Uygulama Çubuğunu Aç/Kapat</string>
-    <string name="error_with_message">Hata: %s</string>
     <string name="something_went_wrong">Bir şeyler ters gitti</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1035,7 +957,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="cmd_error_whisper_self">Kendinize fısıldayamazsınız.</string>
     <string name="cmd_error_no_verified_phone">Twitch kısıtlamaları nedeniyle fısıltı göndermek için doğrulanmış bir telefon numarasına sahip olmanız gerekiyor. Twitch ayarlarından telefon numarası ekleyebilirsiniz. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Alıcı, yabancılardan veya doğrudan sizden gelen fısıltılara izin vermiyor.</string>
-    <string name="cmd_error_rate_limited">Twitch tarafından hız sınırlamasına uğruyorsunuz. Birkaç saniye sonra tekrar deneyin.</string>
     <string name="cmd_error_whisper_rate_limited">Günde en fazla 40 benzersiz alıcıya fısıldayabilirsiniz. Günlük limit dahilinde saniyede en fazla 3, dakikada en fazla 100 fısıltı gönderebilirsiniz.</string>
     <string name="cmd_error_broadcaster_required">Twitch kısıtlamaları nedeniyle bu komut yalnızca yayıncı tarafından kullanılabilir. Lütfen bunun yerine Twitch web sitesini kullanın.</string>
     <string name="cmd_error_already_modded">%1$s zaten bu kanalın moderatörü.</string>
@@ -1055,8 +976,6 @@ Yardım için bu kılavuza bakın: https://wiki.chatterino.com/Image%20Uploader/
     <string name="cmd_error_shoutout_self">Yayıncı kendisine tanıtım yapamaz.</string>
     <string name="cmd_error_shoutout_not_streaming">Yayıncı canlı yayında değil veya bir ya da daha fazla izleyicisi yok.</string>
     <string name="cmd_error_out_of_range">Süre geçerli aralığın dışında: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Mesaj zaten işlenmiş.</string>
-    <string name="cmd_error_message_not_found">Hedef mesaj bulunamadı.</string>
     <string name="cmd_error_message_too_large">Mesajınız çok uzundu.</string>
     <string name="cmd_error_chat_rate_limited">Hız sınırlamasına uğruyorsunuz. Biraz sonra tekrar deneyin.</string>
     <string name="cmd_error_target_default">Hedef kullanıcı</string>

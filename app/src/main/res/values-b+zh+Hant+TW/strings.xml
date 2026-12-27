@@ -7,14 +7,11 @@
     <string name="reload_emotes">重新整理表情符號</string>
     <string name="reconnect">重新連線</string>
     <string name="clear_chat">清除聊天室</string>
-    <string name="add_dialog_title">新增頻道</string>
     <string name="edit_dialog_title">重新命名頻道</string>
     <string name="dialog_ok">確定</string>
     <string name="save">儲存</string>
     <string name="dialog_cancel">取消</string>
     <string name="dialog_dismiss">清除</string>
-    <string name="error_dialog_copy">複製</string>
-    <string name="error_dialog_title">例外訊息: %1$s</string>
     <string name="add_channel">新增頻道</string>
     <string name="add_channels">新增頻道</string>
     <string name="manage_channels">管理頻道</string>
@@ -23,15 +20,12 @@
     <string name="channel">頻道</string>
     <string name="open_channel">開啟頻道</string>
     <string name="remove_channel">刪除頻道</string>
-    <string name="channel_blocked_message">已封鎖此頻道</string>
     <string name="no_channels_added">尚未新增頻道</string>
     <string name="no_channels_added_body">新增頻道以開始聊天</string>
     <string name="enable_channel_notifications">為%1$s啟用背景通知</string>
     <string name="disable_channel_notifications">為%1$s停用背景通知</string>
     <string name="channel_background_notifications">背景通知</string>
-    <string name="confirm_logout_title">確認登出</string>
     <string name="confirm_logout_message">您確定要登出嗎?</string>
-    <string name="confirm_logout_question">登出?</string>
     <string name="confirm_logout_positive_button">登出</string>
     <string name="upload_media">上傳媒體</string>
     <string name="take_picture">拍照</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">已複製訊息</string>
     <string name="snackbar_message_id_copied">訊息ID已複製</string>
     <string name="snackbar_link_copied">連結已複製</string>
-    <string name="snackbar_error_copied">已複製錯誤訊息</string>
     <string name="notification_stop">停止</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat 背景執行中</string>
     <string name="emote_menu_hint">開啟表情符號選單</string>
     <string name="no_recent_emotes">沒有最近使用的表情符號</string>
-    <string name="login_title">登入至 Twitch.tv</string>
     <string name="hint_connected">開始聊天</string>
     <string name="hint_disconnected">已斷線</string>
     <string name="hint_not_logged_int">尚未登入</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">已複製到剪貼簿</string>
     <string name="share_upload_copy">複製連結</string>
     <string name="snackbar_retry">重試</string>
-    <string name="snackbar_data_reloaded">已重整表情符號</string>
     <string name="snackbar_data_load_failed_cause">讀取資料失敗: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">因複數錯誤導致資料載入失敗:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">DankChat 徽章</string>
@@ -123,7 +114,6 @@
     <string name="system_message_history_unavailable">聊天紀錄無法存取</string>
     <string name="system_message_history_recovering">聊天紀錄恢復中，可能會漏掉一些訊息</string>
     <string name="system_message_history_ignored">聊天紀錄無法存取，該頻道在服務範圍外</string>
-    <string name="system_message_no_history">由於您不同意使用聊天紀錄服務，因此無法顯示歷史紀錄。</string>
     <string name="system_message_ffz_emotes_failed">載入FFZ表情失敗(錯誤%1$s)</string>
     <string name="system_message_bttv_emotes_failed">載入BTTV表情失敗(錯誤%1$s)</string>
     <string name="system_message_7tv_emotes_failed">載入7TV表情失敗(錯誤%1$s)</string>
@@ -245,20 +235,10 @@
     <plurals name="mod_count_suffix" comment=" (2 times)">
         <item quantity="other">\u0020(%1$d 次)</item>
     </plurals>
-    <string name="timed_out_message">&lt; 訊息已被刪除 &gt;</string>
     <string name="multi_entry_header_regex">Regex 正規表達式</string>
     <string name="multi_entry_invalid_regex">無效的正規表達式</string>
     <string name="multi_entry_add_entry">新增項目</string>
     <string name="login_expired">登入已過期！請重新登入。</string>
-    <string name="message_history_disclaimer_title">聊天歷史紀錄聲明</string>
-    <string name="message_history_disclaimer_message">DankChat 可於啟動時透過第三方服務載入聊天室中的歷史紀錄。
-若要載入這些訊息，DankChat 將會把您所開啟的頻道名稱發送給該服務。
-該服務將會暫時性地儲存聊天室的內容以供您或他人讀取。
-
-- 若您不想使用此功能，請點擊「不同意」，或稍後在設定中禁用聊天歷史記錄。
-- 您可透過 https://recent-messages.robotty.de/ 進一步了解此服務，並選擇是否要替您的頻道關閉聊天紀錄服務。</string>
-    <string name="dialog_optin">同意</string>
-    <string name="dialog_optout">不同意</string>
     <string name="more">更多</string>
     <string name="mentions_title">提及/悄悄話</string>
     <string name="replies_title">回覆串</string>
@@ -266,15 +246,9 @@
     <string name="notification_whisper_mention">%1$s 傳送了一則悄悄話給您</string>
     <string name="notification_whisper_conversation_title">來自@%1$s的悄悄話</string>
     <string name="mentions">提及</string>
-    <string name="confirm_channel_removal_title">確認移除頻道</string>
-    <string name="confirm_channel_removal_message">您確定要將此頻道移除嗎？</string>
     <string name="confirm_channel_removal_message_named">您確定要移除頻道\"%1$s\"嗎?</string>
-    <string name="confirm_channel_removal_question">移除此頻道?</string>
-    <string name="confirm_channel_removal_question_named">移除頻道\"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">移除</string>
-    <string name="confirm_channel_block_title">確認封鎖頻道</string>
     <string name="confirm_channel_block_message_named">您確定要封鎖頻道\"%1$s\"嗎?</string>
-    <string name="confirm_channel_block_question_named">封鎖頻道\"%1$s\"?</string>
     <string name="user_popup_block">封鎖</string>
     <string name="user_popup_unblock">移除封鎖</string>
     <string name="user_popup_mention">提及使用者</string>
@@ -283,9 +257,6 @@
     <string name="user_popup_created">建立於：%1$s</string>
     <string name="user_popup_following_since">自 %1$s 起開始追隨</string>
     <string name="user_popup_not_following">目前尚未追隨</string>
-    <string name="user_popup_avatar_description">個人檔案頭像</string>
-    <string name="user_popup_error">載入使用者失敗：%1$s</string>
-    <string name="confirm_user_block_title">確定封鎖</string>
     <string name="confirm_user_block_message">您確定要封鎖此使用者嗎？</string>
     <string name="confirm_user_block_positive_button">封鎖</string>
     <string name="restart_required">重啟以套用變更</string>
@@ -382,26 +353,14 @@
     <string name="user_popup_delete">刪除留言</string>
     <string name="user_popup_ban">封禁</string>
     <string name="user_popup_unban">解除封禁</string>
-    <string name="change_roomstate">聊天模式</string>
-    <string name="confirm_user_ban_title">確認封禁</string>
     <string name="confirm_user_ban_message">您確定要封禁此使用者嗎?</string>
-    <string name="confirm_user_ban_question">封禁此使用者?</string>
     <string name="confirm_user_ban_positive_button">封禁</string>
     <string name="confirm_user_timeout_title">確認禁言</string>
     <string name="confirm_user_timeout_positive_button">禁言</string>
-    <string name="confirm_user_delete_title">確認訊息刪除</string>
     <string name="confirm_user_delete_message">您確定要刪除這則訊息嗎?</string>
-    <string name="confirm_user_delete_question">刪除此訊息?</string>
     <string name="confirm_user_delete_positive_button">刪除</string>
     <string name="confirm_pin_title">釘選期間</string>
     <string name="confirm_pin_positive_button">釘選</string>
-    <string name="confirm_clear_chat_question">清除聊天室?</string>
-    <string name="confirm_user_roomstate_title">更新聊天室模式</string>
-    <string name="roomstate_emote">限定表情符號</string>
-    <string name="roomstate_subs">訂閱者限定</string>
-    <string name="roomstate_slow">低速模式</string>
-    <string name="roomstate_r9k">R9K 模式</string>
-    <string name="roomstate_follow">追隨者限定模式</string>
     <string name="seconds">秒</string>
     <string name="minutes">分</string>
     <string name="add_command">新增指令</string>
@@ -433,10 +392,6 @@
     <string name="custom_login_error_fallback">錯誤: %1$s</string>
     <string name="custom_login_error_empty_token">Token不能為空</string>
     <string name="custom_login_error_invalid_token">無效的Token</string>
-    <string name="badge_tooltip_moderator">聊天室 Mod</string>
-    <string name="badge_tooltip_lead_moderator">主要 Mod</string>
-    <string name="badge_tooltip_predictions">已預測\"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">等級 %1$s</string>
     <string name="preference_timestamp_title">顯示時間戳記</string>
     <string name="preference_mention_format_title">提及格式</string>
     <string name="preference_roomstate_title">顯示聊天室狀態</string>
@@ -453,7 +408,6 @@
     <string name="preference_notification_summary">於背景執行時，當被他人提及時顯示通知</string>
     <string name="preference_notification_header">提醒</string>
     <string name="preference_chat_header">聊天</string>
-    <string name="preference_general_header">一般</string>
     <string name="preference_suggestions_header">建議</string>
     <string name="preference_messages_header">訊息</string>
     <string name="preference_message_tap_action_title">點擊訊息動作</string>
@@ -468,8 +422,6 @@
     <string name="preference_about_header">關於</string>
     <string name="preference_appearance_header">樣式</string>
     <string name="preference_about_summary">DankChat %1$s 是由 @flex3rs 及其貢獻者所製</string>
-    <string name="preference_show_input_title">顯示訊息輸入</string>
-    <string name="preference_show_input_summary">顯示訊息輸入方框以便傳送訊息</string>
     <string name="preference_follow_system_title">使用系統預設</string>
     <string name="preference_true_dark_theme_title">Amoled 深色模式</string>
     <string name="preference_true_dark_theme_summary">為 OLED 螢幕提供純黑背景</string>
@@ -568,7 +520,6 @@
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">行列顏色調整</string>
     <string name="preference_checkered_lines_summary">以不同顏色隔開訊息</string>
-    <string name="preference_supibot_suggestions_title">自動完成 Supibot 指令</string>
     <string name="preference_scrollback_length_title">訊息回調長度</string>
     <string name="preference_show_username_title">顯示使用者名</string>
     <string name="preference_visible_badges_title">顯示徽章</string>
@@ -583,8 +534,6 @@
     <string name="dankchat_badge_save_failed">無法儲存您的徽章選擇</string>
     <string name="dankchat_account_manage_title">在dank.chat管理帳戶</string>
     <string name="dankchat_account_manage_summary">下載您的資料或刪除您的帳戶</string>
-    <string name="preference_prefer_emote_suggestions_title">優先顯示表情符號建議</string>
-    <string name="preference_prefer_emote_suggestions_summary">優先建議符合關鍵字的表情符號，而非使用者名稱</string>
     <string name="preference_user_long_click_title">使用者長按行為</string>
     <string name="preference_user_long_click_summary_on">輕觸開啟用戶資訊；長按提及用戶</string>
     <string name="preference_user_long_click_summary_off">輕觸提及用戶；長按開啟用戶資訊</string>
@@ -598,8 +547,6 @@
     <string name="preference_tts_force_english_summary">強制文字朗讀使用英文，而非系統預設語言</string>
     <string name="preference_visible_emotes_title">顯示第三方表情符號</string>
     <string name="preference_about_tos">Twitch 服務條款和用戶政策</string>
-    <string name="preference_show_chip_actions_title">顯示快捷操作</string>
-    <string name="preference_show_chip_actions_summary">顯示用於切換全螢幕、實況與聊天模式的快捷操作</string>
     <string name="preference_show_character_counter_title">顯示字元計數器</string>
     <string name="preference_show_character_counter_summary">在輸入框中顯示字碼數</string>
     <string name="preference_show_send_wait_timer_title">顯示低速模式與禁言倒數</string>
@@ -643,8 +590,6 @@
     <string name="preference_rm_host_title">自訂 recent messages 伺服器</string>
     <string name="preference_developer_category_general">一般</string>
     <string name="preference_developer_category_auth">驗證</string>
-    <string name="preference_eventsub_title">啟用 Twitch EventSub</string>
-    <string name="preference_eventsub_summary">使用 EventSub 取代已棄用的 PubSub 來接收各種即時事件</string>
     <string name="preference_eventsub_debug_title">啟用 EventSub 除錯輸出</string>
     <string name="preference_eventsub_debug_summary">將 EventSub 相關除錯資訊以系統訊息顯示</string>
     <string name="preference_revoke_token_title">撤銷權杖並重新啟動</string>
@@ -667,12 +612,9 @@
     <string name="preference_stream_extensions_summary">在實況播放器上顯示擴充功能覆蓋層</string>
     <string name="preference_keep_stream_while_typing_title">輸入時保持顯示實況</string>
     <string name="preference_keep_stream_while_typing_summary">即使鍵盤或表情符號選單只留下很少的聊天室空間，仍在直向模式下顯示實況</string>
-    <string name="preference_show_changelogs">更新後顯示變更紀錄</string>
-    <string name="preference_whats_new_header">新功能</string>
     <string name="preference_custom_login_title">自訂登入</string>
     <string name="preference_bypass_command_handling_title">繞過Twitch指令處理</string>
     <string name="preference_bypass_command_handling_summary">取消攔截Twitch指令並改為傳送至聊天室</string>
-    <string name="preference_chat_send_protocol_category">聊天傳送協議</string>
     <string name="preference_helix_sending_title">使用 Helix API 傳送</string>
     <string name="preference_helix_sending_summary">透過 Twitch Helix API 傳送聊天訊息，而非 IRC</string>
     <string name="preference_7tv_live_updates_title">7TV即時表情符號更新</string>
@@ -697,10 +639,8 @@
     <string name="preference_battery_pause_7tv_title">暫停即時表情符號更新</string>
     <string name="preference_battery_pause_7tv_summary">在背景時中斷7TV即時表情符號更新的連線</string>
     <string name="battery_saver_channel_paused">為節省電力，聊天已暫停</string>
-    <string name="reset_media_uploader_dialog_title">重置媒體上傳者設定</string>
     <string name="reset_media_uploader_dialog_message">您確定要將媒體上傳者設定重置成預設嗎?</string>
     <string name="reset_media_uploader_dialog_positive">重置</string>
-    <string name="clear_recent_uploads_dialog_title">清除近期上傳</string>
     <string name="clear_recent_uploads_dialog_message">您確定要清除近期上傳歷史嗎? 您已上傳的檔案不會被刪除。</string>
     <string name="clear">清除</string>
     <string name="pattern">格式</string>
@@ -755,7 +695,6 @@
     <string name="user_display_custom_alias_enable">自訂別名</string>
     <string name="pick_custom_user_color_title">選擇自訂使用者色彩</string>
     <string name="custom_user_display_summary">新增自訂名稱與色彩給使用者</string>
-    <string name="reply_to">回覆至</string>
     <string name="message_copy">複製訊息</string>
     <string name="message_copy_full">複製完整訊息</string>
     <string name="message_reply">回覆訊息</string>
@@ -793,7 +732,6 @@
     <string name="crash_report_send">聊天報告</string>
     <string name="crash_report_send_description">加入 #flex3rs 並準備當機摘要以傳送</string>
     <string name="crash_report_email">電郵報告</string>
-    <string name="crash_report_email_description">透過電子郵件傳送詳細的當機報告</string>
     <string name="crash_email_confirm_title">透過電子郵件傳送當機報告</string>
     <string name="crash_email_confirm_message">以下資料將包含在報告中：</string>
     <string name="crash_email_confirm_stacktrace">堆疊追蹤</string>
@@ -802,7 +740,6 @@
     <string name="preference_crash_viewer_summary">檢視最近的當機報告</string>
     <string name="preference_crash_viewer_empty">找不到當機報告</string>
     <string name="crash_viewer_title">當機報告</string>
-    <string name="crash_viewer_share">分享當機報告</string>
     <string name="crash_viewer_delete">刪除</string>
     <string name="crash_viewer_clear_all">全部清除</string>
     <string name="crash_viewer_delete_confirm">刪除此當機報告？</string>
@@ -821,8 +758,6 @@
     <string name="whisper_new_dialog_title">傳送悄悄話至</string>
     <string name="whisper_new_dialog_hint">使用者名稱</string>
     <string name="whisper_new_dialog_start">開始</string>
-    <string name="reply_thread_not_found">未找到回覆串</string>
-    <string name="message_not_found">未找到訊息</string>
     <string name="emote_sheet_use">使用表情符號</string>
     <string name="emote_sheet_copy">複製</string>
     <string name="emote_sheet_open_link">開啟表情符號連結</string>
@@ -839,21 +774,12 @@
     <string name="emote_sheet_alias_of">%1$s的別名</string>
     <string name="emote_sheet_created_by">%1$s所創</string>
     <string name="emote_sheet_zero_width_emote">(零寬度)</string>
-    <string name="emote_copied">表情符號已複製</string>
-    <string name="changelog_sheet_title">DankChat已更新!</string>
-    <string name="changelog_sheet_subtitle">版本%1$s的新功能:</string>
-    <string name="confirm_login_cancel_title">確認登入取消</string>
-    <string name="confirm_login_cancel_message">您確認要取消登入流程嗎?</string>
-    <string name="confirm_login_cancel_positive_button">取消登入</string>
     <string name="login_menu_zoom_out">縮小</string>
     <string name="login_menu_zoom_in">放大</string>
     <string name="back">返回</string>
     <string name="shared_chat">共享聊天室</string>
     <plurals name="viewers_and_uptime">
         <item quantity="other">現有%1$d位觀眾 實況了%2$s</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="other">%d 個月</item>
     </plurals>
     <string name="open_source_licenses">開源授權</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -866,7 +792,6 @@
     <string name="stream_info_uptime">已直播時間</string>
     <string name="preference_streaminfo_category_title">顯示實況類別</string>
     <string name="preference_streaminfo_category_summary">同時也顯示實況類別</string>
-    <string name="toggle_input">開關輸入框</string>
     <string name="badge_broadcaster">實況主</string>
     <string name="badge_admin">管理員</string>
     <string name="badge_staff">工作人員</string>
@@ -881,8 +806,6 @@
     <string name="choose_highlight_color">選擇色彩</string>
     <string name="color_picker_brightness">亮度</string>
     <string name="color_picker_opacity">不透明度</string>
-    <string name="toggle_app_bar">切換應用程式列</string>
-    <string name="error_with_message">錯誤: %s</string>
     <string name="something_went_wrong">發生未知錯誤</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1018,7 +941,6 @@
     <string name="cmd_error_whisper_self">您無法對自己發送悄悄話。</string>
     <string name="cmd_error_no_verified_phone">由於 Twitch 限制，您現在需要驗證手機號碼才能發送悄悄話。您可以在 Twitch 設定中新增手機號碼。https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">收件人不允許來自陌生人或您的悄悄話。</string>
-    <string name="cmd_error_rate_limited">您被 Twitch 限速了。請幾秒後再試。</string>
     <string name="cmd_error_whisper_rate_limited">您每天最多只能向 40 位不同的收件人發送悄悄話。在每日限制內，您每秒最多可發送 3 則悄悄話，每分鐘最多可發送 100 則悄悄話。</string>
     <string name="cmd_error_broadcaster_required">由於 Twitch 限制，此指令只能由實況主使用。請改用 Twitch 網站。</string>
     <string name="cmd_error_already_modded">%1$s 已經是此頻道的管理員。</string>
@@ -1038,8 +960,6 @@
     <string name="cmd_error_shoutout_self">實況主不能向自己發送推薦。</string>
     <string name="cmd_error_shoutout_not_streaming">實況主目前未直播或觀眾人數不足。</string>
     <string name="cmd_error_out_of_range">時間超出有效範圍：%1$s。</string>
-    <string name="cmd_error_message_already_processed">該訊息已被處理。</string>
-    <string name="cmd_error_message_not_found">找不到目標訊息。</string>
     <string name="cmd_error_message_too_large">您的訊息太長了。</string>
     <string name="cmd_error_chat_rate_limited">您被限速了。請稍後再試。</string>
     <string name="cmd_error_target_default">目標使用者</string>

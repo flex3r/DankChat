@@ -1,7 +1,6 @@
 package com.flxrs.dankchat.ui.chat.history
 
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.placeCursorAtEnd
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.ViewModel
@@ -31,7 +30,6 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -51,7 +49,6 @@ import kotlinx.coroutines.flow.take
 import org.koin.core.annotation.InjectedParam
 import org.koin.core.annotation.KoinViewModel
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @KoinViewModel
 class MessageHistoryViewModel(
     @InjectedParam initialChannel: HistoryChannel,
@@ -92,11 +89,6 @@ class MessageHistoryViewModel(
                 sortedChannels.forEach { add(HistoryChannel.Channel(it)) }
             }.toImmutableList()
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), persistentListOf(HistoryChannel.Global))
-
-    val isGlobal: StateFlow<Boolean> =
-        _selectedChannel
-            .map { it is HistoryChannel.Global }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), initialChannel is HistoryChannel.Global)
 
     fun selectChannel(channel: HistoryChannel) {
         _selectedChannel.value = channel
@@ -207,13 +199,6 @@ class MessageHistoryViewModel(
         ) { query, userSet, badges ->
             SearchFilterSuggestions.filter(query, users = userSet, badgeNames = badges).toImmutableList()
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), persistentListOf())
-
-    fun insertText(text: String) {
-        searchFieldState.edit {
-            append(text)
-            placeCursorAtEnd()
-        }
-    }
 
     fun applySuggestion(suggestion: Suggestion) {
         val currentText = searchFieldState.text.toString()

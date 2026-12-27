@@ -22,7 +22,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -58,7 +57,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuickActionsMenu(
     surfaceColor: Color,
@@ -217,7 +215,6 @@ fun QuickActionsMenu(
 /**
  * Tour tooltip positioned to the start of its anchor, with a right-pointing caret on the end side.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EndCaretTourTooltip(
     text: String,

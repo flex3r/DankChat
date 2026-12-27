@@ -45,7 +45,6 @@ fun MessageOptionsSheetContainer(
                 channel = params.channel?.value,
                 canModerate = optionsState.canModerate,
                 canReply = optionsState.replyAction != null,
-                canCopy = params.canCopy,
                 canJump = params.canJump,
                 hasReplyThread = optionsState.hasReplyThread,
                 urls = optionsState.urls,

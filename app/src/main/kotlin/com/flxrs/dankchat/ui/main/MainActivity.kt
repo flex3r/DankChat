@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
@@ -64,8 +63,6 @@ import com.flxrs.dankchat.preferences.stream.StreamsSettingsScreen
 import com.flxrs.dankchat.preferences.tools.ToolsSettingsScreen
 import com.flxrs.dankchat.preferences.tools.tts.TTSUserIgnoreListScreen
 import com.flxrs.dankchat.preferences.tools.upload.ImageUploaderScreen
-import com.flxrs.dankchat.ui.changelog.ChangelogScreen
-import com.flxrs.dankchat.ui.changelog.DankChatVersion
 import com.flxrs.dankchat.ui.crash.CrashViewerSheet
 import com.flxrs.dankchat.ui.log.LogViewerSheet
 import com.flxrs.dankchat.ui.login.LoginScreen
@@ -76,7 +73,6 @@ import com.flxrs.dankchat.utils.extensions.hasPermission
 import com.flxrs.dankchat.utils.extensions.isAtLeastTiramisu
 import com.flxrs.dankchat.utils.extensions.isInSupportedPictureInPictureMode
 import com.flxrs.dankchat.utils.extensions.keepScreenOn
-import com.flxrs.dankchat.utils.extensions.parcelable
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -117,12 +113,9 @@ class MainActivity : ComponentActivity() {
         }
 
     private val twitchServiceConnection = TwitchServiceConnection()
-    private var notificationService: NotificationService? = null
     private var isBound = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
-
         val theme = appearanceSettingsDataStore.current().theme
         val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val isDark = when (theme) {
@@ -272,7 +265,6 @@ class MainActivity : ComponentActivity() {
                         ) {
                             OverviewSettingsScreen(
                                 isLoggedIn = isLoggedIn,
-                                hasChangelog = DankChatVersion.HAS_CHANGELOG,
                                 onBack = { navController.popBackStackIfResumed() },
                                 onLogout = {
                                     lifecycleScope.launch {
@@ -290,7 +282,6 @@ class MainActivity : ComponentActivity() {
                                         SettingsNavigation.Tools -> navController.navigateIfResumed(ToolsSettings)
                                         SettingsNavigation.Developer -> navController.navigateIfResumed(DeveloperSettings)
                                         SettingsNavigation.DankChatAccount -> navController.navigateIfResumed(DankChatAccountSettings)
-                                        SettingsNavigation.Changelog -> navController.navigateIfResumed(ChangelogSettings)
                                         SettingsNavigation.About -> navController.navigateIfResumed(AboutSettings)
                                     }
                                 },
@@ -466,16 +457,6 @@ class MainActivity : ComponentActivity() {
                                 onDismiss = { navController.popBackStackIfResumed() },
                             )
                         }
-                        composable<ChangelogSettings>(
-                            enterTransition = MainNavTransitions.Slide.enter,
-                            exitTransition = MainNavTransitions.Slide.exit,
-                            popEnterTransition = MainNavTransitions.Slide.popEnter,
-                            popExitTransition = MainNavTransitions.Slide.popExit,
-                        ) {
-                            ChangelogScreen(
-                                onBack = { navController.popBackStackIfResumed() },
-                            )
-                        }
                         composable<AboutSettings>(
                             enterTransition = MainNavTransitions.Slide.enter,
                             exitTransition = MainNavTransitions.Slide.exit,
@@ -550,7 +531,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun Intent.userNameExtra(key: String): UserName? = parcelable<UserName>(key) ?: getStringExtra(key)?.toUserName()
+    private fun Intent.userNameExtra(key: String): UserName? = getStringExtra(key)?.toUserName()
 
     private fun handleShutDown() {
         stopService(Intent(this, NotificationService::class.java))
@@ -583,13 +564,10 @@ class MainActivity : ComponentActivity() {
             className: ComponentName,
             service: IBinder,
         ) {
-            val binder = service as NotificationService.LocalBinder
-            notificationService = binder.service
             isBound = true
         }
 
         override fun onServiceDisconnected(className: ComponentName?) {
-            notificationService = null
             isBound = false
         }
     }

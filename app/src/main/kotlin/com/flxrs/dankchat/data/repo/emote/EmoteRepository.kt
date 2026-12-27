@@ -802,9 +802,6 @@ class EmoteRepository(
                                     animatedUrl =
                                         tier.images.dark.animated["2"] ?: tier.images.dark.animated["1"]
                                             .orEmpty(),
-                                    staticUrl =
-                                        tier.images.dark.static["2"] ?: tier.images.dark.static["1"]
-                                            .orEmpty(),
                                 )
                             },
                 )

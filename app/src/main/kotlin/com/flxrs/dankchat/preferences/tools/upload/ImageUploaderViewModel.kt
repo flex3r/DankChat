@@ -5,8 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.flxrs.dankchat.data.api.upload.UploadHostChecker
 import com.flxrs.dankchat.preferences.tools.ImageUploaderConfig
 import com.flxrs.dankchat.preferences.tools.ToolsSettingsDataStore
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.WhileSubscribed
@@ -20,7 +18,6 @@ import org.koin.core.annotation.KoinViewModel
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 @KoinViewModel
 class ImageUploaderViewModel(
     private val toolsSettingsDataStore: ToolsSettingsDataStore,

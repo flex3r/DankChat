@@ -3,14 +3,12 @@ package com.flxrs.dankchat.domain
 import com.flxrs.dankchat.di.DispatchersProvider
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class BackgroundDataLoaderTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchersProvider =

@@ -10,8 +10,6 @@ data class GenericEmote(
     val isOverlayEmote: Boolean = false,
     // First frame of an animated emote, a small file the emote menu shows while the animation loads
     val stillUrl: String? = null,
-) : Comparable<GenericEmote> {
+) {
     override fun toString(): String = code
-
-    override fun compareTo(other: GenericEmote): Int = code.compareTo(other.code)
 }

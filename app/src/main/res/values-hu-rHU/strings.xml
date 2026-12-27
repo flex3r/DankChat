@@ -7,14 +7,11 @@
     <string name="reload_emotes">Hangulatjelek újratöltése</string>
     <string name="reconnect">Újracsatlakoztatás</string>
     <string name="clear_chat">Chat törlése</string>
-    <string name="add_dialog_title">Csatorna hozzáadása</string>
     <string name="edit_dialog_title">Csatorna átnevezése</string>
     <string name="dialog_ok">OK</string>
     <string name="save">Mentés</string>
     <string name="dialog_cancel">Mégse</string>
     <string name="dialog_dismiss">Elutasítás</string>
-    <string name="error_dialog_copy">Másolás</string>
-    <string name="error_dialog_title">Elkapott kivétel: %1$s</string>
     <string name="add_channel">Csatorna hozzáadása</string>
     <string name="add_channels">Csatornák hozzáadása</string>
     <string name="manage_channels">Csatornák kezelése</string>
@@ -23,15 +20,12 @@
     <string name="channel">Csatorna</string>
     <string name="open_channel">Csatorna megnyitása</string>
     <string name="remove_channel">Csatorna eltávolítása</string>
-    <string name="channel_blocked_message">Csatorna letiltva</string>
     <string name="no_channels_added">Nincsenek csatornák hozzáadva</string>
     <string name="no_channels_added_body">Adj hozzá egy csatornát a csevegéshez</string>
     <string name="enable_channel_notifications">Háttérértesítések bekapcsolása: %1$s</string>
     <string name="disable_channel_notifications">Háttérértesítések kikapcsolása: %1$s</string>
     <string name="channel_background_notifications">Háttérértesítések</string>
-    <string name="confirm_logout_title">Kijelentkezés megerősítése</string>
     <string name="confirm_logout_message">Biztos ki akarsz jelentkezni?</string>
-    <string name="confirm_logout_question">Kijelentkezés?</string>
     <string name="confirm_logout_positive_button">Kijelentkezés</string>
     <string name="upload_media">Média feltöltése</string>
     <string name="take_picture">Kép készítése</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Üzenet másolva</string>
     <string name="snackbar_message_id_copied">Üzenet id másolva</string>
     <string name="snackbar_link_copied">Link másolva</string>
-    <string name="snackbar_error_copied">Hibainformáció másolva</string>
     <string name="notification_stop">Leállítás</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">A DankChat a háttérben fut</string>
     <string name="emote_menu_hint">A hangulatjel menü megnyitása</string>
     <string name="no_recent_emotes">Nincsenek legutóbbi emoték</string>
-    <string name="login_title">Bejelentkezés a Twitch.tv-be</string>
     <string name="hint_connected">Csevegés elkezdése</string>
     <string name="hint_disconnected">Lecsatlakozva</string>
     <string name="hint_not_logged_int">Nincs bejelentkezve</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Vágólapra másolva</string>
     <string name="share_upload_copy">URL másolása</string>
     <string name="snackbar_retry">Újrapróbálkozás</string>
-    <string name="snackbar_data_reloaded">Hangulatjelek újratöltve</string>
     <string name="snackbar_data_load_failed_cause">Az adatbetöltés sikertelen: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Az adatbetöltés több hibával is sikertelen:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">DankChat jelvények</string>
@@ -128,7 +119,6 @@
     <string name="system_message_history_unavailable">Üzenetelőzmény szolgáltatás nem elérhető</string>
     <string name="system_message_history_recovering">Az üzenet előzmény szolgáltatás újraépül, így kihagyások lehetnek az előzményekben.</string>
     <string name="system_message_history_ignored">Az üzenet előzmények nem érhetőek el mert ez a csatorna ki lett zárva a szolgáltatásból.</string>
-    <string name="system_message_no_history">Nem lát üzenetelőzményeket, mert kilépett a legutóbbi üzenetek integrációból.</string>
     <string name="system_message_ffz_emotes_failed">Nem sikerült betölteni a FFZ hangulatjeleket (hiba %1$s)</string>
     <string name="system_message_bttv_emotes_failed">Nem sikerült betölteni a BTTV hangulatjeleket (hiba %1$s)</string>
     <string name="system_message_7tv_emotes_failed">Nem sikerült betölteni a 7TV hangulatjeleket (hiba %1$s)</string>
@@ -252,15 +242,10 @@
         <item quantity="one">\u0020(%1$d alkalommal)</item>
         <item quantity="other">\u0020(%1$d alkalommal)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Üzenet törölve &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Érvénytelen regex</string>
     <string name="multi_entry_add_entry">Bejegyzés hozzáadása</string>
     <string name="login_expired">Bejelentkezés lejárt! Próbálj meg újra bejelentkezni.</string>
-    <string name="message_history_disclaimer_title">Üzenet előzmények felelősségkizárása</string>
-    <string name="message_history_disclaimer_message">A DankChat betölti az üzenet előzményeket egy harmadik féltől származó szolgáltatásból induláskor.\nAz üzenetek megszerzésére, a DankChat elküldi a csatorna neveit amik meg vannak nyitva a szolgáltatóhoz.\nA szolgáltatás ideiglenesen eltárolja az üzeneteket a csatornákhoz amiket te (és mások) látogatnak hogy biztosítsa a szolgáltatást.\n\n- Hogy ezt a funkciót ne használja, kattintson a beleegyezés visszavonására lent vagy kapcsolja ki az üzenet előzmények betöltését a beállításokban később.\n- Többet megtudhat a szolgáltatásról és kikapcsolhatja az üzenet előzményeket a saját csatornáján ha megtekinti a https://recent-messages.robotty.de/ oldalt</string>
-    <string name="dialog_optin">Beleegyezés</string>
-    <string name="dialog_optout">Beleegyezés visszavonása</string>
     <string name="more">Több</string>
     <string name="mentions_title">Említések / Suttogóüzenetek</string>
     <string name="replies_title">Válasz gondolatmenet</string>
@@ -268,15 +253,9 @@
     <string name="notification_whisper_mention">%1$s küldött neked egy suttogóüzenetet</string>
     <string name="notification_whisper_conversation_title">Suttogóüzenet tőle: @%1$s</string>
     <string name="mentions">Említések</string>
-    <string name="confirm_channel_removal_title">Csatorna eltávolításának megerősítése</string>
-    <string name="confirm_channel_removal_message">Biztos, hogy el akarod távolítani ezt a csatornát?</string>
     <string name="confirm_channel_removal_message_named">Biztos, hogy el akarod távolítani a \"%1$s\" csatornát?</string>
-    <string name="confirm_channel_removal_question">Eltávolítod ezt a csatornát?</string>
-    <string name="confirm_channel_removal_question_named">Eltávolítod a(z) \"%1$s\" csatornát?</string>
     <string name="confirm_channel_removal_positive_button">Eltávolítás</string>
-    <string name="confirm_channel_block_title">Csatorna tiltásának megerősítése</string>
     <string name="confirm_channel_block_message_named">Biztosan le akarja tiltani a(z) \"%1$s\" csatornát?</string>
-    <string name="confirm_channel_block_question_named">Letiltod a(z) \"%1$s\" csatornát?</string>
     <string name="user_popup_block">Letiltás</string>
     <string name="user_popup_unblock">Feloldás</string>
     <string name="user_popup_mention">Felhasználó megemlítése</string>
@@ -285,9 +264,6 @@
     <string name="user_popup_created">Létrehozva: %1$s</string>
     <string name="user_popup_following_since">%1$s óta követi</string>
     <string name="user_popup_not_following">Nem követi</string>
-    <string name="user_popup_avatar_description">Profil avatár kép</string>
-    <string name="user_popup_error">Felhasználói adatok betöltése sikertelen: %1$s</string>
-    <string name="confirm_user_block_title">Letiltás megerősítése</string>
     <string name="confirm_user_block_message">Biztosan tiltja ezt a felhasználót?</string>
     <string name="confirm_user_block_positive_button">Letiltás</string>
     <string name="restart_required">Újraindítás szükséges a módosítások alkalmazásához</string>
@@ -385,26 +361,14 @@
     <string name="user_popup_delete">Üzenet törlése</string>
     <string name="user_popup_ban">Kitiltás</string>
     <string name="user_popup_unban">Kitiltás feloldása</string>
-    <string name="change_roomstate">Chat módok</string>
-    <string name="confirm_user_ban_title">Kitiltás megerősítése</string>
     <string name="confirm_user_ban_message">Biztosan kitiltja ezt a felhasználót?</string>
-    <string name="confirm_user_ban_question">Kitiltod ezt a felhasználót?</string>
     <string name="confirm_user_ban_positive_button">Kitiltás</string>
     <string name="confirm_user_timeout_title">Ideiglenes kitiltás megerősítése</string>
     <string name="confirm_user_timeout_positive_button">Ideiglenes kitiltás</string>
-    <string name="confirm_user_delete_title">Üzenet törlésének megerősítése</string>
     <string name="confirm_user_delete_message">Biztosan törölni akarja ezt az üzenetet?</string>
-    <string name="confirm_user_delete_question">Törlöd ezt az üzenetet?</string>
     <string name="confirm_user_delete_positive_button">Törlés</string>
     <string name="confirm_pin_title">Kitűzés időtartama</string>
     <string name="confirm_pin_positive_button">Kitűzés</string>
-    <string name="confirm_clear_chat_question">Chat törlése?</string>
-    <string name="confirm_user_roomstate_title">Chat módok frissítése</string>
-    <string name="roomstate_emote">Csak hangulatjeles chat</string>
-    <string name="roomstate_subs">Chat kizárólag előfizetők részére</string>
-    <string name="roomstate_slow">Lassú mód</string>
-    <string name="roomstate_r9k">R9K mód</string>
-    <string name="roomstate_follow">Kizárólag követőknek szóló chat</string>
     <string name="seconds">Másodperc</string>
     <string name="minutes">Perc</string>
     <string name="add_command">Parancs hozzáadása</string>
@@ -435,10 +399,6 @@
     <string name="custom_login_error_fallback">Hiba: %1$s</string>
     <string name="custom_login_error_empty_token">A token nem lehet üres</string>
     <string name="custom_login_error_invalid_token">A token érvénytelen</string>
-    <string name="badge_tooltip_moderator">Moderátor</string>
-    <string name="badge_tooltip_lead_moderator">Vezető moderátor</string>
-    <string name="badge_tooltip_predictions">Előrejelzett \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">Szint %1$s</string>
     <string name="preference_timestamp_title">Időbélyegek mutatása</string>
     <string name="preference_mention_format_title">Említés formátuma</string>
     <string name="preference_roomstate_title">Mutassa a chat módok információit</string>
@@ -455,7 +415,6 @@
     <string name="preference_notification_summary">Értesítéseket hoz létre amikor meg van említve amíg az alkalmazás a háttérben fut</string>
     <string name="preference_notification_header">Értesítések</string>
     <string name="preference_chat_header">Chat</string>
-    <string name="preference_general_header">Általános</string>
     <string name="preference_suggestions_header">Javaslatok</string>
     <string name="preference_messages_header">Üzenetek</string>
     <string name="preference_message_tap_action_title">Üzenetre koppintás művelete</string>
@@ -470,8 +429,6 @@
     <string name="preference_about_header">Névjegy</string>
     <string name="preference_appearance_header">Kinézet</string>
     <string name="preference_about_summary">DankChat %1$s készítette @flex3rs és a hozzájárulók</string>
-    <string name="preference_show_input_title">Bemenet mutatása</string>
-    <string name="preference_show_input_summary">Megjeleníti a bemeneti területet az üzenetek küldésére</string>
     <string name="preference_follow_system_title">Rendszer alapértelmezett követése</string>
     <string name="preference_true_dark_theme_title">AMOLED sötét mód</string>
     <string name="preference_true_dark_theme_summary">Tiszta fekete háttér OLED kijelzőkhöz</string>
@@ -570,7 +527,6 @@
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Kockás vonalak</string>
     <string name="preference_checkered_lines_summary">Minden vonal szétválasztása különböző háttér fényerősséggel</string>
-    <string name="preference_supibot_suggestions_title">Supibot parancs javaslatok</string>
     <string name="preference_scrollback_length_title">Üzenetek visszagörgetési hossza</string>
     <string name="preference_show_username_title">Felhasználónevek megjelenítése</string>
     <string name="preference_visible_badges_title">Látható jelvények</string>
@@ -585,8 +541,6 @@
     <string name="dankchat_badge_save_failed">Nem sikerült menteni a jelvényválasztásodat</string>
     <string name="dankchat_account_manage_title">Fiók kezelése a dank.chat oldalon</string>
     <string name="dankchat_account_manage_summary">Töltsd le az adataidat, vagy töröld a fiókodat</string>
-    <string name="preference_prefer_emote_suggestions_title">Hangulatjel javaslatok előnyben részesítése</string>
-    <string name="preference_prefer_emote_suggestions_summary">Hangulatjel javaslatok előnyben részesítése felhasználók felett</string>
     <string name="preference_user_long_click_title">Felhasználó hosszú kattintás viselkedése</string>
     <string name="preference_user_long_click_summary_on">Rendes kattintás felugró ablakot nyit meg, hosszú kattintás megemlít</string>
     <string name="preference_user_long_click_summary_off">Rendes kattintás megemlít, hosszú kattintás felugró ablakot nyit meg</string>
@@ -600,8 +554,6 @@
     <string name="preference_tts_force_english_summary">A TTS hang kényszerítése angolra a rendszer alapértelmezett helyett</string>
     <string name="preference_visible_emotes_title">Látható harmadik féltől származó hangulatjelek</string>
     <string name="preference_about_tos">Twitch szolgáltatási feltételei &amp; felhasználói szabályzata:</string>
-    <string name="preference_show_chip_actions_title">Chip akciók megjelenítése</string>
-    <string name="preference_show_chip_actions_summary">Megjeleníti a teljes képernyő, a streamek és a csevegési módok beállításához szükséges chipeket</string>
     <string name="preference_show_character_counter_title">Karakterszámláló megjelenítése</string>
     <string name="preference_show_character_counter_summary">Megjeleníti a kódpontok számát a beviteli mezőben</string>
     <string name="preference_show_send_wait_timer_title">Lassú mód és ideiglenes kitiltás visszaszámlálásának megjelenítése</string>
@@ -647,8 +599,6 @@
     <string name="preference_rm_host_title">Egyéni legutóbbi üzenetek hoszt</string>
     <string name="preference_developer_category_general">Általános</string>
     <string name="preference_developer_category_auth">Hitelesítés</string>
-    <string name="preference_eventsub_title">Twitch EventSub engedélyezése</string>
-    <string name="preference_eventsub_summary">EventSub használata valós idejű eseményekhez az elavult PubSub helyett</string>
     <string name="preference_eventsub_debug_title">EventSub hibakeresési kimenet engedélyezése</string>
     <string name="preference_eventsub_debug_summary">EventSubhoz kapcsolódó hibakeresési adatokat jelenít meg rendszerüzenetként</string>
     <string name="preference_revoke_token_title">Token visszavonása és újraindítás</string>
@@ -671,12 +621,9 @@
     <string name="preference_stream_extensions_summary">Megjeleníti a bővítményeket az élő adás lejátszója felett</string>
     <string name="preference_keep_stream_while_typing_title">Élő adás megtartása gépelés közben</string>
     <string name="preference_keep_stream_while_typing_summary">Álló módban is megjeleníti az élő adást, ha a billentyűzet vagy a hangulatjel menü kevés helyet hagy a chatnek</string>
-    <string name="preference_show_changelogs">Változtatások mutatása a frissítés után</string>
-    <string name="preference_whats_new_header">Újdonságok</string>
     <string name="preference_custom_login_title">Egyéni bejelentkezés</string>
     <string name="preference_bypass_command_handling_title">Twitch parancsfeldolgozás megkerülése</string>
     <string name="preference_bypass_command_handling_summary">Letiltja a Twitch parancsok elfogását és a chatbe küldi helyette</string>
-    <string name="preference_chat_send_protocol_category">Chat küldési protokoll</string>
     <string name="preference_helix_sending_title">Helix API használata küldéshez</string>
     <string name="preference_helix_sending_summary">Chat üzenetek küldése Twitch Helix API-n keresztül IRC helyett</string>
     <string name="preference_7tv_live_updates_title">7TV élő hangulatjel frissítések</string>
@@ -701,10 +648,8 @@
     <string name="preference_battery_pause_7tv_title">Élő hangulatjel frissítések szüneteltetése</string>
     <string name="preference_battery_pause_7tv_summary">A háttérben lecsatlakozik a 7TV élő hangulatjel frissítésekről</string>
     <string name="battery_saver_channel_paused">A chat szüneteltetve az akkumulátor kímélése érdekében</string>
-    <string name="reset_media_uploader_dialog_title">A média feltöltő alaphelyzetbe állítása</string>
     <string name="reset_media_uploader_dialog_message">Biztosan alaphelyzetbe állítja a média feltöltő beállításait?</string>
     <string name="reset_media_uploader_dialog_positive">Visszaállítás</string>
-    <string name="clear_recent_uploads_dialog_title">Legutóbbi feltöltések törlése</string>
     <string name="clear_recent_uploads_dialog_message">Biztosan törölni akarja a feltöltési előzményeket? A feltöltött fájlok nem lesznek törölve.</string>
     <string name="clear">Törlés</string>
     <string name="pattern">Minta</string>
@@ -759,7 +704,6 @@
     <string name="user_display_custom_alias_enable">Saját álnév</string>
     <string name="pick_custom_user_color_title">Egyéni felhasználói szín kiválasztása</string>
     <string name="custom_user_display_summary">Egyéni név és szín hozzáadása a felhasználóknak</string>
-    <string name="reply_to">Válaszol neki</string>
     <string name="message_copy">Üzenet másolása</string>
     <string name="message_copy_full">Teljes üzenet másolása</string>
     <string name="message_reply">Válasz az üzenetre</string>
@@ -798,7 +742,6 @@
     <string name="crash_report_send">Jelentés chaten</string>
     <string name="crash_report_send_description">Csatlakozik a #flex3rs csatornához és előkészíti az összeomlás összefoglalóját küldésre</string>
     <string name="crash_report_email">Jelentés e-mailben</string>
-    <string name="crash_report_email_description">Részletes összeomlási jelentés küldése e-mailben</string>
     <string name="crash_email_confirm_title">Összeomlási jelentés küldése e-mailben</string>
     <string name="crash_email_confirm_message">A következő adatok lesznek a jelentésben:</string>
     <string name="crash_email_confirm_stacktrace">Veremnyom</string>
@@ -807,7 +750,6 @@
     <string name="preference_crash_viewer_summary">Legutóbbi összeomlási jelentések megtekintése</string>
     <string name="preference_crash_viewer_empty">Nem található összeomlási jelentés</string>
     <string name="crash_viewer_title">Összeomlási jelentés</string>
-    <string name="crash_viewer_share">Összeomlási jelentés megosztása</string>
     <string name="crash_viewer_delete">Törlés</string>
     <string name="crash_viewer_clear_all">Összes törlése</string>
     <string name="crash_viewer_delete_confirm">Törli ezt az összeomlási jelentést?</string>
@@ -826,8 +768,6 @@
     <string name="whisper_new_dialog_title">Suttogás küldése</string>
     <string name="whisper_new_dialog_hint">Felhasználónév</string>
     <string name="whisper_new_dialog_start">Küldés</string>
-    <string name="reply_thread_not_found">Gondolatmenet nem található</string>
-    <string name="message_not_found">Üzenet nem található</string>
     <string name="emote_sheet_use">Hangulatjel használata</string>
     <string name="emote_sheet_copy">Másolás</string>
     <string name="emote_sheet_open_link">Hangulatjel link megnyitása</string>
@@ -844,12 +784,6 @@
     <string name="emote_sheet_alias_of">A %1$s álneve</string>
     <string name="emote_sheet_created_by">Létrehozta %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Zéró szélességű)</string>
-    <string name="emote_copied">Hangulatjel másolva</string>
-    <string name="changelog_sheet_title">A DankChat frissítve lett!</string>
-    <string name="changelog_sheet_subtitle">Újdonságok a v%1$s verzióban:</string>
-    <string name="confirm_login_cancel_title">A bejelentkezés megszakításának megerősítése</string>
-    <string name="confirm_login_cancel_message">Biztosan megszakítja a bejelentkezési folyamatot?</string>
-    <string name="confirm_login_cancel_positive_button">Bejelentkezés megszakítása</string>
     <string name="login_menu_zoom_out">Kicsinyítés</string>
     <string name="login_menu_zoom_in">Nagyítás</string>
     <string name="back">Vissza</string>
@@ -857,10 +791,6 @@
     <plurals name="viewers_and_uptime">
         <item quantity="one">Élő %1$d nézővel %2$s ideje</item>
         <item quantity="other">Élő %1$d nézővel %2$s ideje</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d hónap</item>
-        <item quantity="other">%d hónap</item>
     </plurals>
     <string name="open_source_licenses">Nyílt forráskódú licencek</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -875,7 +805,6 @@
     <string name="stream_info_uptime">Adásidő</string>
     <string name="preference_streaminfo_category_title">Stream kategória mutatása</string>
     <string name="preference_streaminfo_category_summary">Stream kategória megjelenítése</string>
-    <string name="toggle_input">Beviteli mező kapcsolása</string>
     <string name="badge_broadcaster">Közvetítő</string>
     <string name="badge_admin">Admin</string>
     <string name="badge_staff">Személyzet</string>
@@ -890,8 +819,6 @@
     <string name="choose_highlight_color">Szín kiválasztása</string>
     <string name="color_picker_brightness">Fényerő</string>
     <string name="color_picker_opacity">Átlátszatlanság</string>
-    <string name="toggle_app_bar">Alkalmazássáv kapcsolása</string>
-    <string name="error_with_message">Hiba: %s</string>
     <string name="something_went_wrong">Valami hiba történt</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1028,7 +955,6 @@
     <string name="cmd_error_whisper_self">Nem suttoghatsz saját magadnak.</string>
     <string name="cmd_error_no_verified_phone">A Twitch korlátozásai miatt suttogások küldéséhez hitelesített telefonszámra van szükség. Telefonszámot a Twitch beállításokban adhatsz hozzá. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">A címzett nem fogad suttogásokat idegenektől vagy közvetlenül tőled.</string>
-    <string name="cmd_error_rate_limited">A Twitch korlátozza a sebességedet. Próbáld újra néhány másodperc múlva.</string>
     <string name="cmd_error_whisper_rate_limited">Naponta legfeljebb 40 egyedi címzettnek suttoghatsz. A napi limiten belül másodpercenként legfeljebb 3, percenként legfeljebb 100 suttogást küldhetsz.</string>
     <string name="cmd_error_broadcaster_required">A Twitch korlátozásai miatt ezt a parancsot csak a műsorvezető használhatja. Kérjük, használd helyette a Twitch weboldalt.</string>
     <string name="cmd_error_already_modded">%1$s már moderátora ennek a csatornának.</string>
@@ -1048,8 +974,6 @@
     <string name="cmd_error_shoutout_self">A műsorvezető nem adhat shoutoutot saját magának.</string>
     <string name="cmd_error_shoutout_not_streaming">A műsorvezető nem közvetít élőben, vagy nincs egy vagy több nézője.</string>
     <string name="cmd_error_out_of_range">Az időtartam az érvényes tartományon kívül esik: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Az üzenet már feldolgozásra került.</string>
-    <string name="cmd_error_message_not_found">A célüzenet nem található.</string>
     <string name="cmd_error_message_too_large">Az üzeneted túl hosszú volt.</string>
     <string name="cmd_error_chat_rate_limited">Sebességkorlát alatt állsz. Próbáld újra egy pillanat múlva.</string>
     <string name="cmd_error_target_default">A célfelhasználó</string>

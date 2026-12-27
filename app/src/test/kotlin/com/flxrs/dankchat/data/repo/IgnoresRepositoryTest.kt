@@ -16,7 +16,6 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -28,7 +27,6 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class IgnoresRepositoryTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchersProvider =
@@ -365,8 +363,6 @@ private class FakeMessageIgnoreDao : MessageIgnoreDao {
     fun seed(vararg entities: MessageIgnoreEntity) {
         ignores += entities
     }
-
-    override suspend fun getMessageIgnore(id: Long): MessageIgnoreEntity = ignores.first { it.id == id }
 
     override suspend fun getMessageIgnores(): List<MessageIgnoreEntity> = ignores.toList()
 

@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -69,13 +68,11 @@ private enum class MessageOptionsSubView {
     Warn,
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MessageOptionsDialog(
     channel: String?,
     canModerate: Boolean,
     canReply: Boolean,
-    canCopy: Boolean,
     canJump: Boolean,
     hasReplyThread: Boolean,
     urls: ImmutableList<String>,
@@ -111,7 +108,6 @@ fun MessageOptionsDialog(
                     MessageOptionsMainView(
                         canReply = canReply,
                         canJump = canJump,
-                        canCopy = canCopy,
                         canModerate = canModerate,
                         hasReplyThread = hasReplyThread,
                         channel = channel,
@@ -222,7 +218,6 @@ fun MessageOptionsDialog(
 private fun MessageOptionsMainView(
     canReply: Boolean,
     canJump: Boolean,
-    canCopy: Boolean,
     canModerate: Boolean,
     hasReplyThread: Boolean,
     channel: String?,
@@ -265,42 +260,40 @@ private fun MessageOptionsMainView(
         if (canJump && channel != null) {
             MessageOptionItem(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.message_jump_to), onJumpToMessage)
         }
-        if (canCopy) {
-            MessageOptionItem(Icons.Default.ContentCopy, stringResource(R.string.message_copy), onCopy)
-            ListItem(
-                leadingContent = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
-                trailingContent = {
-                    Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = null,
-                        modifier = Modifier.rotate(arrowRotation),
-                    )
-                },
-                modifier = Modifier.clickable { moreExpanded = !moreExpanded },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            ) {
-                Text(stringResource(R.string.message_more_actions))
-            }
-            AnimatedVisibility(
-                visible = moreExpanded,
-                enter = expandVertically(),
-                exit = shrinkVertically(),
-            ) {
-                Column {
-                    MessageOptionItem(Icons.Default.ContentCopy, stringResource(R.string.message_copy_full), onCopyFullMessage)
-                    MessageOptionItem(Icons.Default.ContentCopy, stringResource(R.string.message_copy_id), onCopyMessageId)
-                    for (url in urls) {
-                        ListItem(
-                            leadingContent = { Icon(Icons.Default.Link, contentDescription = null) },
-                            modifier = Modifier.clickable { onCopyUrl(url) },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.message_copy_link, url),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+        MessageOptionItem(Icons.Default.ContentCopy, stringResource(R.string.message_copy), onCopy)
+        ListItem(
+            leadingContent = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+            trailingContent = {
+                Icon(
+                    imageVector = Icons.Default.KeyboardArrowDown,
+                    contentDescription = null,
+                    modifier = Modifier.rotate(arrowRotation),
+                )
+            },
+            modifier = Modifier.clickable { moreExpanded = !moreExpanded },
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        ) {
+            Text(stringResource(R.string.message_more_actions))
+        }
+        AnimatedVisibility(
+            visible = moreExpanded,
+            enter = expandVertically(),
+            exit = shrinkVertically(),
+        ) {
+            Column {
+                MessageOptionItem(Icons.Default.ContentCopy, stringResource(R.string.message_copy_full), onCopyFullMessage)
+                MessageOptionItem(Icons.Default.ContentCopy, stringResource(R.string.message_copy_id), onCopyMessageId)
+                for (url in urls) {
+                    ListItem(
+                        leadingContent = { Icon(Icons.Default.Link, contentDescription = null) },
+                        modifier = Modifier.clickable { onCopyUrl(url) },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.message_copy_link, url),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -319,7 +312,6 @@ private fun MessageOptionsMainView(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AutomodMessageOptionsDialog(
     canModerate: Boolean,

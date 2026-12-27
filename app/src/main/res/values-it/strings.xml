@@ -7,14 +7,11 @@
     <string name="reload_emotes">Ricarica emote</string>
     <string name="reconnect">Riconnettiti</string>
     <string name="clear_chat">Svuota la chat</string>
-    <string name="add_dialog_title">Aggiungi canale</string>
     <string name="edit_dialog_title">Rinomina canale</string>
     <string name="dialog_ok">OK</string>
     <string name="save">Salva</string>
     <string name="dialog_cancel">Annulla</string>
     <string name="dialog_dismiss">Scarta</string>
-    <string name="error_dialog_copy">Copia</string>
-    <string name="error_dialog_title">Eccezione rilevata: %1$s</string>
     <string name="add_channel">Aggiungi canale</string>
     <string name="add_channels">Aggiungi canali</string>
     <string name="manage_channels">Gestisci canali</string>
@@ -23,15 +20,12 @@
     <string name="channel">Canale</string>
     <string name="open_channel">Apri il canale</string>
     <string name="remove_channel">Rimuovi canale</string>
-    <string name="channel_blocked_message">Canale bloccato</string>
     <string name="no_channels_added">Nessun canale aggiunto</string>
     <string name="no_channels_added_body">Aggiungi un canale per iniziare a chattare</string>
     <string name="enable_channel_notifications">Attiva le notifiche in background per %1$s</string>
     <string name="disable_channel_notifications">Disattiva le notifiche in background per %1$s</string>
     <string name="channel_background_notifications">Notifiche in background</string>
-    <string name="confirm_logout_title">Conferma la disconnessione</string>
     <string name="confirm_logout_message">Sei sicuro di volerti disconnettere?</string>
-    <string name="confirm_logout_question">Disconnettersi?</string>
     <string name="confirm_logout_positive_button">Disconnettiti</string>
     <string name="upload_media">Carica media</string>
     <string name="take_picture">Scatta una foto</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Messaggio copiato</string>
     <string name="snackbar_message_id_copied">Id messaggio copiato</string>
     <string name="snackbar_link_copied">Link copiato</string>
-    <string name="snackbar_error_copied">Informazioni sull\'errore copiate</string>
     <string name="notification_stop">Interrompi</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat in esecuzione in background </string>
     <string name="emote_menu_hint">Apri il menu delle emote</string>
     <string name="no_recent_emotes">Nessuna emote recente</string>
-    <string name="login_title">Accedi su Twitch.tv</string>
     <string name="hint_connected">Inizia a chattare</string>
     <string name="hint_disconnected">Disconnesso</string>
     <string name="hint_not_logged_int">Non connesso</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Copiato negli appunti</string>
     <string name="share_upload_copy">Copia URL</string>
     <string name="snackbar_retry">Riprova</string>
-    <string name="snackbar_data_reloaded">Emote ricaricate</string>
     <string name="snackbar_data_load_failed_cause">Caricamento dei dati fallito: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Caricamento dei dati fallito con diversi errori:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">Badge DankChat</string>
@@ -128,7 +119,6 @@
     <string name="system_message_history_unavailable">Servizio cronologia messaggi non disponibile</string>
     <string name="system_message_history_recovering">Recupero della cronologia dei messaggi, potrebbero esserci lacune nella cronologia dei messaggi.</string>
     <string name="system_message_history_ignored">Cronologia messaggi non disponibile perché questo canale è escluso dal servizio.</string>
-    <string name="system_message_no_history">Non puoi visualizzare alcun messaggio precedente, poiché hai rifiutato l\'integrazione dei messaggi recenti.</string>
     <string name="system_message_ffz_emotes_failed">Impossibile caricare le emote FFZ (Errore %1$s)</string>
     <string name="system_message_bttv_emotes_failed">Impossibile caricare le emote BTTV (Errore %1$s)</string>
     <string name="system_message_7tv_emotes_failed">Impossibile caricare le emote 7TV (Errore %1$s)</string>
@@ -252,15 +242,10 @@
         <item quantity="one">\u0020(%1$d volta)</item>
         <item quantity="other">\u0020(%1$d volte)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Messaggio eliminato &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Regex non valida</string>
     <string name="multi_entry_add_entry">Aggiungi una voce</string>
     <string name="login_expired">Sessione scaduta! Prova ad accedere nuovamente.</string>
-    <string name="message_history_disclaimer_title">Avvertenza cronologia dei messaggi</string>
-    <string name="message_history_disclaimer_message">DankChat carica i messaggi precedenti da un servizio di terze parti, all\'avvio.\nPer visualizzare i messaggi, DankChat invia i nomi dei canali aperti a tale servizio.\nIl servizio memorizza temporaneamente i messaggi per i canali che tu (e altri utenti) visiti, per fornire il servizio.\n\n- Per non utilizzare questa funzionalità, clicca Rifiuta di seguito o disabilita il caricamento della cronologia dei messaggi nelle impostazioni.\n- Puoi scoprire di più sul servizio e disabilitare lo storico dei messaggi per il tuo canale, visitando https://recent-messages.robotty.de/</string>
-    <string name="dialog_optin">Accetta</string>
-    <string name="dialog_optout">Rifiuta</string>
     <string name="more">Altro</string>
     <string name="mentions_title">Menzioni / MP</string>
     <string name="replies_title">Rispondi al Thread</string>
@@ -268,15 +253,9 @@
     <string name="notification_whisper_mention">%1$s ti ha inviato un messaggio privato (MP)</string>
     <string name="notification_whisper_conversation_title">Messaggio privato da @%1$s</string>
     <string name="mentions">Menzioni</string>
-    <string name="confirm_channel_removal_title">Conferma rimozione canale</string>
-    <string name="confirm_channel_removal_message">Sei sicuro di voler rimuovere questo canale?</string>
     <string name="confirm_channel_removal_message_named">Sei sicuro di voler rimuovere il canale \"%1$s\"?</string>
-    <string name="confirm_channel_removal_question">Rimuovere questo canale?</string>
-    <string name="confirm_channel_removal_question_named">Rimuovere il canale \"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">Rimuovi</string>
-    <string name="confirm_channel_block_title">Conferma blocco canale</string>
     <string name="confirm_channel_block_message_named">Sei sicuro di voler bloccare il canale \"%1$s\"?</string>
-    <string name="confirm_channel_block_question_named">Bloccare il canale \"%1$s\"?</string>
     <string name="user_popup_block">Blocca</string>
     <string name="user_popup_unblock">Sblocca</string>
     <string name="user_popup_mention">Menziona utente</string>
@@ -285,9 +264,6 @@
     <string name="user_popup_created">Creato il: %1$s</string>
     <string name="user_popup_following_since">Seguito dal %1$s</string>
     <string name="user_popup_not_following">Non seguito</string>
-    <string name="user_popup_avatar_description">Immagine avatar del profilo</string>
-    <string name="user_popup_error">Impossibile caricare i dati dell\'utente: %1$s</string>
-    <string name="confirm_user_block_title">Conferma</string>
     <string name="confirm_user_block_message">Sei sicuro di voler bloccare questo utente?</string>
     <string name="confirm_user_block_positive_button">Blocca</string>
     <string name="restart_required">Riavvio necessario per applicare le modifiche</string>
@@ -385,26 +361,14 @@
     <string name="user_popup_delete">Elimina messaggio</string>
     <string name="user_popup_ban">Ban</string>
     <string name="user_popup_unban">Unban</string>
-    <string name="change_roomstate">Modalità Chat</string>
-    <string name="confirm_user_ban_title">Conferma ban</string>
     <string name="confirm_user_ban_message">Sei sicuro di voler bannare questo utente?</string>
-    <string name="confirm_user_ban_question">Bannare questo utente?</string>
     <string name="confirm_user_ban_positive_button">Banna</string>
     <string name="confirm_user_timeout_title">Conferma timeout</string>
     <string name="confirm_user_timeout_positive_button">Timeout</string>
-    <string name="confirm_user_delete_title">Conferma eliminazione messaggio</string>
     <string name="confirm_user_delete_message">Sei sicuro di voler eliminare questo messaggio?</string>
-    <string name="confirm_user_delete_question">Eliminare questo messaggio?</string>
     <string name="confirm_user_delete_positive_button">Elimina</string>
     <string name="confirm_pin_title">Durata del fissaggio</string>
     <string name="confirm_pin_positive_button">Fissa</string>
-    <string name="confirm_clear_chat_question">Cancellare la chat?</string>
-    <string name="confirm_user_roomstate_title">Aggiorna modalità di chat</string>
-    <string name="roomstate_emote">Solo emote</string>
-    <string name="roomstate_subs">Solo iscritti</string>
-    <string name="roomstate_slow">Modalità lenta</string>
-    <string name="roomstate_r9k">Modalità R9K</string>
-    <string name="roomstate_follow">Modalità seguaci</string>
     <string name="seconds">Secondi</string>
     <string name="minutes">Minuti</string>
     <string name="add_command">Aggiungi un comando</string>
@@ -435,10 +399,6 @@
     <string name="custom_login_error_fallback">Errore: %1$s</string>
     <string name="custom_login_error_empty_token">Il Token non può essere vuoto</string>
     <string name="custom_login_error_invalid_token">Il Token non è valido</string>
-    <string name="badge_tooltip_moderator">Moderatore</string>
-    <string name="badge_tooltip_lead_moderator">Moderatore capo</string>
-    <string name="badge_tooltip_predictions">\"%1$s\" previsto</string>
-    <string name="badge_tooltip_sub_tier">Rango %1$s</string>
     <string name="preference_timestamp_title">Mostra marche orarie</string>
     <string name="preference_mention_format_title">Formato delle menzioni</string>
     <string name="preference_roomstate_title">Mostra le informazioni delle modalità della chat</string>
@@ -455,7 +415,6 @@
     <string name="preference_notification_summary">Crea notifiche quando menzionato, mentre l\'app è in background</string>
     <string name="preference_notification_header">Notifiche</string>
     <string name="preference_chat_header">Chat</string>
-    <string name="preference_general_header">Generale</string>
     <string name="preference_suggestions_header">Suggerimenti</string>
     <string name="preference_messages_header">Messaggi</string>
     <string name="preference_message_tap_action_title">Azione al tocco del messaggio</string>
@@ -470,8 +429,6 @@
     <string name="preference_about_header">Info</string>
     <string name="preference_appearance_header">Aspetto</string>
     <string name="preference_about_summary">DankChat %1$s, sviluppata da @flex3rs e collaboratori</string>
-    <string name="preference_show_input_title">Mostra input</string>
-    <string name="preference_show_input_summary">Mostra il campo di inserimento per inviare i messaggi</string>
     <string name="preference_follow_system_title">Segui il sistema predefinito</string>
     <string name="preference_true_dark_theme_title">Modalità scura AMOLED</string>
     <string name="preference_true_dark_theme_summary">Sfondi neri puri per schermi OLED</string>
@@ -570,7 +527,6 @@
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Righe a Scacchiera</string>
     <string name="preference_checkered_lines_summary">Separa ogni riga con una diversa luminosità dello sfondo</string>
-    <string name="preference_supibot_suggestions_title">Suggerimenti dei comandi di Supibot</string>
     <string name="preference_scrollback_length_title">Lunghezza scorrimento messaggi</string>
     <string name="preference_show_username_title">Mostra nomi utente</string>
     <string name="preference_visible_badges_title">Distintivi visibili</string>
@@ -585,8 +541,6 @@
     <string name="dankchat_badge_save_failed">Impossibile salvare la scelta del distintivo</string>
     <string name="dankchat_account_manage_title">Gestisci il profilo su dank.chat</string>
     <string name="dankchat_account_manage_summary">Scarica i tuoi dati o elimina il tuo profilo</string>
-    <string name="preference_prefer_emote_suggestions_title">Suggerimenti emote preferite</string>
-    <string name="preference_prefer_emote_suggestions_summary">Priorità ai suggerimenti di emote, rispetto ai suggerimenti utente</string>
     <string name="preference_user_long_click_title">Comportamento click prolungato utente</string>
     <string name="preference_user_long_click_summary_on">Click regolare apre popup, click prolungato menziona</string>
     <string name="preference_user_long_click_summary_off">Click regolare menziona, click prolungato apre popup</string>
@@ -600,8 +554,6 @@
     <string name="preference_tts_force_english_summary">Forza lingua TTS all\'inglese, invece della lingua predefinita di sistema</string>
     <string name="preference_visible_emotes_title">Emote di terze parti visibili</string>
     <string name="preference_about_tos">Termini di servizio e politica utenti di Twitch:</string>
-    <string name="preference_show_chip_actions_title">Mostra azioni chip</string>
-    <string name="preference_show_chip_actions_summary">Mostra chip per attivare/disattivare lo schermo intero, live e regolare le modalità della chat</string>
     <string name="preference_show_character_counter_title">Mostra contatore caratteri</string>
     <string name="preference_show_character_counter_summary">Visualizza il conteggio dei code point nel campo di immissione</string>
     <string name="preference_show_send_wait_timer_title">Mostra il conto alla rovescia di modalità lenta e timeout</string>
@@ -647,8 +599,6 @@
     <string name="preference_rm_host_title">Host messaggi personalizzati recenti</string>
     <string name="preference_developer_category_general">Generali</string>
     <string name="preference_developer_category_auth">Autenticazione</string>
-    <string name="preference_eventsub_title">Attiva Twitch EventSub</string>
-    <string name="preference_eventsub_summary">Usa EventSub per vari eventi in tempo reale al posto del deprecato PubSub</string>
     <string name="preference_eventsub_debug_title">Attiva output di debug EventSub</string>
     <string name="preference_eventsub_debug_summary">Mostra informazioni di debug relative a EventSub come messaggi di sistema</string>
     <string name="preference_revoke_token_title">Revoca token e riavvia</string>
@@ -671,12 +621,9 @@
     <string name="preference_stream_extensions_summary">Mostra le sovrapposizioni delle estensioni sul player della live</string>
     <string name="preference_keep_stream_while_typing_title">Mantieni la live visibile durante la scrittura</string>
     <string name="preference_keep_stream_while_typing_summary">Mostra la live in verticale anche quando la tastiera o il menu delle emote lasciano poco spazio alla chat</string>
-    <string name="preference_show_changelogs">Mostra i changelog dopo l\'aggiornamento</string>
-    <string name="preference_whats_new_header">Novità</string>
     <string name="preference_custom_login_title">Login personalizzato</string>
     <string name="preference_bypass_command_handling_title">Bypassa la gestione dei comandi di Twitch</string>
     <string name="preference_bypass_command_handling_summary">Disabilita l\'intercettazione dei comandi di Twitch inviandoli invece in chat</string>
-    <string name="preference_chat_send_protocol_category">Protocollo di invio della chat</string>
     <string name="preference_helix_sending_title">Usa Helix API per l\'invio</string>
     <string name="preference_helix_sending_summary">Invia messaggi in chat tramite Twitch Helix API invece di IRC</string>
     <string name="preference_7tv_live_updates_title">Aggiornamenti Emote 7tv live</string>
@@ -701,10 +648,8 @@
     <string name="preference_battery_pause_7tv_title">Sospendi gli aggiornamenti live delle emote</string>
     <string name="preference_battery_pause_7tv_summary">Disconnette gli aggiornamenti live delle emote 7TV in background</string>
     <string name="battery_saver_channel_paused">Chat in pausa per risparmiare batteria</string>
-    <string name="reset_media_uploader_dialog_title">Ripristina impostazioni caricatore multimediale</string>
     <string name="reset_media_uploader_dialog_message">Sei sicuro di voler ripristinare le impostazioni del caricatore multimediale ai valori predefiniti?</string>
     <string name="reset_media_uploader_dialog_positive">Ripristina</string>
-    <string name="clear_recent_uploads_dialog_title">Cancella Caricamenti Recenti</string>
     <string name="clear_recent_uploads_dialog_message">Sei sicuro di voler cancellare la cronologia di caricamento? I tuoi file caricati non saranno eliminati.</string>
     <string name="clear">Cancella</string>
     <string name="pattern">Modello</string>
@@ -759,7 +704,6 @@
     <string name="user_display_custom_alias_enable">Alias Personalizzato</string>
     <string name="pick_custom_user_color_title">Seleziona colore utente personalizzato</string>
     <string name="custom_user_display_summary">Aggiungi nomi e colori personalizzati per gli utenti</string>
-    <string name="reply_to">Stai rispondendo a</string>
     <string name="message_copy">Copia messaggio</string>
     <string name="message_copy_full">Copia il messaggio completo</string>
     <string name="message_reply">Rispondi al messaggio</string>
@@ -798,7 +742,6 @@
     <string name="crash_report_send">Report via chat</string>
     <string name="crash_report_send_description">Entra in #flex3rs e prepara un riepilogo del crash da inviare</string>
     <string name="crash_report_email">Report via email</string>
-    <string name="crash_report_email_description">Invia un report dettagliato del crash via email</string>
     <string name="crash_email_confirm_title">Invia report del crash via email</string>
     <string name="crash_email_confirm_message">I seguenti dati saranno inclusi nel report:</string>
     <string name="crash_email_confirm_stacktrace">Stack trace</string>
@@ -807,7 +750,6 @@
     <string name="preference_crash_viewer_summary">Visualizza i report dei crash recenti</string>
     <string name="preference_crash_viewer_empty">Nessun report dei crash trovato</string>
     <string name="crash_viewer_title">Report del crash</string>
-    <string name="crash_viewer_share">Condividi report del crash</string>
     <string name="crash_viewer_delete">Elimina</string>
     <string name="crash_viewer_clear_all">Cancella tutto</string>
     <string name="crash_viewer_delete_confirm">Eliminare questo report del crash?</string>
@@ -826,8 +768,6 @@
     <string name="whisper_new_dialog_title">Invia MP a</string>
     <string name="whisper_new_dialog_hint">Nome utente</string>
     <string name="whisper_new_dialog_start">Invia</string>
-    <string name="reply_thread_not_found">Thread risposta non trovato</string>
-    <string name="message_not_found">Messaggio non trovato</string>
     <string name="emote_sheet_use">Usa emote</string>
     <string name="emote_sheet_copy">Copia</string>
     <string name="emote_sheet_open_link">Apri link dell\'emote</string>
@@ -844,12 +784,6 @@
     <string name="emote_sheet_alias_of">Alias di %1$s</string>
     <string name="emote_sheet_created_by">Creato da %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Larghezza zero)</string>
-    <string name="emote_copied">Emote copiata</string>
-    <string name="changelog_sheet_title">DankChat è stato aggiornato!</string>
-    <string name="changelog_sheet_subtitle">Cosa c\'è di nuovo in v%1$s:</string>
-    <string name="confirm_login_cancel_title">Conferma la cancellazione del login</string>
-    <string name="confirm_login_cancel_message">Sei sicuro di voler annullare il processo di login?</string>
-    <string name="confirm_login_cancel_positive_button">Annulla login</string>
     <string name="login_menu_zoom_out">Rimpicciolisci</string>
     <string name="login_menu_zoom_in">Ingrandisci</string>
     <string name="back">Indietro</string>
@@ -857,10 +791,6 @@
     <plurals name="viewers_and_uptime">
         <item quantity="one">Live con %1$d spettatore per %2$s</item>
         <item quantity="other">Live con %1$d spettatori per %2$s</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d mese</item>
-        <item quantity="other">%d mesi</item>
     </plurals>
     <string name="open_source_licenses">Licenze open source</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -889,8 +819,6 @@
     <string name="choose_highlight_color">Scegli colore</string>
     <string name="color_picker_brightness">Luminosità</string>
     <string name="color_picker_opacity">Opacità</string>
-    <string name="toggle_app_bar">Mostra/nascondi barra app</string>
-    <string name="error_with_message">Errore: %s</string>
     <string name="something_went_wrong">Qualcosa è andato storto</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1027,7 +955,6 @@
     <string name="cmd_error_whisper_self">Non puoi sussurrare a te stesso.</string>
     <string name="cmd_error_no_verified_phone">A causa delle restrizioni di Twitch, ora è necessario avere un numero di telefono verificato per inviare sussurri. Puoi aggiungere un numero di telefono nelle impostazioni di Twitch. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Il destinatario non accetta sussurri da sconosciuti o da te direttamente.</string>
-    <string name="cmd_error_rate_limited">Twitch sta limitando la tua frequenza di invio. Riprova tra qualche secondo.</string>
     <string name="cmd_error_whisper_rate_limited">Puoi sussurrare a un massimo di 40 destinatari unici al giorno. Entro il limite giornaliero, puoi inviare un massimo di 3 sussurri al secondo e un massimo di 100 sussurri al minuto.</string>
     <string name="cmd_error_broadcaster_required">A causa delle restrizioni di Twitch, questo comando può essere utilizzato solo dal broadcaster. Utilizza il sito web di Twitch.</string>
     <string name="cmd_error_already_modded">%1$s è già moderatore di questo canale.</string>
@@ -1047,8 +974,6 @@
     <string name="cmd_error_shoutout_self">Il broadcaster non può dare uno Shoutout a se stesso.</string>
     <string name="cmd_error_shoutout_not_streaming">Il broadcaster non è in diretta o non ha uno o più spettatori.</string>
     <string name="cmd_error_out_of_range">La durata è al di fuori dell\'intervallo valido: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Il messaggio è già stato elaborato.</string>
-    <string name="cmd_error_message_not_found">Il messaggio di destinazione non è stato trovato.</string>
     <string name="cmd_error_message_too_large">Il tuo messaggio era troppo lungo.</string>
     <string name="cmd_error_chat_rate_limited">La tua frequenza di invio è stata limitata. Riprova tra un momento.</string>
     <string name="cmd_error_target_default">L\'utente di destinazione</string>

@@ -19,12 +19,5 @@ sealed class EmoteItem {
         val title: String,
     ) : EmoteItem()
 
-    override fun equals(other: Any?): Boolean {
-        if (this === other) return true
-        return javaClass == other?.javaClass
-    }
-
-    override fun hashCode(): Int = javaClass.hashCode()
-
     operator fun plus(list: List<EmoteItem>): List<EmoteItem> = listOf(this) + list
 }

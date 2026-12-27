@@ -54,7 +54,6 @@ data class AppearanceSettings(
     val showInput: Boolean = true,
     val autoDisableInput: Boolean = true,
     val showChips: Boolean = true,
-    val showChangelogs: Boolean = true,
     val showCharacterCounter: Boolean = false,
     val showSendWaitTimer: Boolean = false,
     val showClearInputButton: Boolean = false,

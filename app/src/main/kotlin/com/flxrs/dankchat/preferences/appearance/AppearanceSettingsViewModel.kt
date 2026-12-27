@@ -49,8 +49,6 @@ class AppearanceSettingsViewModel(
 
                 is AppearanceSettingsInteraction.AutoDisableInput -> dataStore.update { it.copy(autoDisableInput = interaction.value) }
 
-                is AppearanceSettingsInteraction.ShowChangelogs -> dataStore.update { it.copy(showChangelogs = interaction.value) }
-
                 is AppearanceSettingsInteraction.ShowCharacterCounter -> dataStore.update { it.copy(showCharacterCounter = interaction.value) }
 
                 is AppearanceSettingsInteraction.ShowSendWaitTimer -> dataStore.update { it.copy(showSendWaitTimer = interaction.value) }

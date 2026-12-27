@@ -3,14 +3,12 @@ package com.flxrs.dankchat.data.backup
 import com.flxrs.dankchat.di.DispatchersProvider
 import io.mockk.every
 import io.mockk.mockk
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class BackupRepositoryTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchersProvider: DispatchersProvider = mockk { every { io } returns testDispatcher }

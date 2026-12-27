@@ -86,7 +86,6 @@ internal class PubSubConnectionTest {
         tag = "#0",
         client = server.httpClient.config { install(WebSockets) },
         scope = scope,
-        oAuth = "",
         jsonFormat = Json,
         serviceActive = MutableStateFlow(true),
         pongTimeout = pongTimeout,

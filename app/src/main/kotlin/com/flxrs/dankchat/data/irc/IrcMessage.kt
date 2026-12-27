@@ -4,7 +4,6 @@ import java.text.ParseException
 import java.util.concurrent.ConcurrentHashMap
 
 data class IrcMessage(
-    val raw: String,
     val prefix: String,
     val command: String,
     val params: List<String> = emptyList(),
@@ -151,7 +150,7 @@ data class IrcMessage(
                     }
                 }
             }
-            return IrcMessage(message, prefix, command, params, tags)
+            return IrcMessage(prefix, command, params, tags)
         }
     }
 }

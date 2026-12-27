@@ -3,7 +3,6 @@ package com.flxrs.dankchat.ui.main.input
 import android.app.Application
 import android.os.SystemClock
 import android.view.MotionEvent
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipState
 import androidx.compose.ui.platform.ViewRootForTest
@@ -16,7 +15,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 
-@OptIn(ExperimentalMaterial3Api::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
 class TourTooltipDismissTest {

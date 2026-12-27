@@ -68,6 +68,5 @@ Compose:
     allowedCompositionLocals:
       - LocalEmoteAnimationCoordinator
       - LocalAdaptiveColors
-      - LocalContentAlpha
       - LocalInlineMenuItemRegistry
       - LocalChatPageVisible

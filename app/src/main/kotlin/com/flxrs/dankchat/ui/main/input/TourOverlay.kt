@@ -2,7 +2,6 @@ package com.flxrs.dankchat.ui.main.input
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.Text
@@ -27,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupPositionProvider
 import com.flxrs.dankchat.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Immutable
 data class TourOverlayState(
     val inputActionsTooltipState: TooltipState? = null,
@@ -41,7 +39,6 @@ data class TourOverlayState(
 )
 
 @Suppress("ContentSlotReused")
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun OptionalTourTooltip(
     tooltipState: TooltipState?,
@@ -78,7 +75,6 @@ internal fun OptionalTourTooltip(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TooltipScope.TourTooltip(
     text: String,

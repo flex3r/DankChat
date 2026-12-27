@@ -63,7 +63,6 @@ fun RepliesComposable(
                 channel = channel?.let { UserName(it) },
                 fullMessage = fullMessage,
                 canModerate = false,
-                canCopy = true,
                 canJump = true,
             ),
         )

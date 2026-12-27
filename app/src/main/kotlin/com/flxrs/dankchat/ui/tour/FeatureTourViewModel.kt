@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.ui.tour
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TooltipState
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
@@ -53,7 +52,6 @@ data class FeatureTourUiState(
     val gestureInputHidden: Boolean = false,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @KoinViewModel
 class FeatureTourViewModel(
     private val onboardingDataStore: OnboardingDataStore,

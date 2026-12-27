@@ -37,7 +37,6 @@ class AppearanceSettingsDataStore(
         ShowInput(R.string.preference_show_input_key),
         AutoDisableInput(R.string.preference_auto_disable_input_key),
         ShowChips(R.string.preference_show_chip_actions_key),
-        ShowChangelogs(R.string.preference_show_changelogs_key),
     }
 
     private val initialMigration =
@@ -84,10 +83,6 @@ class AppearanceSettingsDataStore(
 
                 AppearancePreferenceKeys.ShowChips -> {
                     acc.copy(showChips = value.booleanOrDefault(acc.showChips))
-                }
-
-                AppearancePreferenceKeys.ShowChangelogs -> {
-                    acc.copy(showChangelogs = value.booleanOrDefault(acc.showChangelogs))
                 }
             }
         }

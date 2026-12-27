@@ -11,7 +11,6 @@ import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
@@ -22,7 +21,6 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class ChatNotificationRepositoryTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchersProvider =

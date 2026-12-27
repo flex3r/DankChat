@@ -3,7 +3,6 @@ package com.flxrs.dankchat.preferences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.flxrs.dankchat.BuildConfig
 import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.UserId
@@ -12,9 +11,7 @@ import com.flxrs.dankchat.data.auth.AuthDataStore
 import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.data.toUserNames
-import com.flxrs.dankchat.preferences.appearance.AppearanceSettingsDataStore
 import com.flxrs.dankchat.preferences.model.ChannelWithRename
-import com.flxrs.dankchat.ui.changelog.DankChatVersion
 import com.flxrs.dankchat.utils.extensions.decodeOrNull
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -28,7 +25,6 @@ import org.koin.core.annotation.Single
 class DankChatPreferenceStore(
     private val context: Context,
     private val json: Json,
-    private val appearanceSettingsDataStore: AppearanceSettingsDataStore,
     private val authDataStore: AuthDataStore,
 ) {
     private val dankChatPreferences: SharedPreferences = context.getSharedPreferences(context.getString(R.string.shared_preference_key), Context.MODE_PRIVATE)
@@ -38,8 +34,6 @@ class DankChatPreferenceStore(
         set(value) = dankChatPreferences.edit { putString(RENAME_KEY, value) }
 
     val isLoggedIn: Boolean get() = authDataStore.isLoggedIn
-    val oAuthKey: String? get() = authDataStore.oAuthKey
-    val clientId: String get() = authDataStore.clientId
 
     var channels: List<UserName>
         get() =
@@ -64,15 +58,7 @@ class DankChatPreferenceStore(
             authDataStore.updateAsync { it.copy(displayName = value?.value) }
         }
 
-    var userIdString: UserId?
-        get() = authDataStore.userIdString
-        set(value) {
-            authDataStore.updateAsync { it.copy(userId = value?.value) }
-        }
-
-    var userId: Int
-        get() = dankChatPreferences.getInt(ID_KEY, 0)
-        set(value) = dankChatPreferences.edit { putInt(ID_KEY, value) }
+    val userIdString: UserId? get() = authDataStore.userIdString
 
     var hasExternalHostingAcknowledged: Boolean
         get() = dankChatPreferences.getBoolean(EXTERNAL_HOSTING_ACK_KEY, false)
@@ -176,22 +162,6 @@ class DankChatPreferenceStore(
         }
     }
 
-    fun shouldShowChangelog(): Boolean {
-        if (!appearanceSettingsDataStore.current().showChangelogs) {
-            setCurrentInstalledVersionCode()
-            return false
-        }
-
-        val latestChangelog = DankChatVersion.LATEST_CHANGELOG?.version ?: return false
-        val lastViewed = lastViewedChangelogVersion?.let(DankChatVersion.Companion::fromString) ?: return true
-
-        return lastViewed < latestChangelog
-    }
-
-    fun setCurrentInstalledVersionCode() {
-        lastViewedChangelogVersion = BuildConfig.VERSION_NAME
-    }
-
     private fun removeChannelRename(channel: UserName) {
         withChannelRenames {
             remove(channel)
@@ -211,12 +181,7 @@ class DankChatPreferenceStore(
 
     private fun Map<UserName, UserName>.toJson(): String = json.encodeToString(this)
 
-    private var lastViewedChangelogVersion: String?
-        get() = dankChatPreferences.getString(LAST_INSTALLED_VERSION_KEY, null)
-        set(value) = dankChatPreferences.edit { putString(LAST_INSTALLED_VERSION_KEY, value) }
-
     companion object {
-        private const val ID_KEY = "idKey"
         private const val RENAME_KEY = "renameKey"
         private const val CHANNELS_AS_STRING_KEY = "channelsAsStringKey"
         private const val EXTERNAL_HOSTING_ACK_KEY = "nuulsAckKey" // the key is old key to prevent triggering the dialog for existing users
@@ -224,7 +189,6 @@ class DankChatPreferenceStore(
         private const val KEYBOARD_HEIGHT_PORTRAIT_KEY = "keyboardHeightPortraitKey"
         private const val KEYBOARD_HEIGHT_LANDSCAPE_KEY = "keyboardHeightLandscapeKey"
         private const val SECRET_DANKER_MODE_KEY = "secretDankerModeKey"
-        private const val LAST_INSTALLED_VERSION_KEY = "lastInstalledVersionKey"
 
         private const val SECRET_DANKER_MODE_CLICKS = 5
     }

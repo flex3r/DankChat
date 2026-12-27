@@ -58,7 +58,7 @@ private val logger = KotlinLogging.logger("NotificationService")
 class NotificationService :
     Service(),
     CoroutineScope {
-    private val binder = LocalBinder()
+    private val binder = Binder()
     private val manager: NotificationManager by lazy { getSystemService(NOTIFICATION_SERVICE) as NotificationManager }
 
     private val conversationStore = NotificationConversationStore(NotificationCompat.MessagingStyle.MAXIMUM_RETAINED_MESSAGES)
@@ -83,10 +83,6 @@ class NotificationService :
     private val job = SupervisorJob()
     override val coroutineContext: CoroutineContext
         get() = dispatchersProvider.io + job
-
-    inner class LocalBinder(
-        val service: NotificationService = this@NotificationService,
-    ) : Binder()
 
     override fun onBind(intent: Intent?): IBinder = binder
 

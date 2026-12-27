@@ -3,14 +3,11 @@
     <string name="send_hint">ଏକ ବାର୍ତ୍ତା ପଠାନ୍ତୁ</string>
     <string name="login">ଭିତରକୁ ଯାଉ</string>
     <string name="clear_chat">ଚାଟ୍ ସଫା କରନ୍ତୁ</string>
-    <string name="add_dialog_title">ଚ୍ୟାନେଲ୍ ଯୋଡନ୍ତୁ</string>
     <string name="edit_dialog_title">ଚ୍ୟାନେଲର ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
     <string name="dialog_ok">ଠିକ୍ ଅଛି</string>
     <string name="save">ସଞ୍ଚୟ କରନ୍ତୁ</string>
     <string name="dialog_cancel">ବାତିଲ୍ କରନ୍ତୁ</string>
     <string name="dialog_dismiss">ଖାରଜ କରନ୍ତୁ</string>
-    <string name="error_dialog_copy">କପି କରନ୍ତୁ</string>
-    <string name="error_dialog_title">ବ୍ୟତିକ୍ରମ ଧରିଲା: %1$s</string>
     <string name="add_channel">ଚ୍ୟାନେଲ୍ ଯୋଡନ୍ତୁ</string>
     <string name="add_channels">ଚ୍ୟାନେଲଗୁଡ଼ିକ ଯୋଡନ୍ତୁ</string>
     <string name="manage_channels">ଚ୍ୟାନେଲଗୁଡିକ ପରିଚାଳନା କରନ୍ତୁ</string>
@@ -19,14 +16,11 @@
     <string name="channel">ଚ୍ୟାନେଲ୍‌</string>
     <string name="open_channel">ଚ୍ୟାନାଲ ଖୋଲିବେ</string>
     <string name="remove_channel">ଚ୍ୟାନେଲକୁ ହଟାନ୍ତୁ</string>
-    <string name="channel_blocked_message">ଚ୍ୟାନେଲ ଅବରୋଧିତ</string>
     <string name="no_channels_added_body">ଚାଟିଂ ଆରମ୍ଭ କରିବାକୁ ଏକ ଚ୍ୟାନେଲ ଯୋଡନ୍ତୁ</string>
     <string name="enable_channel_notifications">%1$s ପାଇଁ ପୃଷ୍ଠଭୂମି ବିଜ୍ଞପ୍ତି ସକ୍ଷମ କରନ୍ତୁ</string>
     <string name="disable_channel_notifications">%1$s ପାଇଁ ପୃଷ୍ଠଭୂମି ବିଜ୍ଞପ୍ତି ଅକ୍ଷମ କରନ୍ତୁ</string>
     <string name="channel_background_notifications">ପୃଷ୍ଠଭୂମି ବିଜ୍ଞପ୍ତି</string>
-    <string name="confirm_logout_title">ଲଗଆଉଟ୍ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
     <string name="confirm_logout_message">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଲଗଆଉଟ୍ କରିବାକୁ ଚାହୁଁଛନ୍ତି?</string>
-    <string name="confirm_logout_question">ଲଗଆଉଟ୍ କରିବେ?</string>
     <string name="confirm_logout_positive_button">ପ୍ରସ୍ଥାନ କର</string>
     <string name="upload_media">ମିଡିଆ ଅପଲୋଡ୍ କରନ୍ତୁ</string>
     <string name="take_picture">ଚିତ୍ର ନିଅ</string>
@@ -37,12 +31,10 @@
     <string name="snackbar_message_copied">ବାର୍ତ୍ତା କପି ହୋଇଛି</string>
     <string name="snackbar_message_id_copied">ବାର୍ତ୍ତା ID କପି କରାଯାଇଛି</string>
     <string name="snackbar_link_copied">ଲିଙ୍କ କପି ହୋଇଛି</string>
-    <string name="snackbar_error_copied">ତ୍ରୁଟି ସୂଚନା କପି ହୋଇଛି</string>
     <string name="notification_stop">ବନ୍ଦ କର</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="emote_menu_hint">ଇମୋଟ୍ ମେନୁ ଖୋଲ</string>
     <string name="no_recent_emotes">କୌଣସି ସାମ୍ପ୍ରତିକ ଇମୋଟ୍ ନାହିଁ</string>
-    <string name="login_title">Twitch.tv କୁ ଲଗ୍ଇନ୍ କରନ୍ତୁ</string>
     <string name="hint_connected">ଚାଟିଂ ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="hint_disconnected">ବିଚ୍ଛିନ୍ନ ହୋଇଛି</string>
     <string name="hint_not_logged_int">ଲଗ୍ ଇନ୍ ହୋଇନାହିଁ</string>
@@ -234,15 +226,9 @@
     <string name="notification_whisper_mention">%1$s ତୁମକୁ ଏକ ଫୁସ୍ଫୁସ୍ ପଠାଇଲା</string>
     <string name="notification_whisper_conversation_title">\@%1$s ଙ୍କ ଠାରୁ ଫୁସ୍ଫୁସ୍</string>
     <string name="mentions">ଉଲ୍ଲେଖ</string>
-    <string name="confirm_channel_removal_title">ଚ୍ୟାନେଲ ଅପସାରଣକୁ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
-    <string name="confirm_channel_removal_message">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ଚ୍ୟାନେଲ ଅପସାରଣ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
     <string name="confirm_channel_removal_message_named">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଚ୍ୟାନେଲ୍ \"%1$s\" ଅପସାରଣ କରିବାକୁ ଚାହୁଁଛନ୍ତି?</string>
-    <string name="confirm_channel_removal_question">ଏହି ଚ୍ୟାନେଲ ହଟାଇବେ?</string>
-    <string name="confirm_channel_removal_question_named">\"%1$s\" ଚ୍ୟାନେଲ ହଟାଇବେ?</string>
     <string name="confirm_channel_removal_positive_button">ବାହାର କରନ୍ତୁ</string>
-    <string name="confirm_channel_block_title">ଚ୍ୟାନେଲ ବ୍ଲକ୍ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
     <string name="confirm_channel_block_message_named">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଚ୍ୟାନେଲ \"%1$s\" କୁ ଅବରୋଧ କରିବାକୁ ଚାହୁଁଛନ୍ତି?</string>
-    <string name="confirm_channel_block_question_named">\"%1$s\" ଚ୍ୟାନେଲ ଅବରୋଧ କରିବେ?</string>
     <string name="user_popup_block">ଅବରୋଧ କରନ୍ତୁ</string>
     <string name="user_popup_unblock">ଅନ୍-ବ୍ଲକ୍</string>
     <string name="user_popup_mention">ବ୍ୟବହାରକାରୀଙ୍କୁ ଉଲ୍ଲେଖ କରନ୍ତୁ</string>
@@ -251,9 +237,6 @@
     <string name="user_popup_created">ସୃଷ୍ଟି: %1$s</string>
     <string name="user_popup_following_since">ଏହା ପରଠାରୁ %1$s</string>
     <string name="user_popup_not_following">ଅନୁସରଣ କରୁନାହିଁ</string>
-    <string name="user_popup_avatar_description">ପ୍ରୋଫାଇଲ୍ ଅବତାର ଚିତ୍ର</string>
-    <string name="user_popup_error">ଉପଭୋକ୍ତା ତଥ୍ୟ ଲୋଡ୍ କରିବାରେ ବିଫଳ: %1$s</string>
-    <string name="confirm_user_block_title">ବ୍ଲକ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
     <string name="confirm_user_block_message">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ଉପଭୋକ୍ତାଙ୍କୁ ଅବରୋଧ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
     <string name="confirm_user_block_positive_button">ଅବରୋଧ କରନ୍ତୁ</string>
     <string name="restart">ପୁନଃପ୍ରାରମ୍ଭ</string>
@@ -344,24 +327,12 @@
     <string name="user_popup_delete">ବାର୍ତ୍ତା ବିଲୋପ କରନ୍ତୁ</string>
     <string name="user_popup_ban">ନିଷେଧ</string>
     <string name="user_popup_unban">ଅନବ୍ୟାନ</string>
-    <string name="change_roomstate">ଚାଟ୍ ମୋଡ୍</string>
-    <string name="confirm_user_ban_title">ନିଷେଧ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
     <string name="confirm_user_ban_message">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ଉପଭୋକ୍ତାଙ୍କୁ ବାନ୍ଧି ଦେବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
-    <string name="confirm_user_ban_question">ଏହି ଉପଭୋକ୍ତାଙ୍କୁ ନିଷେଧ କରିବେ?</string>
     <string name="confirm_user_ban_positive_button">ନିଷେଧ</string>
     <string name="confirm_user_timeout_title">ସମୟ ସମାପ୍ତ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
     <string name="confirm_user_timeout_positive_button">ସମୟ-ସମାପ୍ତି</string>
-    <string name="confirm_user_delete_title">ବାର୍ତ୍ତା ବିଲୋପକୁ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
     <string name="confirm_user_delete_message">ଆପଣ ନିଶ୍ଚିତ ଭାବରେ ଏହି ସନ୍ଦେଶ ବିଲୋପ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
-    <string name="confirm_user_delete_question">ଏହି ବାର୍ତ୍ତା ବିଲୋପ କରିବେ?</string>
     <string name="confirm_user_delete_positive_button">ବିଲୋପ ହୋଇଛି</string>
-    <string name="confirm_clear_chat_question">ଚାଟ୍ ସଫା କରିବେ?</string>
-    <string name="confirm_user_roomstate_title">ଚାଟ୍ ମୋଡ୍ ଅପଡେଟ୍ କରନ୍ତୁ</string>
-    <string name="roomstate_emote">Emote କେବଳ</string>
-    <string name="roomstate_subs">କେବଳ ଗ୍ରାହକ</string>
-    <string name="roomstate_slow">ସ୍ଲୋ ମୋଡ୍</string>
-    <string name="roomstate_r9k">R9K ମୋଡ୍</string>
-    <string name="roomstate_follow">ଅନୁଗାମୀ ମୋଡ୍</string>
     <string name="seconds">ସେକେଣ୍ଡ</string>
     <string name="minutes">ମିନିଟ୍</string>
     <string name="add_command">ଏକ କମାଣ୍ଡ ଯୋଡନ୍ତୁ</string>
@@ -386,10 +357,6 @@
     <string name="custom_login_error_missing_scopes">ସ୍କୋପ୍ ନିଖୋଜ: %1$s</string>
     <string name="custom_login_error_fallback">ତ୍ରୁଟି: %1$s</string>
     <string name="custom_login_error_empty_token">ଟୋକେନ୍ ଖାଲି ହୋଇପାରିବ ନାହିଁ</string>
-    <string name="badge_tooltip_moderator">ମୋଡରେଟର୍</string>
-    <string name="badge_tooltip_lead_moderator">ମୁଖ୍ୟ ମୋଡରେଟର୍</string>
-    <string name="badge_tooltip_predictions">ପୂର୍ବାନୁମାନ କରାଯାଇଛି \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">ସ୍ତର %1$s</string>
     <string name="preference_timestamp_title">ଟାଇମଷ୍ଟ୍ୟାମ୍ପ ଦେଖାନ୍ତୁ</string>
     <string name="preference_mention_format_title">ଫର୍ମାଟ୍ ଉଲ୍ଲେଖ କରନ୍ତୁ</string>
     <string name="preference_roomstate_title">ଚାଟ୍ ମୋଡ୍ ସୂଚନା ଦେଖାନ୍ତୁ</string>
@@ -400,7 +367,6 @@
     <string name="preference_notification_summary">ଆପ୍ ପୃଷ୍ଠଭୂମିରେ ଥିବାବେଳେ ଉଲ୍ଲେଖ କଲାବେଳେ ବିଜ୍ଞପ୍ତି ସୃଷ୍ଟି କରେ</string>
     <string name="preference_notification_header">ଵିଜ୍ଞପ୍ତି</string>
     <string name="preference_chat_header">ଚାଟ୍</string>
-    <string name="preference_general_header">ସାଧାରଣ</string>
     <string name="preference_suggestions_header">ପରାମର୍ଶ</string>
     <string name="preference_messages_header">ବାର୍ତ୍ତା</string>
     <string name="preference_message_tap_action_title">ବାର୍ତ୍ତା ଟ୍ୟାପ୍ କାର୍ଯ୍ୟ</string>
@@ -415,8 +381,6 @@
     <string name="preference_about_header">ଵିଷୟରେ</string>
     <string name="preference_appearance_header">ରୂପ</string>
     <string name="preference_about_summary">DankChat  %1$s @ flex3rs ଏବଂ ସହଯୋଗୀମାନଙ୍କ ଦ୍ୱାରା ପ୍ରସ୍ତୁତ</string>
-    <string name="preference_show_input_title">ଇନପୁଟ୍ ଦେଖାନ୍ତୁ</string>
-    <string name="preference_show_input_summary">ବାର୍ତ୍ତା ପଠାଇବା ପାଇଁ ଇନପୁଟ୍ ଫିଲ୍ଡ ପ୍ରଦର୍ଶିତ କରେ</string>
     <string name="preference_follow_system_title">ସିଷ୍ଟମ୍ ଡିଫଲ୍ଟକୁ ଅନୁସରଣ କରିବା</string>
     <string name="preference_true_dark_theme_title">Amoled ଗାଢ଼ ମୋଡ୍</string>
     <string name="preference_true_dark_theme_summary">OLED ସ୍କ୍ରିନ୍ ପାଇଁ ସମ୍ପୂର୍ଣ୍ଣ କଳା ପୃଷ୍ଠଭୂମି</string>
@@ -509,7 +473,6 @@
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">ଚେକେଡ୍ ଲାଇନ୍ସ</string>
     <string name="preference_checkered_lines_summary">ବିଭିନ୍ନ ପୃଷ୍ଠଭୂମି ଉଜ୍ଜ୍ୱଳତା ସହିତ ପ୍ରତ୍ୟେକ ଧାଡି ଅଲଗା କରନ୍ତୁ</string>
-    <string name="preference_supibot_suggestions_title">ସୁପିବଟ୍ ନିର୍ଦ୍ଦେଶ ପରାମର୍ଶ</string>
     <string name="preference_scrollback_length_title">ବାର୍ତ୍ତା ସ୍କ୍ରୋଲବ୍ୟାକ୍ ଲମ୍ବ</string>
     <string name="preference_show_username_title">ଉପଯୋଗକର୍ତ୍ତା ନାମ ଦେଖାନ୍ତୁ</string>
     <string name="preference_visible_badges_title">ଦୃଶ୍ୟମାନ ବ୍ୟାଜ୍</string>
@@ -524,8 +487,6 @@
     <string name="dankchat_badge_save_failed">ଆପଣଙ୍କ ବ୍ୟାଜ୍ ପସନ୍ଦ ସଞ୍ଚୟ କରାଯାଇପାରିଲା ନାହିଁ</string>
     <string name="dankchat_account_manage_title">dank.chat ରେ ଆକାଉଣ୍ଟ୍ ପରିଚାଳନା କରନ୍ତୁ</string>
     <string name="dankchat_account_manage_summary">ଆପଣଙ୍କ ଡାଟା ଡାଉନଲୋଡ୍ କରନ୍ତୁ କିମ୍ବା ଆପଣଙ୍କ ଆକାଉଣ୍ଟ୍ ଡିଲିଟ୍ କରନ୍ତୁ</string>
-    <string name="preference_prefer_emote_suggestions_title">ଇମୋଟ୍ ପରାମର୍ଶକୁ ପସନ୍ଦ କରନ୍ତୁ</string>
-    <string name="preference_prefer_emote_suggestions_summary">ଉପଭୋକ୍ତା ପରାମର୍ଶ ଉପରେ ଇମୋଟ୍ ପରାମର୍ଶକୁ ପ୍ରାଥମିକତା ଦିଅନ୍ତୁ</string>
     <string name="preference_user_long_click_title">ଉପଭୋକ୍ତା ଲମ୍ବା କ୍ଲିକ୍ ଆଚରଣ</string>
     <string name="preference_user_long_click_summary_on">ନିୟମିତ କ୍ଲିକ୍ ପପ୍ଅପ୍ ଖୋଲିବ, ଲମ୍ବା କ୍ଲିକ୍ ଉଲ୍ଲେଖ</string>
     <string name="preference_user_long_click_summary_off">ନିୟମିତ କ୍ଲିକ୍ ଉଲ୍ଲେଖ, ଲମ୍ବା କ୍ଲିକ୍ ପପ୍ଅପ୍ ଖୋଲିବ</string>
@@ -539,8 +500,6 @@
     <string name="preference_tts_force_english_summary">ସିଷ୍ଟମ୍ ଡିଫଲ୍ଟ ପରିବର୍ତ୍ତେ TTS ଭଏସ୍ ଭାଷାକୁ ଇଂରାଜୀକୁ ବାଧ୍ୟ କରନ୍ତୁ</string>
     <string name="preference_visible_emotes_title">ଦୃଶ୍ୟମାନ ତୃତୀୟ ପକ୍ଷ ଇମୋଟ୍</string>
     <string name="preference_about_tos">ସେବା ସର୍ତ୍ତାବଳୀ &amp; ବ୍ୟବହାରକାରୀ ନୀତି:</string>
-    <string name="preference_show_chip_actions_title">ଚିପ୍ କ୍ରିୟା ଦେଖାନ୍ତୁ</string>
-    <string name="preference_show_chip_actions_summary">ଫୁଲ୍ ସ୍କ୍ରିନ୍, ଷ୍ଟ୍ରିମ୍ ଏବଂ ଚାଟ୍ ମୋଡ୍ ସଜାଡିବା ପାଇଁ ଚିପ୍ସ ପ୍ରଦର୍ଶନ କରେ</string>
     <string name="preference_show_character_counter_title">ଅକ୍ଷର ଗଣକ ଦେଖାନ୍ତୁ</string>
     <string name="preference_show_character_counter_summary">ଇନପୁଟ୍ ଫିଲ୍ଡରେ କୋଡ୍ ପଏଣ୍ଟ ଗଣନା ପ୍ରଦର୍ଶନ କରେ</string>
     <string name="preference_show_send_wait_timer_title">ସ୍ଲୋ ମୋଡ୍ ଓ ସମୟ-ସମାପ୍ତି କାଉଣ୍ଟଡାଉନ୍ ଦେଖାନ୍ତୁ</string>
@@ -586,8 +545,6 @@
     <string name="preference_rm_host_title">ସାମ୍ପ୍ରତିକ ବାର୍ତ୍ତା ହୋଷ୍ଟ କଷ୍ଟମ୍ କରନ୍ତୁ</string>
     <string name="preference_developer_category_general">ସାଧାରଣ</string>
     <string name="preference_developer_category_auth">ପ୍ରମାଣୀକରଣ</string>
-    <string name="preference_eventsub_title">Twitch EventSub ସକ୍ରିୟ କରନ୍ତୁ</string>
-    <string name="preference_eventsub_summary">ଅଚଳ PubSub ବଦଳରେ ବିଭିନ୍ନ ରିଅଲ-ଟାଇମ ଇଭେଣ୍ଟ ପାଇଁ EventSub ବ୍ୟବହାର କରେ</string>
     <string name="preference_eventsub_debug_title">EventSub ଡିବଗ୍ ଆଉଟପୁଟ୍ ସକ୍ରିୟ କରନ୍ତୁ</string>
     <string name="preference_eventsub_debug_summary">EventSub ସମ୍ବନ୍ଧୀୟ ଡିବଗ୍ ତଥ୍ୟ ସିଷ୍ଟମ ମେସେଜ୍ ଭାବରେ ଦେଖାଏ</string>
     <string name="preference_revoke_token_title">ଟୋକେନ୍ ବାତିଲ କରନ୍ତୁ ଏବଂ ପୁନଃଆରମ୍ଭ କରନ୍ତୁ</string>
@@ -610,19 +567,15 @@
     <string name="preference_stream_extensions_summary">ଷ୍ଟ୍ରିମ୍ ପ୍ଲେୟାରରେ ଏକ୍ସଟେନସନ୍ ଓଭରଲେ ଦେଖାଏ</string>
     <string name="preference_keep_stream_while_typing_title">ଟାଇପ୍ କରିବା ସମୟରେ ଷ୍ଟ୍ରିମ୍ ଦୃଶ୍ୟମାନ ରଖନ୍ତୁ</string>
     <string name="preference_keep_stream_while_typing_summary">କିବୋର୍ଡ କିମ୍ବା ଇମୋଟ୍ ମେନୁ ଚାଟ୍ ପାଇଁ କମ୍ ସ୍ଥାନ ଛାଡିଲେ ମଧ୍ୟ ପୋର୍ଟ୍ରେଟରେ ଷ୍ଟ୍ରିମ୍ ଦେଖାଏ</string>
-    <string name="preference_show_changelogs">ଅପଡେଟ୍ ପରେ ପରିଵର୍ତ୍ତନ ଲଗ୍ ଦେଖାଇବା</string>
-    <string name="preference_whats_new_header">କଣ ସବୁ ନୁଆଁ?</string>
     <string name="preference_custom_login_title">କଷ୍ଟମ୍ ଲଗଇନ୍</string>
     <string name="preference_bypass_command_handling_title">ଟ୍ୱିଚ୍ କମାଣ୍ଡ ହ୍ୟାଣ୍ଡଲିଂକୁ ବାଇପାସ୍ କରନ୍ତୁ</string>
     <string name="preference_bypass_command_handling_summary">Twitch ନିର୍ଦ୍ଦେଶଗୁଡ଼ିକର ବାଧା ସୃଷ୍ଟି କରିବାକୁ ଏବଂ ସେଥିପାଇଁ ଚାଟ୍ କରିବାକୁ ସେମାନଙ୍କୁ ପଠାଏ</string>
-    <string name="preference_chat_send_protocol_category">ଚାଟ୍ ପଠାଇବା ପ୍ରୋଟୋକଲ୍</string>
     <string name="preference_helix_sending_title">ପଠାଇବା ପାଇଁ Helix API ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="preference_helix_sending_summary">IRC ବଦଳରେ Twitch Helix API ମାଧ୍ୟମରେ ଚାଟ୍ ବାର୍ତ୍ତା ପଠାନ୍ତୁ</string>
     <string name="preference_7tv_live_updates_title">7TV ଲାଇଭ୍ ଇମୋଟେଟ୍ ଅପଡେଟ୍</string>
     <string name="preference_streams_header">ଲାଇଭଷ୍ଟ୍ରିମ୍</string>
     <string name="preference_pip_title">ଚିତ୍ର-ଇନ୍-ଚିତ୍ର ମୋଡ୍ ସକ୍ଷମ କରନ୍ତୁ</string>
     <string name="preference_pip_summary">ଆପ୍ ପୃଷ୍ଠଭୂମିରେ ଥିବାବେଳେ ସ୍ରୋତଗୁଡିକ ଖେଳିବା ଜାରି ରଖିବାକୁ ଅନୁମତି ଦିଏ</string>
-    <string name="clear_recent_uploads_dialog_title">ସାମ୍ପ୍ରତିକ ଅପଲୋଡ୍ ସଫା କରନ୍ତୁ</string>
     <string name="clear_recent_uploads_dialog_message">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଅପଲୋଡ୍ ଇତିହାସ ସଫା କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ଆପଣଙ୍କର ଅପଲୋଡ୍ ହୋଇଥିବା ଫାଇଲଗୁଡିକ ବିଲୋପ ହେବ ନାହିଁ</string>
     <string name="clear">ସଫା</string>
     <string name="pattern">ନମୁନା</string>
@@ -675,7 +628,6 @@
     <string name="user_display_custom_alias_enable">କଷ୍ଟମ୍ ଛଦ୍ମନାମ</string>
     <string name="pick_custom_user_color_title">କଷ୍ଟମ୍ ୟୁଜର୍ ରଙ୍ଗ ବାଛନ୍ତୁ</string>
     <string name="custom_user_display_summary">ଉପଭୋକ୍ତାମାନଙ୍କ ପାଇଁ ଏକ କଷ୍ଟମ୍ ନାମ ଏବଂ ରଙ୍ଗ ଯୋଡନ୍ତୁ</string>
-    <string name="reply_to">ଉତ୍ତର ଦେବା</string>
     <string name="message_copy">ବାର୍ତ୍ତା କପି କରନ୍ତୁ</string>
     <string name="message_copy_full">ପୂର୍ଣ୍ଣ ବାର୍ତ୍ତା କପି କରନ୍ତୁ</string>
     <string name="message_reply">ସନ୍ଦେଶର ଉତ୍ତର ଦିଅ</string>
@@ -713,7 +665,6 @@
     <string name="crash_report_send">ଚ୍ୟାଟ୍ ରିପୋର୍ଟ</string>
     <string name="crash_report_send_description">#flex3rs ରେ ଯୋଗ ଦେଇ ପଠାଇବା ପାଇଁ ଏକ କ୍ର୍ୟାସ ସାରାଂଶ ପ୍ରସ୍ତୁତ କରେ</string>
     <string name="crash_report_email">ଇମେଲ୍ ରିପୋର୍ଟ</string>
-    <string name="crash_report_email_description">ଇମେଲ୍ ମାଧ୍ୟମରେ ଏକ ବିସ୍ତୃତ କ୍ର୍ୟାସ ରିପୋର୍ଟ ପଠାନ୍ତୁ</string>
     <string name="crash_email_confirm_title">ଇମେଲ୍ ମାଧ୍ୟମରେ କ୍ର୍ୟାସ ରିପୋର୍ଟ ପଠାନ୍ତୁ</string>
     <string name="crash_email_confirm_message">ନିମ୍ନଲିଖିତ ତଥ୍ୟ ରିପୋର୍ଟରେ ଅନ୍ତର୍ଭୁକ୍ତ ହେବ:</string>
     <string name="crash_email_confirm_stacktrace">ଷ୍ଟାକ୍ ଟ୍ରେସ୍</string>
@@ -722,7 +673,6 @@
     <string name="preference_crash_viewer_summary">ସାମ୍ପ୍ରତିକ କ୍ର୍ୟାସ ରିପୋର୍ଟ ଦେଖନ୍ତୁ</string>
     <string name="preference_crash_viewer_empty">କୌଣସି କ୍ର୍ୟାସ ରିପୋର୍ଟ ମିଳିଲା ନାହିଁ</string>
     <string name="crash_viewer_title">କ୍ର୍ୟାସ ରିପୋର୍ଟ</string>
-    <string name="crash_viewer_share">କ୍ର୍ୟାସ ରିପୋର୍ଟ ସେୟାର କରନ୍ତୁ</string>
     <string name="crash_viewer_delete">ଡିଲିଟ୍</string>
     <string name="crash_viewer_clear_all">ସବୁ ସଫା କରନ୍ତୁ</string>
     <string name="crash_viewer_delete_confirm">ଏହି କ୍ର୍ୟାସ ରିପୋର୍ଟ ଡିଲିଟ୍ କରିବେ?</string>
@@ -741,7 +691,6 @@
     <string name="whisper_new_dialog_title">ଫୁସ୍ଫୁସ୍ ପଠାନ୍ତୁ</string>
     <string name="whisper_new_dialog_hint">ଉପଯୋଗକର୍ତ୍ତା ନାମ</string>
     <string name="whisper_new_dialog_start">ଆରମ୍ଭ କରନ୍ତୁ</string>
-    <string name="message_not_found">ବାର୍ତ୍ତା ମିଳିଲା ନାହିଁ</string>
     <string name="emote_sheet_use">ଇମୋଟ୍ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="emote_sheet_copy">କପି କରନ୍ତୁ</string>
     <string name="emote_sheet_open_link">ଇମୋଟ୍ ଲିଙ୍କ୍ ଖୋଲ</string>
@@ -758,17 +707,10 @@
     <string name="emote_sheet_alias_of">ଛଦ୍ମନାମ %1$s</string>
     <string name="emote_sheet_created_by">ଦ୍ୱାରା ସୃଷ୍ଟି %1$s</string>
     <string name="emote_sheet_zero_width_emote">(ଜିରୋ ଓସାର)</string>
-    <string name="confirm_login_cancel_title">ଲଗଇନ୍ ବାତିଲ୍ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
-    <string name="confirm_login_cancel_message">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଲଗଇନ୍ ପ୍ରକ୍ରିୟା ବାତିଲ୍ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?</string>
-    <string name="confirm_login_cancel_positive_button">ଲଗଇନ୍ ବାତିଲ୍ କରନ୍ତୁ</string>
     <string name="login_menu_zoom_out">ଜୁମ୍ ଆଉଟ୍ କରନ୍ତୁ</string>
     <string name="login_menu_zoom_in">ଜୁମ୍ ଇନ୍ କରନ୍ତୁ</string>
     <string name="back">ପଛକୁ</string>
     <string name="shared_chat">ସେୟାର୍ଡ ଚାଟ୍</string>
-    <plurals name="months">
-        <item quantity="one">%d ମାସ</item>
-        <item quantity="other">%d ମାସ</item>
-    </plurals>
     <string name="open_source_licenses">ଓପନ୍ ସୋର୍ସ ଲାଇସେନ୍ସ</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
         <item quantity="one">%2$s ରେ %1$d ଦର୍ଶକ ସହିତ %3$s ପାଇଁ ଲାଇଭ୍</item>
@@ -782,7 +724,6 @@
     <string name="stream_info_uptime">ଅପ୍‌ଟାଇମ୍</string>
     <string name="preference_streaminfo_category_title">ଷ୍ଟ୍ରିମ୍ ବର୍ଗ ଦେଖାନ୍ତୁ</string>
     <string name="preference_streaminfo_category_summary">ଷ୍ଟ୍ରିମ୍ ବର୍ଗ ମଧ୍ୟ ପ୍ରଦର୍ଶନ କରନ୍ତୁ</string>
-    <string name="toggle_input">ଇନପୁଟ୍ ଟୋଗଲ୍ କରନ୍ତୁ</string>
     <string name="badge_broadcaster">ବ୍ରଡକାଷ୍ଟର୍</string>
     <string name="badge_admin">ଆଡମିନ୍</string>
     <string name="badge_staff">ଷ୍ଟାଫ୍</string>
@@ -795,8 +736,6 @@
     <string name="pick_highlight_color_title">କଷ୍ଟମ ହାଇଲାଇଟ୍ ରଙ୍ଗ ବାଛନ୍ତୁ</string>
     <string name="reset_default_highlight_color">ଡିଫଲ୍ଟ</string>
     <string name="choose_highlight_color">ରଙ୍ଗ ବାଛନ୍ତୁ</string>
-    <string name="toggle_app_bar">ଆପ୍ ବାର ଟୋଗଲ୍ କରନ୍ତୁ</string>
-    <string name="error_with_message">ତ୍ରୁଟି: %s</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
     <string name="onboarding_welcome_body">ଆସନ୍ତୁ ଆପଣଙ୍କୁ ସେଟ ଅପ୍ କରିବା।</string>
@@ -932,7 +871,6 @@
     <string name="cmd_error_whisper_self">ଆପଣ ନିଜକୁ ହୁଇସ୍ପର କରିପାରିବେ ନାହିଁ।</string>
     <string name="cmd_error_no_verified_phone">Twitch ନିୟନ୍ତ୍ରଣ ଅନୁସାରେ, ହୁଇସ୍ପର ପଠାଇବା ପାଇଁ ଆପଣଙ୍କର ଏକ ଯାଞ୍ଚିତ ଫୋନ ନମ୍ବର ଥିବା ଆବଶ୍ୟକ। ଆପଣ Twitch ସେଟିଂସ୍‌ରେ ଫୋନ ନମ୍ବର ଯୋଗ କରିପାରିବେ। https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">ପ୍ରାପ୍ତକର୍ତ୍ତା ଅଜଣା ବ୍ୟକ୍ତିଙ୍କଠାରୁ କିମ୍ବା ଆପଣଙ୍କଠାରୁ ସିଧାସଳଖ ହୁଇସ୍ପରକୁ ଅନୁମତି ଦିଅନ୍ତି ନାହିଁ।</string>
-    <string name="cmd_error_rate_limited">Twitch ଦ୍ବାରା ଆପଣଙ୍କ ହାର ସୀମିତ ହୋଇଛି। କିଛି ସେକେଣ୍ଡ ପରେ ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="cmd_error_whisper_rate_limited">ଆପଣ ଦିନକୁ ସର୍ବାଧିକ 40 ଜଣ ବିଭିନ୍ନ ପ୍ରାପ୍ତକର୍ତ୍ତାଙ୍କୁ ହୁଇସ୍ପର ପଠାଇ ପାରିବେ। ଦୈନିକ ସୀମା ମଧ୍ୟରେ, ଆପଣ ସେକେଣ୍ଡକୁ ସର୍ବାଧିକ 3 ଟି ଏବଂ ମିନିଟ୍‌କୁ ସର୍ବାଧିକ 100 ଟି ହୁଇସ୍ପର ପଠାଇ ପାରିବେ।</string>
     <string name="cmd_error_broadcaster_required">Twitch ନିୟନ୍ତ୍ରଣ ଅନୁସାରେ, ଏହି କମାଣ୍ଡ କେବଳ ବ୍ରଡ୍‌କାଷ୍ଟର ବ୍ୟବହାର କରିପାରିବେ। ଦୟାକରି Twitch ୱେବସାଇଟ୍ ବ୍ୟବହାର କରନ୍ତୁ।</string>
     <string name="cmd_error_already_modded">%1$s ପୂର୍ବରୁ ଏହି ଚ୍ୟାନେଲର ମୋଡେରେଟର ଅଟନ୍ତି।</string>
@@ -952,8 +890,6 @@
     <string name="cmd_error_shoutout_self">ବ୍ରଡ୍‌କାଷ୍ଟର ନିଜକୁ Shoutout ଦେଇପାରିବେ ନାହିଁ।</string>
     <string name="cmd_error_shoutout_not_streaming">ବ୍ରଡ୍‌କାଷ୍ଟର ଲାଇଭ ଷ୍ଟ୍ରିମିଂ କରୁନାହାଁନ୍ତି କିମ୍ବା ଏକ ବା ଅଧିକ ଦର୍ଶକ ନାହାଁନ୍ତି।</string>
     <string name="cmd_error_out_of_range">ସମୟସୀମା ବୈଧ ସୀମାରୁ ବାହାରେ: %1$s।</string>
-    <string name="cmd_error_message_already_processed">ମେସେଜ୍ ପୂର୍ବରୁ ପ୍ରକ୍ରିୟାକୃତ ହୋଇସାରିଛି।</string>
-    <string name="cmd_error_message_not_found">ଲକ୍ଷ୍ୟ ମେସେଜ୍ ମିଳିଲା ନାହିଁ।</string>
     <string name="cmd_error_message_too_large">ଆପଣଙ୍କ ମେସେଜ୍ ବହୁତ ଲମ୍ବା ଥିଲା।</string>
     <string name="cmd_error_chat_rate_limited">ଆପଣଙ୍କ ହାର ସୀମିତ ହୋଇଛି। କିଛି ସମୟ ପରେ ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="cmd_error_target_default">ଲକ୍ଷ୍ୟ ୟୁଜର</string>

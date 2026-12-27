@@ -16,7 +16,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -51,8 +50,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -95,7 +92,6 @@ import com.flxrs.dankchat.preferences.components.SwitchPreferenceItem
 import com.flxrs.dankchat.ui.theme.applyNightMode
 import com.flxrs.dankchat.utils.compose.InputBottomSheet
 import com.flxrs.dankchat.utils.compose.rememberModalSheetState
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
@@ -352,7 +348,6 @@ private fun DisplayCategory(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ThemeCategory(
     theme: ThemePreference,
@@ -363,18 +358,18 @@ private fun ThemeCategory(
 ) {
     val activity = LocalActivity.current as? ComponentActivity
     val scope = rememberCoroutineScope()
-    val themeState = rememberThemeState(theme, trueDarkTheme, isSystemInDarkTheme())
+    val themeEntries = stringArrayResource(R.array.theme_entries).toImmutableList()
+    val trueDarkEnabled = theme == ThemePreference.Dark || (theme == ThemePreference.System && isSystemInDarkTheme())
     val hasCustomAccent = accentColor != null
     PreferenceCategory(
         title = stringResource(R.string.preference_theme_title),
     ) {
         PreferenceListDialog(
             title = stringResource(R.string.preference_theme_title),
-            summary = themeState.summary,
-            isEnabled = themeState.themeSwitcherEnabled,
-            values = themeState.values,
-            entries = themeState.entries,
-            selected = themeState.preference,
+            summary = themeEntries[theme.ordinal],
+            values = ThemePreference.entries.toImmutableList(),
+            entries = themeEntries,
+            selected = theme,
             onChange = { preference ->
                 scope.launch {
                     onInteraction(Theme(preference))
@@ -396,53 +391,9 @@ private fun ThemeCategory(
         SwitchPreferenceItem(
             title = stringResource(R.string.preference_true_dark_theme_title),
             summary = stringResource(R.string.preference_true_dark_theme_summary),
-            isChecked = themeState.trueDarkPreference,
-            isEnabled = themeState.trueDarkEnabled,
+            isChecked = trueDarkEnabled && trueDarkTheme,
+            isEnabled = trueDarkEnabled,
             onClick = { scope.launch { onInteraction(TrueDarkTheme(it)) } },
-        )
-    }
-}
-
-@Immutable
-data class ThemeState(
-    val preference: ThemePreference,
-    val summary: String,
-    val trueDarkPreference: Boolean,
-    val values: ImmutableList<ThemePreference>,
-    val entries: ImmutableList<String>,
-    val themeSwitcherEnabled: Boolean,
-    val trueDarkEnabled: Boolean,
-)
-
-@Composable
-@Stable
-private fun rememberThemeState(
-    theme: ThemePreference,
-    trueDark: Boolean,
-    systemDarkMode: Boolean,
-): ThemeState {
-    LocalContext.current
-    val defaultEntries = stringArrayResource(R.array.theme_entries).toImmutableList()
-    // minSdk 30 always supports light mode and system dark mode
-    stringResource(R.string.preference_dark_theme_entry_title)
-    stringResource(R.string.preference_light_theme_entry_title)
-
-    val (entries, values) =
-        remember {
-            defaultEntries to ThemePreference.entries.toImmutableList()
-        }
-
-    return remember(theme, trueDark) {
-        val selected = if (theme in values) theme else ThemePreference.Dark
-        val trueDarkEnabled = selected == ThemePreference.Dark || (selected == ThemePreference.System && systemDarkMode)
-        ThemeState(
-            preference = selected,
-            summary = entries[values.indexOf(selected)],
-            trueDarkPreference = trueDarkEnabled && trueDark,
-            values = values,
-            entries = entries,
-            themeSwitcherEnabled = true,
-            trueDarkEnabled = trueDarkEnabled,
         )
     }
 }

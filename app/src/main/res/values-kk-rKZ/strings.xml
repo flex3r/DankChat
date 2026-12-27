@@ -7,14 +7,11 @@
     <string name="reload_emotes">Эмоттарды қайта жүктеу</string>
     <string name="reconnect">Қайта қосылу</string>
     <string name="clear_chat">Чатты тазарту</string>
-    <string name="add_dialog_title">Арна қосу</string>
     <string name="edit_dialog_title">Арна атын өзгерту</string>
     <string name="dialog_ok">ОК</string>
     <string name="save">Сақтау</string>
     <string name="dialog_cancel">Болдырмау</string>
     <string name="dialog_dismiss">Жабу</string>
-    <string name="error_dialog_copy">Көшіру</string>
-    <string name="error_dialog_title">Қате ұсталды: %1$s</string>
     <string name="add_channel">Арна қосу</string>
     <string name="add_channels">Арналарды қосу</string>
     <string name="manage_channels">Арналарды басқару</string>
@@ -23,15 +20,12 @@
     <string name="channel">Арна</string>
     <string name="open_channel">Арнаны ашу</string>
     <string name="remove_channel">Арнаны жою</string>
-    <string name="channel_blocked_message">Арна бұғатталды</string>
     <string name="no_channels_added">Қосылған арналар жоқ</string>
     <string name="no_channels_added_body">Сөйлесуді бастау үшін арна қосыңыз</string>
     <string name="enable_channel_notifications">%1$s үшін фондық хабарландыруларды қосу</string>
     <string name="disable_channel_notifications">%1$s үшін фондық хабарландыруларды өшіру</string>
     <string name="channel_background_notifications">Фондық хабарландырулар</string>
-    <string name="confirm_logout_title">Шығуды растау</string>
     <string name="confirm_logout_message">Шынымен шыққыңыз келе ме?</string>
-    <string name="confirm_logout_question">Шығасыз ба?</string>
     <string name="confirm_logout_positive_button">Шығу</string>
     <string name="upload_media">Медиа жүктеу</string>
     <string name="take_picture">Фото түсіру</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Хабар көшірілді</string>
     <string name="snackbar_message_id_copied">Хабарлама ID көшірілді</string>
     <string name="snackbar_link_copied">Сілтеме көшірілді</string>
-    <string name="snackbar_error_copied">Қате туралы ақпарат көшірілді</string>
     <string name="notification_stop">Тоқтату</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat фонда жұмыс істеуде</string>
     <string name="emote_menu_hint">Эмоция мәзірін ашу</string>
     <string name="no_recent_emotes">Соңғы эмоттар жоқ</string>
-    <string name="login_title">Twitch.tv-ге кіру</string>
     <string name="hint_connected">Әңгімеге кірісу</string>
     <string name="hint_disconnected">Ажыратылған</string>
     <string name="hint_not_logged_int">Жүйеге кірмеген</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Алмасу буферіне көшірілді</string>
     <string name="share_upload_copy">URL көшіру</string>
     <string name="snackbar_retry">Қайталап көріңіз</string>
-    <string name="snackbar_data_reloaded">Эмоталар қайта жүктелді</string>
     <string name="snackbar_data_load_failed_cause">Деректер жүктелмеді: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Бірнеше қатемен деректерді жүктеу сәтсіз аяқталды:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">DankChat белгілері</string>
@@ -128,7 +119,6 @@
     <string name="system_message_history_unavailable">Хабарлар журналы қызметі қолжетімсіз</string>
     <string name="system_message_history_recovering">Хабарлар журналы қызметі қалпына келтірілуде, хабарлар журналында бос орындар болуы мүмкін.</string>
     <string name="system_message_history_ignored">Хабарлар тарихы қолжетімді емес, себебі бұл арна қызметтен шығарылған.</string>
-    <string name="system_message_no_history">Сіз ешбір тарихи хабарларды көрмейсіз, себебі сіз соңғы хабарларды біріктіруден бас тарттыңыз.</string>
     <string name="system_message_ffz_emotes_failed">FFZ эмоттарды жүктеу сәтсіз аяқталды (%1$s қатесі)</string>
     <string name="system_message_bttv_emotes_failed">BTTV эмоттарды жүктеу сәтсіз аяқталды (%1$s қатесі)</string>
     <string name="system_message_7tv_emotes_failed">7TV эмоттарды жүктеу сәтсіз аяқталды (%1$s қатесі)</string>
@@ -252,15 +242,10 @@
         <item quantity="one">\u0020(%1$d рет)</item>
         <item quantity="other">\u0020(%1$d рет)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Хабар жойылды &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Жарамсыз regex</string>
     <string name="multi_entry_add_entry">Жазба қосу</string>
     <string name="login_expired">Кіру мерзімі аяқталды! Жүйеге қайта кіріп көріңіз.</string>
-    <string name="message_history_disclaimer_title">Хабар тарихы туралы ескерту</string>
-    <string name="message_history_disclaimer_message">DankChat іске қосылған кезде үшінші тарап қызметінен тарихи хабарларды жүктейді.\nХабарларды алу үшін DankChat сол қызметке ашылған арналардың атауларын жібереді.\nҚызмет көрсету үшін сіз (және басқалар) баратын арналар үшін хабарларды уақытша сақтайды.\n\n- Бұл мүмкіндікті пайдаланбау үшін төменде \"Бастау\" түймесін басыңыз немесе кейінірек хабарды жүктеп алу тарихын өшіруіңізге болады. https://recent-messages.robotty.de/ сайтына кіру арқылы өз арнаңыздың хабарлар тарихын өшіріңіз.</string>
-    <string name="dialog_optin">Қосылу</string>
-    <string name="dialog_optout">Бас тарту</string>
     <string name="more">Көбірек</string>
     <string name="mentions_title">Атаулар / Сыбырлар</string>
     <string name="replies_title">Жауап жібі</string>
@@ -268,15 +253,9 @@
     <string name="notification_whisper_mention">%1$s сізге сыбыр жіберді</string>
     <string name="notification_whisper_conversation_title">\@%1$s жіберген сыбыр</string>
     <string name="mentions">Атаулар</string>
-    <string name="confirm_channel_removal_title">Арнаны жоюды растаңыз</string>
-    <string name="confirm_channel_removal_message">Бұл арнаны шынымен жойғыңыз келе ме?</string>
     <string name="confirm_channel_removal_message_named">\"%1$s\" арнасын шынымен жойғыңыз келе ме?</string>
-    <string name="confirm_channel_removal_question">Бұл арнаны жою керек пе?</string>
-    <string name="confirm_channel_removal_question_named">\"%1$s\" арнасын жою керек пе?</string>
     <string name="confirm_channel_removal_positive_button">Жою</string>
-    <string name="confirm_channel_block_title">Арна бұғаттауын растау</string>
     <string name="confirm_channel_block_message_named">\"%1$s\" арнасын шынымен бұғаттағыңыз келе ме?</string>
-    <string name="confirm_channel_block_question_named">\"%1$s\" арнасын бұғаттау керек пе?</string>
     <string name="user_popup_block">Бұғаттау</string>
     <string name="user_popup_unblock">Бұғаттан шығару</string>
     <string name="user_popup_mention">Пайдаланушыны атап өту</string>
@@ -285,9 +264,6 @@
     <string name="user_popup_created">Жасалған: %1$s</string>
     <string name="user_popup_following_since">%1$s бері жазылуда</string>
     <string name="user_popup_not_following">Жазылмаған</string>
-    <string name="user_popup_avatar_description">Профиль аватар кескіні</string>
-    <string name="user_popup_error">Пайдаланушы деректері жүктелмеді: %1$s</string>
-    <string name="confirm_user_block_title">Бұғаттауды растау</string>
     <string name="confirm_user_block_message">Осы пайдаланушыны бұғаттағыңыз келетініне сенімдісіз бе?</string>
     <string name="confirm_user_block_positive_button">Бұғаттау</string>
     <string name="restart_required">Өзгерістерді қолдану үшін қайта іске қосу қажет</string>
@@ -385,26 +361,14 @@
     <string name="user_popup_delete">Хабарламаны жою</string>
     <string name="user_popup_ban">Тыйым салу</string>
     <string name="user_popup_unban">Тыйымды алу</string>
-    <string name="change_roomstate">Чат режимдері</string>
-    <string name="confirm_user_ban_title">Тыйым салуды растау</string>
     <string name="confirm_user_ban_message">Сіз осы пайдаланушыға тыйым салғыңыз келетініне сенімдісіз бе?</string>
-    <string name="confirm_user_ban_question">Осы пайдаланушыға тыйым салу керек пе?</string>
     <string name="confirm_user_ban_positive_button">Тыйым салу</string>
     <string name="confirm_user_timeout_title">Шектеуді растау</string>
     <string name="confirm_user_timeout_positive_button">Шектеу</string>
-    <string name="confirm_user_delete_title">Хабарды жоюды растау</string>
     <string name="confirm_user_delete_message">Сіз бұл хабарламаны жойғыңыз келетініне сенімдісіз бе?</string>
-    <string name="confirm_user_delete_question">Бұл хабарламаны жою керек пе?</string>
     <string name="confirm_user_delete_positive_button">Жою</string>
     <string name="confirm_pin_title">Бекіту ұзақтығы</string>
     <string name="confirm_pin_positive_button">Бекіту</string>
-    <string name="confirm_clear_chat_question">Чатты тазарту керек пе?</string>
-    <string name="confirm_user_roomstate_title">Чат режимдерін жаңарту</string>
-    <string name="roomstate_emote">Тек эмот</string>
-    <string name="roomstate_subs">Тек жазылушы</string>
-    <string name="roomstate_slow">Баяу режим</string>
-    <string name="roomstate_r9k">R9K режимі</string>
-    <string name="roomstate_follow">Ізбасарлар режимі</string>
     <string name="seconds">Секундтар</string>
     <string name="minutes">Минуттар</string>
     <string name="add_command">Пәрмен қосу</string>
@@ -435,10 +399,6 @@
     <string name="custom_login_error_fallback">Қате: %1$s</string>
     <string name="custom_login_error_empty_token">Токен бос болуы мүмкін емес</string>
     <string name="custom_login_error_invalid_token">Токен жарамсыз</string>
-    <string name="badge_tooltip_moderator">Модератор</string>
-    <string name="badge_tooltip_lead_moderator">Бас модератор</string>
-    <string name="badge_tooltip_predictions">\"%1$s\" деп болжады</string>
-    <string name="badge_tooltip_sub_tier">Деңгей %1$s</string>
     <string name="preference_timestamp_title">Уақыт көрсеткілерін көрсету</string>
     <string name="preference_mention_format_title">Атау пішімі</string>
     <string name="preference_roomstate_title">Чат режимдері туралы ақпаратты көрсету</string>
@@ -455,7 +415,6 @@
     <string name="preference_notification_summary">Бағдарлама фонда болған кезде айтылғанда хабарландырулар жасайды</string>
     <string name="preference_notification_header">Хабарландырулар</string>
     <string name="preference_chat_header">Чат</string>
-    <string name="preference_general_header">Жалпы</string>
     <string name="preference_suggestions_header">Ұсыныстар</string>
     <string name="preference_messages_header">Хабарлар</string>
     <string name="preference_message_tap_action_title">Хабарламаны түрткендегі әрекет</string>
@@ -470,8 +429,6 @@
     <string name="preference_about_header">Қолданба туралы</string>
     <string name="preference_appearance_header">Сыртқы көрінісі</string>
     <string name="preference_about_summary">DankChat %1$s жылғы @flex3rs және салымшылар</string>
-    <string name="preference_show_input_title">Енгізуді көрсету</string>
-    <string name="preference_show_input_summary">Хабарларды жіберу үшін енгізу өрісін көрсетеді</string>
     <string name="preference_follow_system_title">Жүйе әдепкісін қолдану</string>
     <string name="preference_true_dark_theme_title">Amoled қараңғы режим</string>
     <string name="preference_true_dark_theme_summary">OLED экрандар үшін таза қара фон</string>
@@ -570,7 +527,6 @@
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Кезектескен жолдар</string>
     <string name="preference_checkered_lines_summary">Әр жолды әр түрлі фон жарықтығымен бөлу</string>
-    <string name="preference_supibot_suggestions_title">Supibot командасының ұсыныстары</string>
     <string name="preference_scrollback_length_title">Хабарды айналдыру ұзындығы</string>
     <string name="preference_show_username_title">Пайдаланушы аттарын көрсету</string>
     <string name="preference_visible_badges_title">Көрінетін таңбалар</string>
@@ -585,8 +541,6 @@
     <string name="dankchat_badge_save_failed">Таңба таңдауыңызды сақтау мүмкін болмады</string>
     <string name="dankchat_account_manage_title">dank.chat сайтында тіркелгіні басқару</string>
     <string name="dankchat_account_manage_summary">Деректеріңізді жүктеп алыңыз немесе тіркелгіңізді жойыңыз</string>
-    <string name="preference_prefer_emote_suggestions_title">Эмот ұсыныстарына басымдық беру</string>
-    <string name="preference_prefer_emote_suggestions_summary">Эмот ұсыныстарына пайдаланушы ұсыныстарынан жоғары басымдық беру</string>
     <string name="preference_user_long_click_title">Пайдаланушының ұзақ басу әрекеті</string>
     <string name="preference_user_long_click_summary_on">Қысқа басу қалқымалы терезені ашады, ұзақ басу атап өтеді</string>
     <string name="preference_user_long_click_summary_off">Қысқа басу атап өтеді, ұзақ басу қалқымалы терезені ашады</string>
@@ -600,8 +554,6 @@
     <string name="preference_tts_force_english_summary">TTS дауыс тілін жүйе әдепкісі орнына ағылшын тіліне мәжбүрлеу</string>
     <string name="preference_visible_emotes_title">Көрінетін үшінші тарап эмоттары</string>
     <string name="preference_about_tos">Twitch қызмет көрсету шарттары &amp; пайдаланушы саясаты:</string>
-    <string name="preference_show_chip_actions_title">Чип әрекеттерін көрсету</string>
-    <string name="preference_show_chip_actions_summary">Толық экранды, ағындарды қосуға және чат режимдерін реттеуге арналған чиптерді көрсетеді</string>
     <string name="preference_show_character_counter_title">Таңбалар санағышын көрсету</string>
     <string name="preference_show_character_counter_summary">Енгізу өрісінде код нүктелерінің санын көрсетеді</string>
     <string name="preference_show_send_wait_timer_title">Баяу режим мен шектеу кері санағын көрсету</string>
@@ -647,8 +599,6 @@
     <string name="preference_rm_host_title">Реттелмелі соңғы хабарлар хосты</string>
     <string name="preference_developer_category_general">Жалпы</string>
     <string name="preference_developer_category_auth">Аутентификация</string>
-    <string name="preference_eventsub_title">Twitch EventSub қосу</string>
-    <string name="preference_eventsub_summary">Ескірген PubSub орнына нақты уақыттағы оқиғалар үшін EventSub пайдаланады</string>
     <string name="preference_eventsub_debug_title">EventSub жөндеу шығысын қосу</string>
     <string name="preference_eventsub_debug_summary">EventSubқа қатысты жөндеу ақпаратын жүйелік хабарлар ретінде көрсетеді</string>
     <string name="preference_revoke_token_title">Токенді қайтарып алу және қайта іске қосу</string>
@@ -671,12 +621,9 @@
     <string name="preference_stream_extensions_summary">Ағын ойнатқышының үстінен кеңейтімдерді көрсетеді</string>
     <string name="preference_keep_stream_while_typing_title">Теру кезінде ағынды көрсетіп тұру</string>
     <string name="preference_keep_stream_while_typing_summary">Пернетақта немесе эмоция мәзірі чатқа аз орын қалдырса да, ағынды тік бағдарда көрсетеді</string>
-    <string name="preference_show_changelogs">Жаңартудан кейін өзгерістер журналын көрсету</string>
-    <string name="preference_whats_new_header">Не жаңалық</string>
     <string name="preference_custom_login_title">Арнайы кіру</string>
     <string name="preference_bypass_command_handling_title">Twitch пәрменін өңдеуді айналып өтіңіз</string>
     <string name="preference_bypass_command_handling_summary">Twitch пәрмендерін ұстауды өшіреді және олардың орнына чатқа жібереді</string>
-    <string name="preference_chat_send_protocol_category">Чат жіберу протоколы</string>
     <string name="preference_helix_sending_title">Жіберу үшін Helix API пайдалану</string>
     <string name="preference_helix_sending_summary">Чат хабарламаларын IRC орнына Twitch Helix API арқылы жіберу</string>
     <string name="preference_7tv_live_updates_title">7TV тікелей эмот жаңартулары</string>
@@ -701,10 +648,8 @@
     <string name="preference_battery_pause_7tv_title">Тікелей эмот жаңартуларын кідірту</string>
     <string name="preference_battery_pause_7tv_summary">Фондық режимде 7TV тікелей эмот жаңартуларын ажыратады</string>
     <string name="battery_saver_channel_paused">Батареяны үнемдеу үшін чат кідіртілді</string>
-    <string name="reset_media_uploader_dialog_title">Медиа жүктеуші параметрлерін қалпына келтіру</string>
     <string name="reset_media_uploader_dialog_message">Медиа жүктеуші параметрлерін әдепкіге қалпына келтіргіңіз келе ме?</string>
     <string name="reset_media_uploader_dialog_positive">Қалпына келтіру</string>
-    <string name="clear_recent_uploads_dialog_title">Соңғы жүктеулерді тазалау</string>
     <string name="clear_recent_uploads_dialog_message">Жүктеу тарихын тазалағыңыз келе ме? Жүктелген файлдарыңыз жойылмайды.</string>
     <string name="clear">Тазалау</string>
     <string name="pattern">Үлгі</string>
@@ -759,7 +704,6 @@
     <string name="user_display_custom_alias_enable">Арнаулы бүркеншік ат</string>
     <string name="pick_custom_user_color_title">Реттелетін пайдаланушы түсін таңдау</string>
     <string name="custom_user_display_summary">Пайдаланушылар үшін арнайы атау мен түс қосу</string>
-    <string name="reply_to">Жауап беруде</string>
     <string name="message_copy">Хабарды көшіру</string>
     <string name="message_copy_full">Толық хабарды көшіру</string>
     <string name="message_reply">Хабарға жауап беру</string>
@@ -798,7 +742,6 @@
     <string name="crash_report_send">Чат есебі</string>
     <string name="crash_report_send_description">#flex3rs арнасына қосылып, жіберу үшін апат жиынтығын дайындайды</string>
     <string name="crash_report_email">Электрондық пошта есебі</string>
-    <string name="crash_report_email_description">Толық апат есебін электрондық пошта арқылы жіберу</string>
     <string name="crash_email_confirm_title">Апат есебін электрондық пошта арқылы жіберу</string>
     <string name="crash_email_confirm_message">Келесі деректер есепке қосылады:</string>
     <string name="crash_email_confirm_stacktrace">Стек ізі</string>
@@ -807,7 +750,6 @@
     <string name="preference_crash_viewer_summary">Соңғы апат есептерін көру</string>
     <string name="preference_crash_viewer_empty">Апат есептері табылмады</string>
     <string name="crash_viewer_title">Апат есебі</string>
-    <string name="crash_viewer_share">Апат есебін бөлісу</string>
     <string name="crash_viewer_delete">Апат есебін жою</string>
     <string name="crash_viewer_clear_all">Барлығын тазалау</string>
     <string name="crash_viewer_delete_confirm">Бұл апат есебін жою керек пе?</string>
@@ -826,8 +768,6 @@
     <string name="whisper_new_dialog_title">Сыбыр жіберу адресаты</string>
     <string name="whisper_new_dialog_hint">Пайдаланушы аты</string>
     <string name="whisper_new_dialog_start">Бастау</string>
-    <string name="reply_thread_not_found">Жауап беру жібі табылмады</string>
-    <string name="message_not_found">Хабарлама табылмады</string>
     <string name="emote_sheet_use">Эмотты пайдалану</string>
     <string name="emote_sheet_copy">Көшіру</string>
     <string name="emote_sheet_open_link">Эмот сілтемесін ашу</string>
@@ -844,12 +784,6 @@
     <string name="emote_sheet_alias_of">%1$s бүркеншік аты</string>
     <string name="emote_sheet_created_by">%1$s жасаған</string>
     <string name="emote_sheet_zero_width_emote">(Нөл ені)</string>
-    <string name="emote_copied">Эмот көшірілді</string>
-    <string name="changelog_sheet_title">DankChat жаңартылды!</string>
-    <string name="changelog_sheet_subtitle">v%1$s нұсқасындағы жаңалықтар:</string>
-    <string name="confirm_login_cancel_title">Кіруден бас тартуды растау</string>
-    <string name="confirm_login_cancel_message">Кіру процесінен бас тартқыңыз келетініне сенімдісіз бе?</string>
-    <string name="confirm_login_cancel_positive_button">Кіруден бас тарту</string>
     <string name="login_menu_zoom_out">Кішірейту</string>
     <string name="login_menu_zoom_in">Үлкейту</string>
     <string name="back">Артқа</string>
@@ -857,10 +791,6 @@
     <plurals name="viewers_and_uptime">
         <item quantity="one">%1$d көрермен %2$s уақыт бойы тікелей</item>
         <item quantity="other">%1$d көрермен %2$s уақыт бойы тікелей</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d ай</item>
-        <item quantity="other">%d ай</item>
     </plurals>
     <string name="open_source_licenses">Ашық бастапқы код лицензиялары</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -875,7 +805,6 @@
     <string name="stream_info_uptime">Эфир уақыты</string>
     <string name="preference_streaminfo_category_title">Ағын санатын көрсету</string>
     <string name="preference_streaminfo_category_summary">Ағын санатын да көрсетеді</string>
-    <string name="toggle_input">Енгізуді қосу/өшіру</string>
     <string name="badge_broadcaster">Стример</string>
     <string name="badge_admin">Әкімші</string>
     <string name="badge_staff">Қызметкер</string>
@@ -890,8 +819,6 @@
     <string name="choose_highlight_color">Түс таңдау</string>
     <string name="color_picker_brightness">Жарықтылық</string>
     <string name="color_picker_opacity">Мөлдірсіздік</string>
-    <string name="toggle_app_bar">Қолданба тақтасын қосу/өшіру</string>
-    <string name="error_with_message">Қате: %s</string>
     <string name="something_went_wrong">Бірдеңе дұрыс болмады</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1028,7 +955,6 @@
     <string name="cmd_error_whisper_self">Өзіңізге сыбыр жібере алмайсыз.</string>
     <string name="cmd_error_no_verified_phone">Twitch шектеулеріне байланысты сыбыр жіберу үшін расталған телефон нөмірі қажет. Телефон нөмірін Twitch параметрлерінде қосуға болады. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Алушы бөтен адамдардан немесе сізден тікелей сыбырларға рұқсат бермейді.</string>
-    <string name="cmd_error_rate_limited">Twitch сіздің жылдамдығыңызды шектеді. Бірнеше секундтан кейін қайталаңыз.</string>
     <string name="cmd_error_whisper_rate_limited">Күніне ең көбі 40 бірегей алушыға сыбыр жібере аласыз. Күндік лимит шегінде секундына ең көбі 3 сыбыр және минутына ең көбі 100 сыбыр жібере аласыз.</string>
     <string name="cmd_error_broadcaster_required">Twitch шектеулеріне байланысты бұл пәрменді тек стример пайдалана алады. Twitch веб-сайтын пайдаланыңыз.</string>
     <string name="cmd_error_already_modded">%1$s қазірдің өзінде осы арнаның модераторы.</string>
@@ -1048,8 +974,6 @@
     <string name="cmd_error_shoutout_self">Стример өзіне шаутаут бере алмайды.</string>
     <string name="cmd_error_shoutout_not_streaming">Стример тікелей эфирде емес немесе бір немесе одан көп көрермені жоқ.</string>
     <string name="cmd_error_out_of_range">Ұзақтық жарамды ауқымнан тыс: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Хабарлама бұрыннан өңделген.</string>
-    <string name="cmd_error_message_not_found">Мақсатты хабарлама табылмады.</string>
     <string name="cmd_error_message_too_large">Хабарламаңыз тым ұзын.</string>
     <string name="cmd_error_chat_rate_limited">Жылдамдығыңыз шектелді. Біраз уақыттан кейін қайталаңыз.</string>
     <string name="cmd_error_target_default">Мақсатты пайдаланушы</string>

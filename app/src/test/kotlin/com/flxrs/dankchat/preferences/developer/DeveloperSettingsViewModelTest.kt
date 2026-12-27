@@ -7,7 +7,6 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
@@ -22,7 +21,6 @@ import org.junit.jupiter.api.Test
 import java.io.IOException
 import kotlin.test.assertEquals
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class DeveloperSettingsViewModelTest {
     private val authApiClient: AuthApiClient = mockk()
     private val authDataStore: AuthDataStore =

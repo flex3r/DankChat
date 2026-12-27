@@ -8,8 +8,6 @@ import com.flxrs.dankchat.data.api.eventapi.dto.messages.notification.ChannelMod
 import com.flxrs.dankchat.data.irc.IrcMessage
 import com.flxrs.dankchat.data.toDisplayName
 import com.flxrs.dankchat.data.toUserName
-import com.flxrs.dankchat.data.twitch.pubsub.dto.moderation.ModerationActionData
-import com.flxrs.dankchat.data.twitch.pubsub.dto.moderation.ModerationActionType
 import com.flxrs.dankchat.utils.DateTimeUtils
 import com.flxrs.dankchat.utils.TextResource
 import kotlinx.collections.immutable.persistentListOf
@@ -460,33 +458,6 @@ data class ModerationMessage(
         }
 
         fun parseModerationAction(
-            timestamp: Instant,
-            channel: UserName,
-            data: ModerationActionData,
-        ): ModerationMessage {
-            val seconds = data.args?.getOrNull(1)?.toIntOrNull()
-            val targetUser = parseTargetUser(data)
-            val targetMsgId = parseTargetMsgId(data)
-            val reason = parseReason(data)
-            val action = data.moderationAction.toAction(seconds)
-
-            return ModerationMessage(
-                timestamp = timestamp.toEpochMilliseconds(),
-                id = data.msgId ?: UUID.randomUUID().toString(),
-                channel = channel,
-                action = action,
-                creatorUser = data.creator,
-                creatorUserDisplay = data.creator?.toDisplayName(),
-                targetUser = targetUser,
-                targetUserDisplay = targetUser?.toDisplayName(),
-                targetMsgId = targetMsgId,
-                reason = reason,
-                eventStackCount = if (data.targetUserName != null && action is Action.Timeout) 1 else 0,
-                fromEventSource = true,
-            )
-        }
-
-        fun parseModerationAction(
             id: String,
             timestamp: Instant,
             channel: UserName,
@@ -526,16 +497,6 @@ data class ModerationMessage(
         // timestamp is slightly after the start of the timeout
         private fun Duration.toRoundedSeconds(): Int = toDouble(DurationUnit.SECONDS).roundToInt()
 
-        private fun parseReason(data: ModerationActionData): String? = when (data.moderationAction) {
-            ModerationActionType.Ban,
-            ModerationActionType.Delete,
-            -> data.args?.getOrNull(1)
-
-            ModerationActionType.Timeout -> data.args?.getOrNull(2)
-
-            else -> null
-        }
-
         private fun parseReason(data: ChannelModerateDto): String? = when (data.action) {
             ChannelModerateAction.Ban -> data.ban?.reason
 
@@ -560,11 +521,6 @@ data class ModerationMessage(
             else -> null
         }
 
-        private fun parseTargetUser(data: ModerationActionData): UserName? = when (data.moderationAction) {
-            ModerationActionType.Delete -> data.args?.getOrNull(0)?.toUserName()
-            else -> data.targetUserName
-        }
-
         private fun parseTargetUser(data: ChannelModerateDto): Pair<UserName, DisplayName>? = when (data.action) {
             ChannelModerateAction.Timeout -> data.timeout?.let { it.userLogin to it.userName }
             ChannelModerateAction.Untimeout -> data.untimeout?.let { it.userLogin to it.userName }
@@ -586,26 +542,10 @@ data class ModerationMessage(
             else -> null
         }
 
-        private fun parseTargetMsgId(data: ModerationActionData): String? = when (data.moderationAction) {
-            ModerationActionType.Delete -> data.args?.getOrNull(2)
-            else -> null
-        }
-
         private fun parseTargetMsgId(data: ChannelModerateDto): String? = when (data.action) {
             ChannelModerateAction.Delete -> data.delete?.messageId
             ChannelModerateAction.SharedChatDelete -> data.sharedChatDelete?.messageId
             else -> null
-        }
-
-        private fun ModerationActionType.toAction(seconds: Int?) = when (this) {
-            ModerationActionType.Timeout -> Action.Timeout(duration = seconds?.let(::formatSecondsDuration) ?: TextResource.Plain(""))
-            ModerationActionType.Untimeout -> Action.Untimeout
-            ModerationActionType.Ban -> Action.Ban
-            ModerationActionType.Unban -> Action.Unban
-            ModerationActionType.Mod -> Action.Mod
-            ModerationActionType.Unmod -> Action.Unmod
-            ModerationActionType.Clear -> Action.Clear
-            ModerationActionType.Delete -> Action.Delete
         }
 
         private fun ChannelModerateAction.toAction(

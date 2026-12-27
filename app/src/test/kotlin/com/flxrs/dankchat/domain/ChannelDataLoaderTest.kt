@@ -22,7 +22,6 @@ import io.mockk.mockk
 import io.mockk.runs
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -33,7 +32,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @ExtendWith(MockKExtension::class)
 internal class ChannelDataLoaderTest {
     private val testDispatcher = UnconfinedTestDispatcher()
@@ -246,6 +244,5 @@ internal class ChannelDataLoaderTest {
         val result = loader.loadChannelBadges(testChannel, testChannelId)
 
         assertIs<ChannelLoadingFailure.Badges>(result)
-        assertEquals(testChannel, result.channel)
     }
 }

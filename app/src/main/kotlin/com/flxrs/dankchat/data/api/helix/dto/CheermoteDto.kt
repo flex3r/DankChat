@@ -1,10 +1,8 @@
 package com.flxrs.dankchat.data.api.helix.dto
 
-import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-@Keep
 @Serializable
 data class CheermoteSetDto(
     val prefix: String,
@@ -13,7 +11,6 @@ data class CheermoteSetDto(
     val order: Int,
 )
 
-@Keep
 @Serializable
 data class CheermoteTierDto(
     @SerialName("min_bits") val minBits: Int,
@@ -22,14 +19,12 @@ data class CheermoteTierDto(
     val images: CheermoteTierImagesDto,
 )
 
-@Keep
 @Serializable
 data class CheermoteTierImagesDto(
     val dark: CheermoteThemeImagesDto,
     val light: CheermoteThemeImagesDto,
 )
 
-@Keep
 @Serializable
 data class CheermoteThemeImagesDto(
     val animated: Map<String, String>,

@@ -229,7 +229,6 @@ fun MessageHistorySheet(
                                         channel = ch?.let { UserName(it) },
                                         fullMessage = fullMessage,
                                         canModerate = false,
-                                        canCopy = true,
                                         canJump = true,
                                     ),
                                 )

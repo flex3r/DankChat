@@ -8,7 +8,6 @@ import com.flxrs.dankchat.data.twitch.message.PrivMessage
 import com.flxrs.dankchat.di.DispatchersProvider
 import io.mockk.every
 import io.mockk.mockk
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.jupiter.api.Test
@@ -16,7 +15,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class UserDisplayRepositoryTest {
     private val userDisplayDao: UserDisplayDao = mockk()
     private val dispatchersProvider: DispatchersProvider = mockk { every { default } returns UnconfinedTestDispatcher() }

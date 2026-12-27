@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.data.api.shared.dto
 
-import androidx.annotation.Keep
 import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.UserId
 import com.flxrs.dankchat.data.UserName
@@ -12,7 +11,6 @@ import kotlinx.serialization.Serializable
  * Structured chat message fragment as used by Helix (e.g. Get Pinned Chat Message) and EventSub
  * chat payloads, both share the same schema.
  */
-@Keep
 @Serializable
 data class MessageFragmentDto(
     // Unknown fragment types are coerced to Text
@@ -23,7 +21,6 @@ data class MessageFragmentDto(
     @SerialName("mention") val mention: MentionFragmentDto? = null,
 )
 
-@Keep
 @Serializable
 enum class MessageFragmentTypeDto {
     @SerialName("text")
@@ -39,7 +36,6 @@ enum class MessageFragmentTypeDto {
     Mention,
 }
 
-@Keep
 @Serializable
 data class EmoteFragmentDto(
     @SerialName("id") val id: String,
@@ -48,7 +44,6 @@ data class EmoteFragmentDto(
     @SerialName("format") val format: List<String> = emptyList(),
 )
 
-@Keep
 @Serializable
 data class CheermoteFragmentDto(
     @SerialName("prefix") val prefix: String,
@@ -56,7 +51,6 @@ data class CheermoteFragmentDto(
     @SerialName("tier") val tier: Int,
 )
 
-@Keep
 @Serializable
 data class MentionFragmentDto(
     @SerialName("user_id") val userId: UserId,

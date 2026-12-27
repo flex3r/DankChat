@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -83,7 +82,6 @@ import com.flxrs.dankchat.preferences.components.PreferenceCategory
 import com.flxrs.dankchat.preferences.components.PreferenceItem
 import com.flxrs.dankchat.preferences.components.SwitchPreferenceItem
 import com.flxrs.dankchat.preferences.developer.DeveloperSettingsInteraction.EventSubDebugOutput
-import com.flxrs.dankchat.preferences.developer.DeveloperSettingsInteraction.EventSubEnabled
 import com.flxrs.dankchat.preferences.developer.customlogin.CustomLoginState
 import com.flxrs.dankchat.preferences.developer.customlogin.CustomLoginViewModel
 import com.flxrs.dankchat.utils.compose.ConfirmationBottomSheet
@@ -146,7 +144,6 @@ fun DeveloperSettingsScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DeveloperSettingsContent(
     settings: DeveloperSettings,
@@ -403,18 +400,9 @@ private fun DeveloperSettingsContent(
                         onInteraction(DeveloperSettingsInteraction.ChatSendProtocolChanged(protocol))
                     },
                 )
-                if (!settings.isPubSubShutdown) {
-                    SwitchPreferenceItem(
-                        title = stringResource(R.string.preference_eventsub_title),
-                        summary = stringResource(R.string.preference_eventsub_summary),
-                        isChecked = settings.shouldUseEventSub,
-                        onClick = { onInteraction(EventSubEnabled(it)) },
-                    )
-                }
                 SwitchPreferenceItem(
                     title = stringResource(R.string.preference_eventsub_debug_title),
                     summary = stringResource(R.string.preference_eventsub_debug_summary),
-                    isEnabled = settings.shouldUseEventSub,
                     isChecked = settings.eventSubDebugOutput,
                     onClick = { onInteraction(EventSubDebugOutput(it)) },
                 )
@@ -455,7 +443,6 @@ private fun DeveloperSettingsContent(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CustomRecentMessagesHostBottomSheet(
     initialHost: String,
@@ -505,7 +492,6 @@ private fun CustomRecentMessagesHostBottomSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CustomLoginBottomSheet(
     onDismissRequest: () -> Unit,
@@ -647,7 +633,6 @@ private fun CustomLoginBottomSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ShowScopesBottomSheet(
     scopes: String,

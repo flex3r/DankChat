@@ -29,7 +29,6 @@ class OnboardingDataStore(
             override suspend fun migrate(currentData: OnboardingSettings): OnboardingSettings = currentData.copy(
                 hasCompletedOnboarding = true,
                 hasRunExistingUserMigration = true,
-                hasShownAddChannelHint = true,
                 hasShownToolbarHint = true,
             )
 

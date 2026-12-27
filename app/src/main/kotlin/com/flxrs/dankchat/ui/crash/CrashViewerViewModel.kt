@@ -39,11 +39,6 @@ class CrashViewerViewModel(
         return "DankChat Crash Report [${userName.orEmpty()}] - $exceptionType"
     }
 
-    fun buildChatReportMessage(): String? {
-        val entry = crashEntry ?: return null
-        return crashRepository.buildCrashReportMessage(entry)
-    }
-
     fun getLatestLogFile(): File? = logRepository.getLatestLogFile()
 
     fun deleteCrash() {

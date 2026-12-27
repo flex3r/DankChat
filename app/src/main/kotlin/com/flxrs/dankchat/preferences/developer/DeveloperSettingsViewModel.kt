@@ -60,13 +60,6 @@ class DeveloperSettingsViewModel(
                     _events.emit(DeveloperSettingsEvent.RestartRequired)
                 }
 
-                is DeveloperSettingsInteraction.EventSubEnabled -> {
-                    developerSettingsDataStore.update { it.copy(eventSubEnabled = interaction.value) }
-                    if (initial.eventSubEnabled != interaction.value) {
-                        _events.emit(DeveloperSettingsEvent.RestartRequired)
-                    }
-                }
-
                 is DeveloperSettingsInteraction.EventSubDebugOutput -> {
                     developerSettingsDataStore.update { it.copy(eventSubDebugOutput = interaction.value) }
                 }
@@ -100,7 +93,6 @@ class DeveloperSettingsViewModel(
                     onboardingDataStore.update {
                         it.copy(
                             featureTourVersion = 0,
-                            hasShownAddChannelHint = false,
                             hasShownToolbarHint = false,
                         )
                     }

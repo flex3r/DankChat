@@ -7,13 +7,10 @@
     <string name="reload_emotes">Muat ulang emotikon</string>
     <string name="reconnect">Muat ulang</string>
     <string name="clear_chat">Bersihkan chat</string>
-    <string name="add_dialog_title">Tambah kanal</string>
     <string name="edit_dialog_title">Ubah nama kanal</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Batal</string>
     <string name="dialog_dismiss">Lupakan</string>
-    <string name="error_dialog_copy">Salin</string>
-    <string name="error_dialog_title">Pengecualian %1$s</string>
     <string name="add_channel">Tambah kanal</string>
     <string name="manage_channels">Atur kanal</string>
     <string name="report_channel">Laporkan kanal</string>
@@ -21,9 +18,7 @@
     <string name="channel">Kanal</string>
     <string name="open_channel">Buka kanal</string>
     <string name="remove_channel">Hapus kanal</string>
-    <string name="channel_blocked_message">Kanal diblokir</string>
     <string name="no_channels_added">Tidak ada kanal yang ditambahkan</string>
-    <string name="confirm_logout_title">Konfirmasi keluar</string>
     <string name="confirm_logout_message">Apakah kamu yakin ingin keluar?</string>
     <string name="confirm_logout_positive_button">Keluar</string>
     <string name="upload_media">Unggah media</string>
@@ -36,12 +31,10 @@
     <string name="external_upload_disclaimer">Hosting eksternal disediakan oleh %1$s risiko penggunaan ditanggung anda sendiri.</string>
     <string name="nuuls_upload_title">Unggah media kustom</string>
     <string name="snackbar_message_copied">Pesan disalin</string>
-    <string name="snackbar_error_copied">Informasi error disalin</string>
     <string name="notification_stop">Berhenti</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat berjalan di belakang layar</string>
     <string name="emote_menu_hint">Buka menu emotikon</string>
-    <string name="login_title">Masuk ke Twitch.tv</string>
     <string name="hint_connected">Mulai chatting</string>
     <string name="hint_disconnected">Terputus</string>
     <!-- Send errors -->
@@ -64,9 +57,6 @@
     <string name="user_popup_created">Dibuat: %1$s</string>
     <string name="user_popup_following_since">Mengikuti dari %1$s</string>
     <string name="user_popup_not_following">Tidak mengikuti</string>
-    <string name="user_popup_avatar_description">Gambar profil</string>
-    <string name="user_popup_error">Gagal memuat data pengguna: %1$s</string>
-    <string name="confirm_user_block_title">Konfirmasi blokir</string>
     <string name="confirm_user_block_message">Apakah kamu yakin ingin memblokir pengguna ini?</string>
     <string name="confirm_user_block_positive_button">Blokir</string>
     <string name="restart_required">Mulai ulang dibutuhkan untuk menyimpan perubahan</string>

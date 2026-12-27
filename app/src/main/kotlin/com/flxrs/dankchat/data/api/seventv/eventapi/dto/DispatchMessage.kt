@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.data.api.seventv.eventapi.dto
 
-import androidx.annotation.Keep
 import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.api.seventv.dto.SevenTVEmoteDto
 import kotlinx.serialization.SerialName
@@ -85,7 +84,6 @@ data class EmoteSetChangeField(
     @SerialName("old_value") val oldValue: EmoteSet,
 ) : UserChangeField
 
-@Keep
 @Serializable
 @SerialName("emote_set_id")
 data object EmoteSetIdChangeField : UserChangeField

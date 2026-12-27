@@ -25,10 +25,6 @@ sealed interface DeveloperSettingsInteraction {
         val host: String,
     ) : DeveloperSettingsInteraction
 
-    data class EventSubEnabled(
-        val value: Boolean,
-    ) : DeveloperSettingsInteraction
-
     data class EventSubDebugOutput(
         val value: Boolean,
     ) : DeveloperSettingsInteraction

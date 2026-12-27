@@ -7,13 +7,10 @@
     <string name="reload_emotes">بارگذاری مجدد ایموت ها</string>
     <string name="reconnect">اتصال مجدد</string>
     <string name="clear_chat">پاک کردن چت</string>
-    <string name="add_dialog_title">افزودن کانال</string>
     <string name="edit_dialog_title">تغییر نام کانال</string>
     <string name="dialog_ok">تایید</string>
     <string name="dialog_cancel">انصراف</string>
     <string name="dialog_dismiss">معاف کردن</string>
-    <string name="error_dialog_copy">رونوشت</string>
-    <string name="error_dialog_title">Caught exception: %1$s</string>
     <string name="add_channel">افزودن کانال</string>
     <string name="manage_channels">مدیریت کانال ها</string>
     <string name="report_channel">گزارش تخلف کانال</string>
@@ -21,9 +18,7 @@
     <string name="channel">کانال</string>
     <string name="open_channel">باز کردن کانال</string>
     <string name="remove_channel">حذف کانال</string>
-    <string name="channel_blocked_message">کانال بلاک شد</string>
     <string name="no_channels_added">هیچ کانالی اضافه نشده</string>
-    <string name="confirm_logout_title">تایید خروج</string>
     <string name="confirm_logout_message">آیا مطمئن هستید که می خواهید خارج شوید؟</string>
     <string name="confirm_logout_positive_button">خروج</string>
     <string name="upload_media">آپلود رسانه</string>
@@ -37,12 +32,10 @@
     <string name="nuuls_upload_title">آپلود کننده رسانه‌ی سفارشی</string>
     <string name="snackbar_message_copied">پیام کپی شد</string>
     <string name="snackbar_message_id_copied">ای دی پیام کپی شد</string>
-    <string name="snackbar_error_copied">اطلاعات خطا کپی شد</string>
     <string name="notification_stop">توقف</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat در پس‌زمینه در حال اجرا است</string>
     <string name="emote_menu_hint">منوی ایموت‌ها را باز کنید</string>
-    <string name="login_title">ورود به Twitch.tv</string>
     <string name="hint_connected">شروع چت کردن</string>
     <string name="hint_disconnected">قطع اتصال</string>
     <string name="hint_not_logged_int">وارد نشده‌اید</string>
@@ -53,7 +46,6 @@
     <string name="snackbar_upload_failed">خطا در حین آپلود</string>
     <string name="snackbar_upload_failed_cause">خطا در هنگام آپلود: %1$s</string>
     <string name="snackbar_retry">تلاش مجدد</string>
-    <string name="snackbar_data_reloaded">ایموت ها دوباره بارگیری شدند</string>
     <string name="snackbar_data_load_failed_cause">بارگیری داده‌ها ناموفق بود: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">بارگیری داده با چندین خطا ناموفق بود:\n%1$s</string>
     <string name="snackbar_paste">جای گذاری</string>
@@ -69,7 +61,6 @@
     <string name="system_message_history_unavailable">سرویس تاریخچه پیام در دسترس نیست</string>
     <string name="system_message_history_recovering">سرویس تاریخچه پیام در حال بازیابی است، ممکن است در تاریخچه پیام شکاف‌هایی وجود داشته باشد.</string>
     <string name="system_message_history_ignored">تاریخچه پیام در دسترس نیست زیرا این کانال از خدمات مستثنی شده است.</string>
-    <string name="system_message_no_history">شما هیچ تاریخ پیامی را نمی‌بینید چون از ادغام پیام‌های اخیر خارج شده‌اید.</string>
     <string name="system_message_ffz_emotes_failed">بارگیری ایموت‌های FFZ ناموفق بود (خطا %1$s)</string>
     <string name="system_message_bttv_emotes_failed">بارگیری ایموت‌های BTTV ناموفق بود (خطا %1$s)</string>
     <string name="system_message_7tv_emotes_failed">بارگیری ایموت‌های 7TV ناموفق بود (خطا %1$s)</string>
@@ -94,25 +85,17 @@
     <!-- Shared chat -->
     <!-- Helper: message + count concatenation -->
     <!-- Parenthetical count (appended after complete sentences, safe for all languages) -->
-    <string name="timed_out_message">&lt; پیام حذف شده &gt;</string>
     <string name="multi_entry_header_regex">عبارت باقاعده</string>
     <string name="multi_entry_add_entry">اضافه کردن ورودی</string>
     <string name="login_expired">زمان ورود منقضی شده است! دوباره وارد شوید.</string>
-    <string name="message_history_disclaimer_title">راهنمای اخطار تاریخچه پیام</string>
-    <string name="message_history_disclaimer_message">DankChat پیام‌های تاریخی را از یک سرویس شخص ثالث هنگام راه‌اندازی بارگذاری می‌کند.\nبرای دریافت پیام‌ها، DankChat نام کانال‌هایی که باز کرده‌اید را به آن سرویس ارسال می‌کند.\nاین سرویس به‌طور موقت پیام‌ها را برای کانال‌هایی که شما (و دیگران) بازدید می‌کنید ذخیره می‌کند تا این خدمات را ارائه دهد.\n\n- برای استفاده نکردن از این ویژگی، پایین روی \"Opt-Out\" کلیک کنید یا بارگذاری تاریخچه پیام را در تنظیمات غیرفعال کنید.\n- شما می‌توانید درباره این سرویس بیشتر بدانید و تاریخچه پیام را برای کانال خود غیرفعال کنید با مراجعه به https://recent-messages.robotty.de/</string>
-    <string name="dialog_optin">شرکت کردن</string>
-    <string name="dialog_optout">کناره گیری کردن</string>
     <string name="more">بیشتر</string>
     <string name="mentions_title">منشن ها / پیام خصوصی</string>
     <string name="replies_title">پاسخ به موضوع</string>
     <string name="whispers">زمزمه‌ها</string>
     <string name="notification_whisper_mention">%1$s به شما یک زمزمه فرستاد.</string>
     <string name="mentions">منشن ها</string>
-    <string name="confirm_channel_removal_title">تأیید حذف کانال</string>
-    <string name="confirm_channel_removal_message">آیا مطمئن هستید که می‌خواهید این کانال را حذف کنید؟</string>
     <string name="confirm_channel_removal_message_named">\"آیا مطمئن هستید که می‌خواهید کانال \"%1$s\" را حذف کنید؟</string>
     <string name="confirm_channel_removal_positive_button">پاک کردن</string>
-    <string name="confirm_channel_block_title">بلاک کانال را تأیید کنید</string>
     <string name="confirm_channel_block_message_named">\"آیا مطمئن هستید که می‌خواهید کانال \"%1$s\" را بلاک کنید؟</string>
     <string name="user_popup_block">بلاک</string>
     <string name="user_popup_unblock">آنبلاک</string>
@@ -121,9 +104,6 @@
     <string name="user_popup_created">ایجاد شده: %1$s</string>
     <string name="user_popup_following_since">دنبال میکند از %1$s</string>
     <string name="user_popup_not_following">دنبال نکردن</string>
-    <string name="user_popup_avatar_description">تصویر آواتار پروفایل</string>
-    <string name="user_popup_error">بارگذاری داده‌های کاربر ناموفق بود: %1$s</string>
-    <string name="confirm_user_block_title">تایید بلاک</string>
     <string name="confirm_user_block_message">آیا مطمئن هستید که می‌خواهید این کاربر را بلاک کنید؟</string>
     <string name="confirm_user_block_positive_button">بلاک</string>
     <string name="restart_required">برای اعمال تغییرات، نیاز به راه‌اندازی مجدد است</string>
@@ -145,21 +125,12 @@
     <string name="user_popup_delete">حذف پیام</string>
     <string name="user_popup_ban">بن</string>
     <string name="user_popup_unban">آن بن</string>
-    <string name="change_roomstate">حالت‌های چت</string>
-    <string name="confirm_user_ban_title">تأیید بن</string>
     <string name="confirm_user_ban_message">آیا مطمئن هستید که می‌خواهید این کاربر را بن کنید؟ </string>
     <string name="confirm_user_ban_positive_button">بن</string>
     <string name="confirm_user_timeout_title">تأیید تایم اوت</string>
     <string name="confirm_user_timeout_positive_button">تایم اوت</string>
-    <string name="confirm_user_delete_title">تأیید حذف پیام</string>
     <string name="confirm_user_delete_message">آیا مطمئن هستید که می‌خواهید این پیام را حذف کنید؟</string>
     <string name="confirm_user_delete_positive_button">حذف</string>
-    <string name="confirm_user_roomstate_title">به‌روزرسانی حالت‌های چت</string>
-    <string name="roomstate_emote">فقط ایموت‌ها</string>
-    <string name="roomstate_subs">فقط سابسکرایبر ها </string>
-    <string name="roomstate_slow">اسلو مود</string>
-    <string name="roomstate_r9k">حالت R9K</string>
-    <string name="roomstate_follow">فالوور مود</string>
     <string name="seconds">ثانیه</string>
     <string name="minutes">دقیقه</string>
     <string name="add_command">افزودن یک کامند</string>
@@ -187,9 +158,6 @@
     <string name="custom_login_error_fallback">خطا: %1$s</string>
     <string name="custom_login_error_empty_token">توکن نمی تواند خالی باشد</string>
     <string name="custom_login_error_invalid_token">توکن معتبر نیست.</string>
-    <string name="badge_tooltip_moderator">مادریتور</string>
-    <string name="badge_tooltip_predictions">پیش‌بینی شده \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">تیر %1$s</string>
     <string name="preference_timestamp_title">نمایش زمان</string>
     <string name="preference_mention_format_title">فرمت منشن</string>
     <string name="preference_roomstate_title">نمایش اطلاعات حالت‌های چت</string>
@@ -200,12 +168,9 @@
     <string name="preference_notification_summary">ایجاد اعلان هنگامی که برنامه در پس‌زمینه است</string>
     <string name="preference_notification_header">اعلان‌ها</string>
     <string name="preference_chat_header">چت</string>
-    <string name="preference_general_header">عمومی</string>
     <string name="preference_about_header">درباره</string>
     <string name="preference_appearance_header">ظاهر</string>
     <string name="preference_about_summary">DankChat %1$s ساخته شده توسط @flex3rs و مشارکت کنندگان</string>
-    <string name="preference_show_input_title">نمایش ورودی</string>
-    <string name="preference_show_input_summary">فیلد ورودی برای ارسال پیام را نمایش می دهد</string>
     <string name="preference_follow_system_title">دنبال کردن پیش فرض سیستم</string>
     <string name="preference_true_dark_theme_title">اجبار تم تیره</string>
     <string name="preference_true_dark_theme_summary">اجبار رنگ سیاه پس‌زمینه چت </string>
@@ -247,12 +212,9 @@
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">خطوط شطرنجی</string>
     <string name="preference_checkered_lines_summary">جدا کردن هر خط با روشنایی متفاوت پس زمینه  </string>
-    <string name="preference_supibot_suggestions_title">پیشنهاد دستورهای Supibot</string>
     <string name="preference_scrollback_length_title">طول پیام های قبلی</string>
     <string name="preference_show_username_title">نمایش نام کاربران</string>
     <string name="preference_visible_badges_title">نشان‌های قابل مشاهده</string>
-    <string name="preference_prefer_emote_suggestions_title">ترجیح پیشنهاد ایموت</string>
-    <string name="preference_prefer_emote_suggestions_summary">اولویت‌بندی پیشنهاد ایموت نسبت به پیشنهاد نام‌ کاربر</string>
     <string name="preference_user_long_click_title">رفتار کلیک طولانی نام کاربر</string>
     <string name="preference_user_long_click_summary_on">کلیک معمولی پاپ آپ را باز میکند، کلیک طولانی منشن میکند.</string>
     <string name="preference_user_long_click_summary_off">کلیک معمولی منشن میکند، کلیک طولانی پاپ آپ را باز میکند.</string>
@@ -260,8 +222,6 @@
     <string name="preference_tts_force_english_summary">زبان صدای TTS را به انگلیسی به جای پیش‌فرض سیستم تنظیم کنید.</string>
     <string name="preference_visible_emotes_title">مشاهده ایموت های شخص ثالث</string>
     <string name="preference_about_tos">شرایط استفاده از خدمات و سیاست کاربر توییچ</string>
-    <string name="preference_show_chip_actions_title">نمایش چیپ اکشن ها</string>
-    <string name="preference_show_chip_actions_summary">چیپ‌ها را برای تغییر حالت تمام صفحه، استریم ها و تنظیم حالت های چت را نشان می‌دهد</string>
     <string name="preference_uploader_header">آپلود کننده رسانه</string>
     <string name="preference_uploader_configure_title">تنظیم کردن آپلود کننده</string>
     <string name="preference_uploader_recent_uploads_title">آپلودهای اخیر</string>
@@ -283,8 +243,6 @@
     <string name="oauth_expired_message">توکن ورود شما منقضی شده است! لطفاً دوباره وارد شوید.</string>
     <string name="oauth_expired_login_again">ورود دوباره</string>
     <string name="oauth_verify_failed">تأیید توکن ورود ناموفق بود، اتصال خود را بررسی کنید.</string>
-    <string name="preference_show_changelogs">نمایش لاگ‌های تغییرات پس از به‌روزرسانی</string>
-    <string name="preference_whats_new_header">ویژگی های جدید</string>
     <string name="preference_custom_login_title">ورود سفارشی</string>
     <string name="preference_bypass_command_handling_title">عبور از پردازش دستورهای Twitch</string>
     <string name="preference_bypass_command_handling_summary">غیرفعال کردن اعمال دستورهای Twitch و ارسال آنها به گفتگو به جای آن</string>
@@ -292,10 +250,8 @@
     <string name="preference_streams_header">پخش‌های زنده</string>
     <string name="preference_pip_title">فعال سازی حالت تصویر در تصویر</string>
     <string name="preference_pip_summary">اجازه می‌دهد تا استریم‌ها هنگامی که برنامه در پس‌زمینه است، ادامه پخش شوند</string>
-    <string name="reset_media_uploader_dialog_title">بازنشانی تنظیمات آپلود رسانه</string>
     <string name="reset_media_uploader_dialog_message">آیا مطمئن هستید که می‌خواهید تنظیمات آپلود رسانه را به حالت پیش‌فرض بازنشانی کنید؟</string>
     <string name="reset_media_uploader_dialog_positive">ریست</string>
-    <string name="clear_recent_uploads_dialog_title">پاک‌کردن آپلودهای اخیر</string>
     <string name="clear_recent_uploads_dialog_message">آیا مطمئنید که می‌خواهید تاریخچه آپلود را پاک کنید؟ پرونده‌های آپلود شده شما پاک نخواهند شد</string>
     <string name="clear">پاکسازی</string>
     <string name="pattern">الگو</string>
@@ -343,7 +299,6 @@
     <string name="user_display_custom_alias_enable">نام مستعار سفارشی</string>
     <string name="pick_custom_user_color_title">انتخاب رنگ کاربر سفارشی</string>
     <string name="custom_user_display_summary">افزودن یک نام و رنگ سفارشی برای کاربران</string>
-    <string name="reply_to">پاسخ دادن به</string>
     <string name="message_copy">کپی کردن پیام</string>
     <string name="message_copy_full">کپی کردن تمام پیام</string>
     <string name="message_reply">پاسخ به پیام</string>
@@ -352,8 +307,6 @@
     <string name="message_more_actions">بیشتر…</string>
     <string name="message_history_title">تاریخچه: %1$s</string>
     <string name="reply_header">پاسخ به @%1$s</string>
-    <string name="reply_thread_not_found">موضوع پاسخ یافت نشد.</string>
-    <string name="message_not_found">پیام پیدا نشد</string>
     <string name="emote_sheet_use">از ایموت استفاده کنید</string>
     <string name="emote_sheet_copy">کپی</string>
     <string name="emote_sheet_open_link">پیوند ایموت را باز کنید.</string>
@@ -369,21 +322,11 @@
     <string name="emote_sheet_alias_of">نام مستعار %1$s</string>
     <string name="emote_sheet_created_by">ایجاد شده توسط %1$s</string>
     <string name="emote_sheet_zero_width_emote">(عرض صفر)</string>
-    <string name="emote_copied">اموت کپی شد</string>
-    <string name="changelog_sheet_title">DankChat به‌روز رسانی شد!</string>
-    <string name="changelog_sheet_subtitle">چه چیزی در v%1$s جدید است؟</string>
-    <string name="confirm_login_cancel_title">لغو ورود را تایید کنید</string>
-    <string name="confirm_login_cancel_message">آیا اطمینان دارید که می‌خواهید فرآیند ورود را لغو کنید؟</string>
-    <string name="confirm_login_cancel_positive_button">لغو ورود</string>
     <string name="login_menu_zoom_out">کوچک نمایی</string>
     <string name="login_menu_zoom_in">بزرگنمایی</string>
     <plurals name="viewers_and_uptime">
         <item quantity="one">زنده با %1$d بیننده برای %2$s</item>
         <item quantity="other">زنده با %1$d بیننده برای %2$s</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d ماه</item>
-        <item quantity="other">%d ماه</item>
     </plurals>
     <!-- Onboarding -->
     <!-- Feature Tour -->

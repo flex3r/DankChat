@@ -25,7 +25,6 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
@@ -37,7 +36,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class HighlightsRepositoryTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchersProvider =
@@ -272,8 +270,6 @@ private class FakeMessageHighlightDao : MessageHighlightDao {
     fun seed(vararg entities: MessageHighlightEntity) {
         highlights += entities
     }
-
-    override suspend fun getMessageHighlight(id: Long): MessageHighlightEntity = highlights.first { it.id == id }
 
     override suspend fun getMessageHighlights(): List<MessageHighlightEntity> = highlights.toList()
 

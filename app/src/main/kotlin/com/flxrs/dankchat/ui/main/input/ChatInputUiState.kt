@@ -4,8 +4,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.repo.stream.CompactStreamData
-import com.flxrs.dankchat.data.twitch.chat.ConnectionState
-import com.flxrs.dankchat.preferences.chat.UserLongClickBehavior
 import com.flxrs.dankchat.ui.main.InputState
 import com.flxrs.dankchat.utils.TextResource
 import kotlinx.collections.immutable.ImmutableList
@@ -18,11 +16,8 @@ data class ChatInputUiState(
     val recentMessages: ImmutableList<String> = persistentListOf(),
     val activeChannel: UserName? = null,
     val isModerator: Boolean = false,
-    val connectionState: ConnectionState = ConnectionState.DISCONNECTED,
-    val isLoggedIn: Boolean = false,
     val inputState: InputState = InputState.Disconnected,
     val overlay: InputOverlay = InputOverlay.None,
-    val replyMessageId: String? = null,
     val isEmoteMenuOpen: Boolean = false,
     val helperText: HelperText = HelperText(),
     val isWhisperTabActive: Boolean = false,
@@ -30,7 +25,6 @@ data class ChatInputUiState(
     val showSendButton: Boolean = true,
     val showSendWaitTimer: Boolean = false,
     val isCompactMode: Boolean = false,
-    val userLongClickBehavior: UserLongClickBehavior = UserLongClickBehavior.MentionsUser,
     val animateEmotes: Boolean = true,
 ) {
     val hasLastMessage: Boolean get() = recentMessages.isNotEmpty()

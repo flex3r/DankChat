@@ -200,9 +200,6 @@ class InlineEmoteAnimationTest {
         code = "forsenE",
         urls = urls.toList().toImmutableList(),
         position = 0..6,
-        isAnimated = true,
-        isTwitch = true,
-        scale = 1,
         emotes =
             urls
                 .mapIndexed { index, url ->

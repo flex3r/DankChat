@@ -13,7 +13,6 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.serialization.json.Json
@@ -22,7 +21,6 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class ChatEventProcessorTest {
     private val channel = UserName("forsen")
     private val readEvents = MutableSharedFlow<ChatEvent>(extraBufferCapacity = 16)

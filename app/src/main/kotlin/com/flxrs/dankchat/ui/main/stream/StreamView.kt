@@ -81,7 +81,6 @@ import kotlin.math.roundToInt
 private const val OVERLAY_AUTO_HIDE_MS = 5_000L
 private const val DOUBLE_TAP_TIMEOUT_MS = 300L
 
-@Suppress("LambdaParameterEventTrailing")
 @Composable
 fun StreamView(
     channel: UserName,

@@ -7,14 +7,11 @@
     <string name="reload_emotes">Znovu načíst emotikony</string>
     <string name="reconnect">Znovu se připojit</string>
     <string name="clear_chat">Vyčistit chat</string>
-    <string name="add_dialog_title">Přidat kanál</string>
     <string name="edit_dialog_title">Přejmenovat kanál</string>
     <string name="dialog_ok">OK</string>
     <string name="save">Uložit</string>
     <string name="dialog_cancel">Zrušit</string>
     <string name="dialog_dismiss">Zamítnout</string>
-    <string name="error_dialog_copy">Zkopírovat</string>
-    <string name="error_dialog_title">Zachycená chyba: %1$s</string>
     <string name="add_channel">Přidat kanál</string>
     <string name="add_channels">Přidat kanály</string>
     <string name="manage_channels">Spravovat kanály</string>
@@ -23,15 +20,12 @@
     <string name="channel">Kanál</string>
     <string name="open_channel">Otevřít kanál</string>
     <string name="remove_channel">Odebrat kanál</string>
-    <string name="channel_blocked_message">Kanál byl zablokován</string>
     <string name="no_channels_added">Žádné kanály nebyly přidány</string>
     <string name="no_channels_added_body">Přidejte kanál a začněte chatovat</string>
     <string name="enable_channel_notifications">Zapnout upozornění na pozadí pro %1$s</string>
     <string name="disable_channel_notifications">Vypnout upozornění na pozadí pro %1$s</string>
     <string name="channel_background_notifications">Upozornění na pozadí</string>
-    <string name="confirm_logout_title">Potvrdit odhlášení</string>
     <string name="confirm_logout_message">Jste si jistí, že se chcete odhlásit?</string>
-    <string name="confirm_logout_question">Odhlásit se?</string>
     <string name="confirm_logout_positive_button">Odhlásit se</string>
     <string name="upload_media">Nahrát média</string>
     <string name="take_picture">Pořídit obrázek</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Zpráva zkopírována</string>
     <string name="snackbar_message_id_copied">ID zprávy zkopírováno</string>
     <string name="snackbar_link_copied">Odkaz zkopírován</string>
-    <string name="snackbar_error_copied">Informace o chybě zkopírovány</string>
     <string name="notification_stop">Stop</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat běží na pozadí</string>
     <string name="emote_menu_hint">Otevřít nabídku emotikonů</string>
     <string name="no_recent_emotes">Žádné nedávné emotikony</string>
-    <string name="login_title">Přihlásit se na Twitch.tv</string>
     <string name="hint_connected">Začít chatovat</string>
     <string name="hint_disconnected">Odpojeno</string>
     <string name="hint_not_logged_int">Nejste přihlášen</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Zkopírováno do schránky</string>
     <string name="share_upload_copy">Kopírovat URL</string>
     <string name="snackbar_retry">Opakovat</string>
-    <string name="snackbar_data_reloaded">Emotikony byly znovu načteny</string>
     <string name="snackbar_data_load_failed_cause">Načítání dat se nezdařilo: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Načítání dat se nezdařilo kvůli několika chybám: \n%1$s</string>
     <string name="data_loading_step_dankchat_badges">Odznaky DankChat</string>
@@ -138,7 +129,6 @@
     <string name="system_message_history_unavailable">Služba pro historii zpráv není dostupná</string>
     <string name="system_message_history_recovering">Služba pro historii zpráv se obnovuje, v historii zpráv můžou některé zprávy chybět.</string>
     <string name="system_message_history_ignored">Služba pro historii zpráv není dostupná, jelikož tento kanál se z této služby odhlásil.</string>
-    <string name="system_message_no_history">Nevidíte žádné minulé zprávy, protože jste se odhlásili z načítání minulých zpráv.</string>
     <string name="system_message_ffz_emotes_failed">Nepodařilo se načíst FFZ emotikony (chyba %1$s)</string>
     <string name="system_message_bttv_emotes_failed">Nepodařilo se načíst BTTV emotikony (chyba %1$s)</string>
     <string name="system_message_7tv_emotes_failed">Nepodařilo se načíst 7TV emotikony (chyba %1$s)</string>
@@ -266,20 +256,10 @@
         <item quantity="many">\u0020(%1$d krát)</item>
         <item quantity="other">\u0020(%1$d krát)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Zpráva smazána &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Neplatný regex</string>
     <string name="multi_entry_add_entry">Přidat položku</string>
     <string name="login_expired">Přihlášení vypršelo! Zkuste se přihlásit znovu.</string>
-    <string name="message_history_disclaimer_title">Vyloučení odpovědnosti o historii zpráv</string>
-    <string name="message_history_disclaimer_message">DankChat načítá minulé zprávy ze služby třetí strany při spuštění.
-Chcete-li zprávy získat, odešle DankChat této službě názvy kanálů, které jste otevřeli. 
-Služba dočasně ukládá zprávy pro kanály, které vy (a další) navštívíte, aby je bylo možné využít.
-
-- Chcete-li tuto funkci nepoužívat, klikněte níže na Odhlásit se nebo ji můžete později deaktivovat v nastavení.
-- Pokud si přejete o této službě dozvědět více a přejete se odhlásit z ukládání zpráv na Vašem kanálu, můžete zde https://recent-messages.robotty.de/</string>
-    <string name="dialog_optin">Přihlásit se</string>
-    <string name="dialog_optout">Odhlásit se</string>
     <string name="more">Více</string>
     <string name="mentions_title">Zmínky / Šepot</string>
     <string name="replies_title">Vlákno odpovědí</string>
@@ -287,15 +267,9 @@ Služba dočasně ukládá zprávy pro kanály, které vy (a další) navštív�
     <string name="notification_whisper_mention">%1$s vám odeslal soukromou zprávu</string>
     <string name="notification_whisper_conversation_title">Soukromá zpráva od @%1$s</string>
     <string name="mentions">Zmínky</string>
-    <string name="confirm_channel_removal_title">Potvrdit odebrání kanálu</string>
-    <string name="confirm_channel_removal_message">Jste si jistí, že chcete tento kanál odebrat?</string>
     <string name="confirm_channel_removal_message_named">Jste si jistí, že chcete smazat kanál \"%1$s\"?</string>
-    <string name="confirm_channel_removal_question">Odebrat tento kanál?</string>
-    <string name="confirm_channel_removal_question_named">Odebrat kanál \"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">Odebrat</string>
-    <string name="confirm_channel_block_title">Potvrdit zablokování kanálu</string>
     <string name="confirm_channel_block_message_named">Jste si jistí, že si chcete zablokovat kanál \"%1$s\"?</string>
-    <string name="confirm_channel_block_question_named">Zablokovat kanál \"%1$s\"?</string>
     <string name="user_popup_block">Zablokovat</string>
     <string name="user_popup_unblock">Odblokovat</string>
     <string name="user_popup_mention">Zmínit uživatele</string>
@@ -304,9 +278,6 @@ Služba dočasně ukládá zprávy pro kanály, které vy (a další) navštív�
     <string name="user_popup_created">Vytvořeno: %1$s</string>
     <string name="user_popup_following_since">Sledování od %1$s</string>
     <string name="user_popup_not_following">Nesleduje</string>
-    <string name="user_popup_avatar_description">Obrázek avataru</string>
-    <string name="user_popup_error">Chyba při načítání informací o uživateli: %1$s</string>
-    <string name="confirm_user_block_title">Potvrdit zablokování</string>
     <string name="confirm_user_block_message">Jste si jisti, že si chcete zablokovat tohoto uživatele?</string>
     <string name="confirm_user_block_positive_button">Zablokovat</string>
     <string name="restart_required">K potvrzení změn je potřeba restart</string>
@@ -407,26 +378,14 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="user_popup_delete">Smazat zprávu</string>
     <string name="user_popup_ban">Zabanovat</string>
     <string name="user_popup_unban">Odbanovat</string>
-    <string name="change_roomstate">Režimy místnosti</string>
-    <string name="confirm_user_ban_title">Potvrdit ban</string>
     <string name="confirm_user_ban_message">Jste si jistý, že chcete tohoto uživatele zabanovat?</string>
-    <string name="confirm_user_ban_question">Zabanovat tohoto uživatele?</string>
     <string name="confirm_user_ban_positive_button">Zabanovat</string>
     <string name="confirm_user_timeout_title">Potvrdit timeout</string>
     <string name="confirm_user_timeout_positive_button">Dočasný zákaz</string>
-    <string name="confirm_user_delete_title">Potvrdit smazání zprávy</string>
     <string name="confirm_user_delete_message">Jste si jistí, že chcete tuto zprávu smazat?</string>
-    <string name="confirm_user_delete_question">Smazat tuto zprávu?</string>
     <string name="confirm_user_delete_positive_button">Smazat</string>
     <string name="confirm_pin_title">Doba připnutí</string>
     <string name="confirm_pin_positive_button">Připnout</string>
-    <string name="confirm_clear_chat_question">Vymazat chat?</string>
-    <string name="confirm_user_roomstate_title">Změnit režim místnosti</string>
-    <string name="roomstate_emote">Pouze emotikony</string>
-    <string name="roomstate_subs">Pouze pro předplatitele</string>
-    <string name="roomstate_slow">Pomalý režim</string>
-    <string name="roomstate_r9k">R9K režim</string>
-    <string name="roomstate_follow">Pouze pro sledující</string>
     <string name="seconds">Sekundy</string>
     <string name="minutes">Minuty</string>
     <string name="add_command">Přidat příkaz</string>
@@ -458,10 +417,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="custom_login_error_fallback">Chyba: %1$s</string>
     <string name="custom_login_error_empty_token">Token nemůže být prázdný</string>
     <string name="custom_login_error_invalid_token">Token není platný</string>
-    <string name="badge_tooltip_moderator">Moderátor</string>
-    <string name="badge_tooltip_lead_moderator">Hlavní moderátor</string>
-    <string name="badge_tooltip_predictions">Předpovězeno: \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">Úroveň %1$s</string>
     <string name="preference_timestamp_title">Zobrazit časová razítka</string>
     <string name="preference_mention_format_title">Formát zmínek</string>
     <string name="preference_roomstate_title">Zobrazit informaci o režimu místnosti</string>
@@ -478,7 +433,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_notification_summary">Vytváří upozornění, když jste zmíněni, pokud je aplikace na pozadí</string>
     <string name="preference_notification_header">Upozornění</string>
     <string name="preference_chat_header">Chat</string>
-    <string name="preference_general_header">Obecné</string>
     <string name="preference_suggestions_header">Návrhy</string>
     <string name="preference_messages_header">Zprávy</string>
     <string name="preference_message_tap_action_title">Akce po klepnutí na zprávu</string>
@@ -493,8 +447,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_about_header">O aplikaci</string>
     <string name="preference_appearance_header">Vzhled</string>
     <string name="preference_about_summary">DankChat %1$s je vytvořen uživatelem @flex3rs a přispěvateli</string>
-    <string name="preference_show_input_title">Zobrazit vstup</string>
-    <string name="preference_show_input_summary">Zobrazí vstupní pole pro odesílání zpráv</string>
     <string name="preference_follow_system_title">Stejný jako režim systému</string>
     <string name="preference_true_dark_theme_title">AMOLED tmavý režim</string>
     <string name="preference_true_dark_theme_summary">Čistě černé pozadí pro OLED displeje</string>
@@ -593,7 +545,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Kostkované řádky</string>
     <string name="preference_checkered_lines_summary">Oddělit každý řádek odlišným jasem pozadí</string>
-    <string name="preference_supibot_suggestions_title">Návrhy příkazů Supibota</string>
     <string name="preference_scrollback_length_title">Délka historie chatu</string>
     <string name="preference_show_username_title">Zobrazit uživatelská jména</string>
     <string name="preference_visible_badges_title">Viditelné odznaky</string>
@@ -608,8 +559,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="dankchat_badge_save_failed">Nepodařilo se uložit volbu odznaku</string>
     <string name="dankchat_account_manage_title">Spravovat účet na dank.chat</string>
     <string name="dankchat_account_manage_summary">Stáhněte svá data nebo smažte svůj účet</string>
-    <string name="preference_prefer_emote_suggestions_title">Upřednostnit emotikony</string>
-    <string name="preference_prefer_emote_suggestions_summary">Upřednostnit návrhy emotikonů před návrhy uživatelů</string>
     <string name="preference_user_long_click_title">Chování po přidržení jména uživatele</string>
     <string name="preference_user_long_click_summary_on">Normální kliknutí otevře pop-up menu, dlouhé přidržení označí</string>
     <string name="preference_user_long_click_summary_off">Normální kliknutí označí uživatele, dlouhé přidržení otevře pop-up menu</string>
@@ -623,8 +572,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_tts_force_english_summary">Vnutit jazyk TTS do angličtiny místo systémového jazyka</string>
     <string name="preference_visible_emotes_title">Viditelné emotikony třetích stran</string>
     <string name="preference_about_tos">Uživatelské zásady a Podmínky služby Twitch:</string>
-    <string name="preference_show_chip_actions_title">Zobrazit rychlé přepínače</string>
-    <string name="preference_show_chip_actions_summary">Zobrazí šipku s nastavením pro zobrazení chatu na celou obrazovku, zobrazení streamu nebo úpravy režimů v chatu</string>
     <string name="preference_show_character_counter_title">Zobrazit počítadlo znaků</string>
     <string name="preference_show_character_counter_summary">Zobrazuje počet kódových bodů ve vstupním poli</string>
     <string name="preference_show_send_wait_timer_title">Zobrazit odpočet pomalého režimu a timeoutu</string>
@@ -674,8 +621,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_rm_host_title">Vlastní hostitel pro nedávné zprávy</string>
     <string name="preference_developer_category_general">Obecné</string>
     <string name="preference_developer_category_auth">Ověření</string>
-    <string name="preference_eventsub_title">Povolit Twitch EventSub</string>
-    <string name="preference_eventsub_summary">Používá EventSub pro různé události v reálném čase místo zastaralého PubSub</string>
     <string name="preference_eventsub_debug_title">Povolit ladící výstup EventSub</string>
     <string name="preference_eventsub_debug_summary">Zobrazuje ladící výstup týkající se EventSub jako systémové zprávy</string>
     <string name="preference_revoke_token_title">Zrušit token a restartovat</string>
@@ -698,12 +643,9 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_stream_extensions_summary">Zobrazuje rozšíření přes přehrávač streamu</string>
     <string name="preference_keep_stream_while_typing_title">Ponechat stream viditelný při psaní</string>
     <string name="preference_keep_stream_while_typing_summary">Zobrazuje stream na výšku, i když klávesnice nebo nabídka emotikonů nechávají málo místa pro chat</string>
-    <string name="preference_show_changelogs">Zobrazit po aktualizaci seznam změn</string>
-    <string name="preference_whats_new_header">Co je nového</string>
     <string name="preference_custom_login_title">Vlastní přihlášení</string>
     <string name="preference_bypass_command_handling_title">Obejít zpracování Twitch příkazů</string>
     <string name="preference_bypass_command_handling_summary">Zakáže zpracování Twitch příkazů a místo toho je rovnou odešle do chatu</string>
-    <string name="preference_chat_send_protocol_category">Protokol odesílání chatu</string>
     <string name="preference_helix_sending_title">Použít Helix API k odesílání</string>
     <string name="preference_helix_sending_summary">Odesílat zprávy přes Twitch Helix API místo IRC</string>
     <string name="preference_7tv_live_updates_title">Aktualizace emotikonů 7TV</string>
@@ -728,10 +670,8 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_battery_pause_7tv_title">Pozastavit živé aktualizace emotikonů</string>
     <string name="preference_battery_pause_7tv_summary">Odpojí živé aktualizace emotikonů 7TV na pozadí</string>
     <string name="battery_saver_channel_paused">Chat pozastaven kvůli šetření baterie</string>
-    <string name="reset_media_uploader_dialog_title">Obnovit nastavení nahrávače médií</string>
     <string name="reset_media_uploader_dialog_message">Jste si jistí, že chcete obnovit výchozí nastavení nahrávače médií?</string>
     <string name="reset_media_uploader_dialog_positive">Obnovit</string>
-    <string name="clear_recent_uploads_dialog_title">Vymazat nedávná nahrání</string>
     <string name="clear_recent_uploads_dialog_message">Jste si jistí, že chcete smazat historii nahrávání? Vaše nahrané soubory nebudou smazány.</string>
     <string name="clear">Vymazat</string>
     <string name="pattern">Vzor</string>
@@ -786,7 +726,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="user_display_custom_alias_enable">Vlastní alias</string>
     <string name="pick_custom_user_color_title">Vybrat vlastní barvu uživatele</string>
     <string name="custom_user_display_summary">Přidat vlastní jméno a barvu pro uživatele</string>
-    <string name="reply_to">Odpověď uživateli</string>
     <string name="message_copy">Zkopírovat zprávu</string>
     <string name="message_copy_full">Zkopírovat celou zprávu</string>
     <string name="message_reply">Odpovědět na zprávu</string>
@@ -827,7 +766,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="crash_report_send">Hlášení přes chat</string>
     <string name="crash_report_send_description">Připojí se k #flex3rs a připraví shrnutí pádu k odeslání</string>
     <string name="crash_report_email">Hlášení e-mailem</string>
-    <string name="crash_report_email_description">Odeslat podrobné hlášení o pádu e-mailem</string>
     <string name="crash_email_confirm_title">Odeslat hlášení o pádu e-mailem</string>
     <string name="crash_email_confirm_message">Následující data budou zahrnuta v hlášení:</string>
     <string name="crash_email_confirm_stacktrace">Stopa zásobníku</string>
@@ -836,7 +774,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="preference_crash_viewer_summary">Zobrazit nedávná hlášení o pádech</string>
     <string name="preference_crash_viewer_empty">Žádná hlášení o pádech nenalezena</string>
     <string name="crash_viewer_title">Hlášení o pádu</string>
-    <string name="crash_viewer_share">Sdílet hlášení o pádu</string>
     <string name="crash_viewer_delete">Smazat</string>
     <string name="crash_viewer_clear_all">Vymazat vše</string>
     <string name="crash_viewer_delete_confirm">Smazat toto hlášení o pádu?</string>
@@ -855,8 +792,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="whisper_new_dialog_title">Odeslat šepot</string>
     <string name="whisper_new_dialog_hint">Uživatelské jméno</string>
     <string name="whisper_new_dialog_start">Odeslat</string>
-    <string name="reply_thread_not_found">Vlákno odpovědí nebylo nalezeno</string>
-    <string name="message_not_found">Zpráva nenalezena</string>
     <string name="emote_sheet_use">Použít emotikon</string>
     <string name="emote_sheet_copy">Kopírovat</string>
     <string name="emote_sheet_open_link">Otevřít odkaz emotikonu</string>
@@ -873,12 +808,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="emote_sheet_alias_of">Alias pro %1$s</string>
     <string name="emote_sheet_created_by">Vytvořil %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Nulová šířka)</string>
-    <string name="emote_copied">Emotikon zkopírován</string>
-    <string name="changelog_sheet_title">DankChat byl aktualizován!</string>
-    <string name="changelog_sheet_subtitle">Co je nového ve verzi %1$s:</string>
-    <string name="confirm_login_cancel_title">Potvrdit zrušení přihlášení</string>
-    <string name="confirm_login_cancel_message">Jste si jistí, že chcete zrušit proces přihlášení?</string>
-    <string name="confirm_login_cancel_positive_button">Zrušit přihlášení</string>
     <string name="login_menu_zoom_out">Oddálit</string>
     <string name="login_menu_zoom_in">Přiblížit</string>
     <string name="back">Zpět</string>
@@ -888,12 +817,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
         <item quantity="few">Živě se %1$d diváky již: %2$s</item>
         <item quantity="many">Živě s %1$d diváky již: %2$s</item>
         <item quantity="other">Živě s %1$d divákem již: %2$s</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d měsíc</item>
-        <item quantity="few">%d měsíce </item>
-        <item quantity="many">%d měsíců</item>
-        <item quantity="other">%d měsíců</item>
     </plurals>
     <string name="open_source_licenses">Licence open source</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -912,7 +835,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="stream_info_uptime">Doba vysílání</string>
     <string name="preference_streaminfo_category_title">Zobrazit kategorii vysílání</string>
     <string name="preference_streaminfo_category_summary">Zobrazit také kategorii vysílání</string>
-    <string name="toggle_input">Přepnout vstup</string>
     <string name="badge_broadcaster">Vysílající</string>
     <string name="badge_admin">Admin</string>
     <string name="badge_staff">Staff</string>
@@ -927,8 +849,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="choose_highlight_color">Vybrat barvu</string>
     <string name="color_picker_brightness">Jas</string>
     <string name="color_picker_opacity">Krytí</string>
-    <string name="toggle_app_bar">Přepnout panel aplikace</string>
-    <string name="error_with_message">Chyba: %s</string>
     <string name="something_went_wrong">Něco se pokazilo</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1067,7 +987,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="cmd_error_whisper_self">Nemůžete šeptat sami sobě.</string>
     <string name="cmd_error_no_verified_phone">Kvůli omezením Twitche je nyní pro odesílání šepotů vyžadováno ověřené telefonní číslo. Telefonní číslo můžete přidat v nastavení Twitche. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Příjemce nepřijímá šepoty od cizích lidí nebo přímo od vás.</string>
-    <string name="cmd_error_rate_limited">Twitch omezuje vaši rychlost. Zkuste to znovu za několik sekund.</string>
     <string name="cmd_error_whisper_rate_limited">Denně můžete šeptat maximálně 40 unikátním příjemcům. V rámci denního limitu můžete odeslat maximálně 3 šepoty za sekundu a 100 šepotů za minutu.</string>
     <string name="cmd_error_broadcaster_required">Kvůli omezením Twitche může tento příkaz použít pouze vysílatel. Použijte prosím webové stránky Twitche.</string>
     <string name="cmd_error_already_modded">%1$s je již moderátorem tohoto kanálu.</string>
@@ -1087,8 +1006,6 @@ Koukněte na tento návod pro pomoc: https://wiki.chatterino.com/Image%20Uploade
     <string name="cmd_error_shoutout_self">Vysílatel nemůže dát shoutout sám sobě.</string>
     <string name="cmd_error_shoutout_not_streaming">Vysílatel nevysílá živě nebo nemá jednoho či více diváků.</string>
     <string name="cmd_error_out_of_range">Doba trvání je mimo platný rozsah: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Zpráva již byla zpracována.</string>
-    <string name="cmd_error_message_not_found">Cílová zpráva nebyla nalezena.</string>
     <string name="cmd_error_message_too_large">Vaše zpráva byla příliš dlouhá.</string>
     <string name="cmd_error_chat_rate_limited">Vaše rychlost je omezována. Zkuste to znovu za chvíli.</string>
     <string name="cmd_error_target_default">Cílový uživatel</string>

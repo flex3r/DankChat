@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.ui.chat.messages
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -67,8 +66,6 @@ import kotlinx.collections.immutable.persistentListOf
  * - Clickable username and emotes
  * - Long-press to copy message
  */
-@OptIn(ExperimentalFoundationApi::class)
-@Suppress("LambdaParameterEventTrailing")
 @Composable
 fun PrivMessageComposable(
     message: ChatMessageUiState.PrivMessageUi,

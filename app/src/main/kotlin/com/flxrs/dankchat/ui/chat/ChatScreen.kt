@@ -45,7 +45,6 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
@@ -140,7 +139,6 @@ data class ChatScreenCallbacks(
     val onAutomodBanUser: (messageId: String, channel: String?, fullMessage: String) -> Unit = { _, _, _ -> },
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatScreen(
     messages: ImmutableList<ChatMessageUiState>,
@@ -434,7 +432,6 @@ data class FabMenuCallbacks(
     val onMenuExpandedChange: (Boolean) -> Unit,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun RecoveryFabs(
     isFullscreen: Boolean,

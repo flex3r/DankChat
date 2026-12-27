@@ -16,7 +16,6 @@ import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.DeveloperMode
-import androidx.compose.material.icons.filled.FiberNew
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.ManageAccounts
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -72,15 +71,12 @@ sealed interface SettingsNavigation {
 
     data object DankChatAccount : SettingsNavigation
 
-    data object Changelog : SettingsNavigation
-
     data object About : SettingsNavigation
 }
 
 @Composable
 fun OverviewSettingsScreen(
     isLoggedIn: Boolean,
-    hasChangelog: Boolean,
     onBack: () -> Unit,
     onLogout: () -> Unit,
     onNavigate: (SettingsNavigation) -> Unit,
@@ -90,7 +86,6 @@ fun OverviewSettingsScreen(
 
     OverviewSettingsScreen(
         isLoggedIn = isLoggedIn,
-        hasChangelog = hasChangelog,
         showDankChatAccount = showDankChatAccount,
         onBack = onBack,
         onLogout = onLogout,
@@ -101,7 +96,6 @@ fun OverviewSettingsScreen(
 @Composable
 private fun OverviewSettingsScreen(
     isLoggedIn: Boolean,
-    hasChangelog: Boolean,
     showDankChatAccount: Boolean,
     onBack: () -> Unit,
     onLogout: () -> Unit,
@@ -161,12 +155,6 @@ private fun OverviewSettingsScreen(
                 onNavigate(SettingsNavigation.Developer)
             })
 
-            AnimatedVisibility(hasChangelog) {
-                PreferenceItem(stringResource(R.string.preference_whats_new_header), Icons.Default.FiberNew, onClick = {
-                    onNavigate(SettingsNavigation.Changelog)
-                })
-            }
-
             AnimatedVisibility(showDankChatAccount) {
                 PreferenceItem(stringResource(R.string.preference_dankchat_account_title), Icons.Default.ManageAccounts, onClick = {
                     onNavigate(SettingsNavigation.DankChatAccount)
@@ -222,7 +210,6 @@ private fun OverviewSettingsPreview() {
     DankChatTheme {
         OverviewSettingsScreen(
             isLoggedIn = false,
-            hasChangelog = true,
             showDankChatAccount = false,
             onBack = { },
             onLogout = { },

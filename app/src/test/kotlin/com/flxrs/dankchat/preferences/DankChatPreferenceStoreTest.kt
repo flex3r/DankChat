@@ -23,7 +23,6 @@ internal class DankChatPreferenceStoreTest {
         val store = DankChatPreferenceStore(
             context = mockk(relaxed = true),
             json = mockk(),
-            appearanceSettingsDataStore = mockk(relaxed = true),
             authDataStore = authDataStore,
         )
 

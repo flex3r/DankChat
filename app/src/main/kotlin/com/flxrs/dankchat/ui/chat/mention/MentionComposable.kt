@@ -62,7 +62,6 @@ fun MentionComposable(
                 channel = channel?.let { UserName(it) },
                 fullMessage = fullMessage,
                 canModerate = false,
-                canCopy = true,
                 canJump = true,
                 replyAction = MessageReplyAction.JumpToChannel.takeIf { preferenceStore.isLoggedIn && !isWhisperTab },
             ),

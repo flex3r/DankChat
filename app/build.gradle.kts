@@ -1,9 +1,6 @@
 import com.android.build.api.artifact.ArtifactTransformationRequest
 import com.android.build.api.artifact.SingleArtifact
-import com.android.build.gradle.internal.PropertiesValueSource
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import java.io.StringReader
-import java.util.Properties
+import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -49,14 +46,12 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true
         buildConfig = true
     }
 
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            excludes += "META-INF/versions/9/previous-compilation-data.bin"
         }
     }
 
@@ -76,12 +71,10 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
         getByName("debug") {
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             manifestPlaceholders["applicationLabel"] = "@string/app_name"
         }
         create("dank") {
             initWith(getByName("release"))
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             manifestPlaceholders["applicationLabel"] = "@string/app_name_dank"
             applicationIdSuffix = ".dank"
             isDefault = true
@@ -136,7 +129,6 @@ tasks.withType<Test> { useJUnitPlatform() }
 kotlin {
     jvmToolchain(jdkVersion = 21)
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_21)
         freeCompilerArgs.addAll(
             "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
             "-opt-in=kotlinx.coroutines.FlowPreview",
@@ -145,8 +137,6 @@ kotlin {
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
             "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
             "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
-            "-opt-in=kotlin.uuid.ExperimentalUuidApi",
-            "-opt-in=kotlin.time.ExperimentalTime",
             "-opt-in=kotlin.concurrent.atomics.ExperimentalAtomicApi",
         )
     }
@@ -169,20 +159,14 @@ dependencies {
 
     // AndroidX
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.browser)
-    implementation(libs.androidx.emoji2)
     implementation(libs.androidx.exifinterface)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.webkit)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.datastore.core)
     implementation(libs.androidx.datastore.android)
-    implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
     // Compose
@@ -204,10 +188,6 @@ dependencies {
     implementation(libs.androidx.profileinstaller)
     baselineProfile(project(":baselineprofile"))
 
-    // Theme & splash
-    implementation(libs.splashscreen)
-    implementation(libs.android.flexbox)
-
     // Dependency injection
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
@@ -225,7 +205,6 @@ dependencies {
 
     // HTTP clients
     implementation(libs.okhttp)
-    implementation(libs.okhttp.sse)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.logging)
@@ -301,18 +280,6 @@ tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
     exclude {
         it.file.absolutePath.contains("/build/generated/")
     }
-}
-
-fun gradleLocalProperties(
-    projectRootDir: File,
-    providers: ProviderFactory,
-): Properties {
-    val properties = Properties()
-    val propertiesContent = providers.of(PropertiesValueSource::class.java) { parameters.projectRoot.set(projectRootDir) }.get()
-
-    StringReader(propertiesContent).use { reader -> properties.load(reader) }
-
-    return properties
 }
 
 abstract class RenameApkTask : DefaultTask() {

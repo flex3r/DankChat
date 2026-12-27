@@ -1,11 +1,6 @@
 package com.flxrs.dankchat.data.twitch.pubsub
 
-import com.flxrs.dankchat.data.ifBlank
-import com.flxrs.dankchat.data.toUserId
 import com.flxrs.dankchat.data.twitch.pubsub.dto.PubSubDataMessage
-import com.flxrs.dankchat.data.twitch.pubsub.dto.moderation.ModerationActionData
-import com.flxrs.dankchat.data.twitch.pubsub.dto.moderation.ModerationActionType
-import com.flxrs.dankchat.data.twitch.pubsub.dto.moderation.ModeratorAddedData
 import com.flxrs.dankchat.data.twitch.pubsub.dto.redemption.PointRedemption
 import com.flxrs.dankchat.utils.extensions.decodeOrNull
 import com.flxrs.dankchat.utils.extensions.timer
@@ -42,12 +37,10 @@ import org.json.JSONObject
 import java.util.UUID
 import kotlin.random.Random
 import kotlin.random.nextLong
-import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.Instant
 
 private val logger = KotlinLogging.logger("PubSubConnection")
 
@@ -56,7 +49,6 @@ class PubSubConnection(
     val tag: String,
     private val client: HttpClient,
     private val scope: CoroutineScope,
-    private val oAuth: String,
     private val jsonFormat: Json,
     private val serviceActive: StateFlow<Boolean>,
     private val pongTimeout: Duration = PONG_TIMEOUT,
@@ -76,7 +68,6 @@ class PubSubConnection(
 
     // mutated only via PubSubManager (serialized by its mutex), but read concurrently by the message loop
     private val topics = ConcurrentSet<PubSubTopic>()
-    private lateinit var currentOAuth: String
 
     val connected: Boolean
         get() = session?.isActive == true && session?.incoming?.isClosedForReceive == false
@@ -96,8 +87,6 @@ class PubSubConnection(
         if (connected || connectionJob?.isActive == true) {
             return initialTopics
         }
-
-        currentOAuth = oAuth
 
         val (possibleTopics, remainingTopics) = initialTopics.splitAt(MAX_TOPICS)
         topics.clear()
@@ -120,9 +109,7 @@ class PubSubConnection(
 
                             // Topics change while connected, every session listens to the current ones
                             val sessionTopics = topics.toSet()
-                            sessionTopics
-                                .toRequestMessages()
-                                .forEach { send(Frame.Text(it)) }
+                            send(Frame.Text(sessionTopics.toRequestMessage()))
                             logger.debug { "[PubSub $tag] sent LISTEN for ${sessionTopics.size} topics" }
 
                             // PubSub doesn't replay missed pin events, so re-sync pins on every (re)connect
@@ -216,11 +203,7 @@ class PubSubConnection(
         topics.addAll(needsListen)
         logger.debug { "[PubSub $tag] listening to ${needsListen.size} new topics" }
         val currentSession = session
-        needsListen
-            .toRequestMessages()
-            .forEach { message ->
-                scope.launch { runCatching { currentSession?.send(Frame.Text(message)) } }
-            }
+        scope.launch { runCatching { currentSession?.send(Frame.Text(needsListen.toRequestMessage())) } }
 
         return remainingTopics.toSet()
     }
@@ -291,11 +274,7 @@ class PubSubConnection(
         topics.removeAll(foundTopics)
         logger.debug { "[PubSub $tag] unlistening from ${foundTopics.size} topics" }
         val currentSession = session
-        foundTopics
-            .toRequestMessages(type = "UNLISTEN")
-            .forEach { message ->
-                scope.launch { runCatching { currentSession?.send(Frame.Text(message)) } }
-            }
+        scope.launch { runCatching { currentSession?.send(Frame.Text(foundTopics.toRequestMessage(type = "UNLISTEN"))) } }
     }
 
     private fun randomJitter() = Random.nextLong(range = 0L..MAX_JITTER).milliseconds
@@ -362,58 +341,6 @@ class PubSubConnection(
                             )
                         }
 
-                        is PubSubTopic.ModeratorActions -> {
-                            when (messageTopic) {
-                                "moderator_added" -> {
-                                    val parsedMessage = jsonFormat.decodeOrNull<PubSubDataMessage<ModeratorAddedData>>(message) ?: return false
-                                    val timestamp = Clock.System.now()
-                                    PubSubMessage.ModeratorAction(
-                                        timestamp = timestamp,
-                                        channelId = parsedMessage.data.channelId,
-                                        data =
-                                            ModerationActionData(
-                                                args = null,
-                                                targetUserId = parsedMessage.data.targetUserId,
-                                                targetUserName = parsedMessage.data.targetUserName,
-                                                moderationAction = parsedMessage.data.moderationAction,
-                                                creatorUserId = parsedMessage.data.creatorUserId,
-                                                creator = parsedMessage.data.creator,
-                                                createdAt = timestamp.toString(),
-                                                msgId = null,
-                                            ),
-                                    )
-                                }
-
-                                "moderation_action" -> {
-                                    val parsedMessage = jsonFormat.decodeOrNull<PubSubDataMessage<ModerationActionData>>(message) ?: return false
-                                    if (parsedMessage.data.moderationAction == ModerationActionType.Mod) {
-                                        return false
-                                    }
-                                    val timestamp =
-                                        when {
-                                            parsedMessage.data.createdAt.isEmpty() -> Clock.System.now()
-                                            else -> Instant.parse(parsedMessage.data.createdAt)
-                                        }
-                                    PubSubMessage.ModeratorAction(
-                                        timestamp = timestamp,
-                                        channelId = topic.substringAfterLast('.').toUserId(),
-                                        data =
-                                            parsedMessage.data.copy(
-                                                msgId = parsedMessage.data.msgId?.ifBlank { null },
-                                                creator = parsedMessage.data.creator?.ifBlank { null },
-                                                creatorUserId = parsedMessage.data.creatorUserId?.ifBlank { null },
-                                                targetUserId = parsedMessage.data.targetUserId?.ifBlank { null },
-                                                targetUserName = parsedMessage.data.targetUserName?.ifBlank { null },
-                                            ),
-                                    )
-                                }
-
-                                else -> {
-                                    return false
-                                }
-                            }
-                        }
-
                         is PubSubTopic.PinnedChatUpdates -> {
                             // The payload body is undocumented, the pin content is fetched via Helix instead
                             when (messageTopic) {
@@ -439,18 +366,7 @@ class PubSubConnection(
 
     private fun <T> Collection<T>.splitAt(n: Int): Pair<Collection<T>, Collection<T>> = take(n) to drop(n)
 
-    private fun Collection<PubSubTopic>.toRequestMessages(type: String = "LISTEN"): List<String> {
-        val (authedTopics, unauthedTopics) = partition { it.requiresAuth }
-        return listOf(
-            authedTopics.toRequestMessage(type),
-            unauthedTopics.toRequestMessage(type, withAuth = false),
-        )
-    }
-
-    private fun Collection<PubSubTopic>.toRequestMessage(
-        type: String = "LISTEN",
-        withAuth: Boolean = true,
-    ): String {
+    private fun Collection<PubSubTopic>.toRequestMessage(type: String = "LISTEN"): String {
         val nonce = UUID.randomUUID().toString()
         val message =
             buildJsonObject {
@@ -459,9 +375,6 @@ class PubSubConnection(
                 putJsonObject("data") {
                     putJsonArray("topics") {
                         forEach { add(it.topic) }
-                    }
-                    if (withAuth) {
-                        put("auth_token", currentOAuth)
                     }
                 }
             }

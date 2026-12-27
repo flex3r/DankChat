@@ -53,7 +53,6 @@ internal class ChatMessageMapperTest {
                 title = "title",
                 rewardImageUrl = "",
                 cost = 100,
-                requiresUserInput = false,
             )
         val mapper = ChatMessageMapper(usersRepository = mockk(relaxed = true), userDisplayRepository = mockk(relaxed = true))
         val uiState = mapper.mapToUiState(ChatItem(message), ChatSettings(), preferenceStore = mockk(), isAlternateBackground = false)

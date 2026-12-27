@@ -98,7 +98,7 @@ class ChannelDataLoader(
         channelId: UserId,
     ): ChannelLoadingFailure.Badges? = dataRepository.loadChannelBadges(channel, channelId).fold(
         onSuccess = { null },
-        onFailure = { ChannelLoadingFailure.Badges(channel, channelId, it) },
+        onFailure = { ChannelLoadingFailure.Badges(it) },
     )
 
     suspend fun loadChannelEmotes(
@@ -117,14 +117,14 @@ class ChannelDataLoader(
             async {
                 dataRepository.loadChannelCheermotes(channel, channelInfo.id).also { onDataChanged() }.fold(
                     onSuccess = { null },
-                    onFailure = { ChannelLoadingFailure.Cheermotes(channel, it) },
+                    onFailure = { ChannelLoadingFailure.Cheermotes(it) },
                 )
             }
         val followerEmotesResult =
             async {
                 dataRepository.loadChannelFollowerEmotes(channel, channelInfo.id).also { onDataChanged() }.fold(
                     onSuccess = { null },
-                    onFailure = { ChannelLoadingFailure.FollowerEmotes(channel, it) },
+                    onFailure = { ChannelLoadingFailure.FollowerEmotes(it) },
                 )
             }
 
@@ -133,15 +133,15 @@ class ChannelDataLoader(
 
         bttvResult.await().fold(
             onSuccess = { if (it == EmoteLoadResult.CachedFallback) fallbackMessages += SystemMessageType.ChannelBTTVEmotesCachedFallback },
-            onFailure = { failures += ChannelLoadingFailure.BTTVEmotes(channel, it) },
+            onFailure = { failures += ChannelLoadingFailure.BTTVEmotes(it) },
         )
         ffzResult.await().fold(
             onSuccess = { if (it == EmoteLoadResult.CachedFallback) fallbackMessages += SystemMessageType.ChannelFFZEmotesCachedFallback },
-            onFailure = { failures += ChannelLoadingFailure.FFZEmotes(channel, it) },
+            onFailure = { failures += ChannelLoadingFailure.FFZEmotes(it) },
         )
         sevenTvResult.await().fold(
             onSuccess = { if (it == EmoteLoadResult.CachedFallback) fallbackMessages += SystemMessageType.ChannelSevenTVEmotesCachedFallback },
-            onFailure = { failures += ChannelLoadingFailure.SevenTVEmotes(channel, it) },
+            onFailure = { failures += ChannelLoadingFailure.SevenTVEmotes(it) },
         )
         cheermotesResult.await()?.let { failures += it }
         followerEmotesResult.await()?.let { failures += it }

@@ -51,9 +51,6 @@ object TTSUserIgnoreListSettings
 object DeveloperSettings
 
 @Serializable
-object ChangelogSettings
-
-@Serializable
 object AboutSettings
 
 @Serializable

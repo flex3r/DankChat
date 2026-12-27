@@ -298,7 +298,7 @@ fun PointRedemptionMessageComposable(
                 .background(backgroundColor, highlightShape)
                 .padding(horizontal = 6.dp, vertical = 3.dp),
     ) {
-        val nameColor = message.nameText?.let { rememberNormalizedColor(message.rawNameColor, backgroundColor) }
+        val nameColor = rememberNormalizedColor(message.rawNameColor, backgroundColor)
         val rewardImageSize = (fontSize * 1.5f)
         val costTextStyle = TextStyle(fontSize = fontSize.sp, color = textColor)
 
@@ -313,18 +313,10 @@ fun PointRedemptionMessageComposable(
                         appendInlineSpacer(6.dp)
                     }
 
-                    when {
-                        message.requiresUserInput -> {
-                            append("Redeemed ")
-                        }
-
-                        message.nameText != null -> {
-                            withStyle(SpanStyle(color = nameColor ?: textColor)) {
-                                append(message.nameText)
-                            }
-                            append(" redeemed ")
-                        }
+                    withStyle(SpanStyle(color = nameColor)) {
+                        append(message.nameText)
                     }
+                    append(" redeemed ")
 
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
                         append(message.title)

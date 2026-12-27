@@ -92,10 +92,10 @@ fun ToolsSettingsScreen(
     onNavBack: () -> Unit,
 ) {
     val viewModel = koinViewModel<ToolsSettingsViewModel>()
-    val settings = viewModel.settings.collectAsStateWithLifecycle().value
+    val state = viewModel.settings.collectAsStateWithLifecycle().value
 
     ToolsSettingsScreen(
-        settings = settings,
+        state = state,
         onInteraction = { viewModel.onInteraction(it) },
         onNavToImageUploader = onNavToImageUploader,
         onNavToTTSUserIgnoreList = onNavToTTSUserIgnoreList,
@@ -105,7 +105,7 @@ fun ToolsSettingsScreen(
 
 @Composable
 private fun ToolsSettingsScreen(
-    settings: ToolsSettingsState,
+    state: ToolsSettingsState,
     onInteraction: (ToolsSettingsInteraction) -> Unit,
     onNavToImageUploader: () -> Unit,
     onNavToTTSUserIgnoreList: () -> Unit,
@@ -137,11 +137,11 @@ private fun ToolsSettingsScreen(
                     .padding(padding)
                     .verticalScroll(rememberScrollState()),
         ) {
-            ImageUploaderCategory(hasRecentUploads = settings.hasRecentUploads, onNavToImageUploader = onNavToImageUploader)
+            ImageUploaderCategory(hasRecentUploads = state.hasRecentUploads, onNavToImageUploader = onNavToImageUploader)
             HorizontalDivider(thickness = Dp.Hairline)
             DataExportCategory(snackbarHostState = snackbarHostState)
             HorizontalDivider(thickness = Dp.Hairline)
-            TextToSpeechCategory(settings, onInteraction, onNavToTTSUserIgnoreList)
+            TextToSpeechCategory(state.settings, onInteraction, onNavToTTSUserIgnoreList)
             NavigationBarSpacer()
         }
     }
@@ -291,7 +291,7 @@ fun RecentUploadItem(upload: RecentUpload) {
 
 @Composable
 fun TextToSpeechCategory(
-    settings: ToolsSettingsState,
+    settings: ToolsSettings,
     onInteraction: (ToolsSettingsInteraction) -> Unit,
     onNavToTTSUserIgnoreList: () -> Unit,
 ) {

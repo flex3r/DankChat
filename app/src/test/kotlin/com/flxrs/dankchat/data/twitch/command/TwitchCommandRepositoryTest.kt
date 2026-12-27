@@ -174,7 +174,7 @@ internal class TwitchCommandRepositoryTest {
 
     @Test
     fun `failed user lookup is not reported as a missing user`() = runTest {
-        val rateLimited = HelixApiException(HelixError.RateLimited, HttpStatusCode.TooManyRequests, url = null)
+        val rateLimited = HelixApiException(HelixError.ChatMessageRateLimited, HttpStatusCode.TooManyRequests, url = null)
         coEvery { helixApiClient.getUserByName("forsen".toUserName()) } returns Result.failure(IOException()) andThen Result.failure(rateLimited)
 
         val responses =
@@ -183,7 +183,7 @@ internal class TwitchCommandRepositoryTest {
             }
 
         val expected =
-            listOf(R.string.cmd_error_unknown, R.string.cmd_error_rate_limited).map {
+            listOf(R.string.cmd_error_unknown, R.string.cmd_error_chat_rate_limited).map {
                 CommandResult.AcceptedTwitchCommand(TwitchCommand.Ban, TextResource.Res(R.string.cmd_fail_ban, persistentListOf(TextResource.Res(it))))
             }
         assertEquals(expected, responses)
@@ -263,7 +263,6 @@ internal class TwitchCommandRepositoryTest {
             channel = channel,
             channelId = channelId,
             roomState = RoomState(channel, channelId),
-            originalMessage = (listOf(trigger) + args).joinToString(" "),
             args = args,
         )
     }

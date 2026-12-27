@@ -123,12 +123,10 @@ class WhisperMessageTest {
         const val TEXT = "some whisper text"
         val MESSAGE = ChatMessageUiState.WhisperMessageUi(
             id = "1",
-            tag = 0,
             timestamp = "12:34",
             lightBackgroundColor = Color.White,
             darkBackgroundColor = Color.Black,
             textAlpha = 1f,
-            enableRipple = true,
             userId = "1".toUserId(),
             userName = "sender".toUserName(),
             displayName = "sender".toDisplayName(),

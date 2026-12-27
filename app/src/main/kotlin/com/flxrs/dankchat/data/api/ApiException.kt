@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.data.api
 
-import androidx.annotation.Keep
 import com.flxrs.dankchat.utils.extensions.decodeOrNull
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -59,7 +58,6 @@ suspend fun HttpResponse.throwApiErrorOnFailure(json: Json): HttpResponse {
     throw ApiException(betterStatus, request.url, errorMessage)
 }
 
-@Keep
 @Serializable
 private data class GenericError(
     val message: String,

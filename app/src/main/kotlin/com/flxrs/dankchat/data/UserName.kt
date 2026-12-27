@@ -48,5 +48,3 @@ fun String.toUserName() = UserName(this)
 fun String.toCommandTargetUserName() = UserName(removePrefix("@").removeSuffix(","))
 
 fun Collection<String>.toUserNames() = map(String::toUserName)
-
-inline fun UserName.ifBlank(default: () -> UserName?): UserName? = if (value.isBlank()) default() else this

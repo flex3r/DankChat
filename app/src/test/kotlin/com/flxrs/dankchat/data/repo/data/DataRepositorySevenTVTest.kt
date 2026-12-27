@@ -18,7 +18,6 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -27,7 +26,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class DataRepositorySevenTVTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val dispatchersProvider =
@@ -58,7 +56,6 @@ internal class DataRepositorySevenTVTest {
             DataRepository(
                 helixApiClient = mockk(),
                 dankChatApiClient = mockk(),
-                badgesApiClient = mockk(),
                 cachedEmoteProvider = cachedEmoteProvider,
                 sevenTVApiClient = mockk(),
                 sevenTVEventApiClient = sevenTVEventApiClient,

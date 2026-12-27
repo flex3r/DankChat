@@ -31,10 +31,6 @@ sealed interface AppearanceSettingsInteraction {
         val value: Boolean,
     ) : AppearanceSettingsInteraction
 
-    data class ShowChangelogs(
-        val value: Boolean,
-    ) : AppearanceSettingsInteraction
-
     data class ShowCharacterCounter(
         val value: Boolean,
     ) : AppearanceSettingsInteraction

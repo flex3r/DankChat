@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.ui.main
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SwipeToDismissBox
@@ -14,7 +13,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 private const val DRAG_DISMISS_THRESHOLD_FRACTION = 0.5f
 private const val SWIPE_ALPHA_FADE = 0.4f
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DismissibleSnackbar(data: SnackbarData) {
     val state = rememberSwipeToDismissBoxState(

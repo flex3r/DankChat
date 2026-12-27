@@ -7,14 +7,11 @@
     <string name="reload_emotes">Osveži emotove</string>
     <string name="reconnect">Ponovo se povežite</string>
     <string name="clear_chat">Očisti ćaskanje</string>
-    <string name="add_dialog_title">Dodaj kanal</string>
     <string name="edit_dialog_title">Preimenuj kanal</string>
     <string name="dialog_ok">U redu</string>
     <string name="save">Sačuvaj</string>
     <string name="dialog_cancel">Otkaži</string>
     <string name="dialog_dismiss">Odbaciti</string>
-    <string name="error_dialog_copy">Kopirati</string>
-    <string name="error_dialog_title">Izuzetak uhvaćen: %1$s</string>
     <string name="add_channel">Dodaj kanal</string>
     <string name="add_channels">Додај канале</string>
     <string name="manage_channels">Upravljaj kanalima</string>
@@ -24,9 +21,7 @@
     <string name="enable_channel_notifications">Укључи обавештења у позадини за %1$s</string>
     <string name="disable_channel_notifications">Искључи обавештења у позадини за %1$s</string>
     <string name="channel_background_notifications">Обавештења у позадини</string>
-    <string name="confirm_logout_title">Potvrdi odjavu</string>
     <string name="confirm_logout_message">Da li ste sigurni da želite da se odjavite?</string>
-    <string name="confirm_logout_question">Odjaviti se?</string>
     <string name="confirm_logout_positive_button">Odjavi se</string>
     <string name="upload_media">Pošalji sliku/video</string>
     <string name="take_picture">Slikaj</string>
@@ -40,13 +35,11 @@
     <string name="snackbar_message_copied">Poruka kopirana</string>
     <string name="snackbar_message_id_copied">ID поруке копиран</string>
     <string name="snackbar_link_copied">Линк копиран</string>
-    <string name="snackbar_error_copied">Informacije o grešci kopirane</string>
     <string name="notification_stop">Stani</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat radi u pozadini</string>
     <string name="emote_menu_hint">Otvori meni sa emotovima</string>
     <string name="no_recent_emotes">Нема недавних емотикона</string>
-    <string name="login_title">Uloguj se na Twitch.tv</string>
     <string name="hint_connected">Počni ćaskanje</string>
     <string name="hint_disconnected">Veza nije uspostavljena</string>
     <string name="hint_not_logged_int">Niste prijavljeni</string>
@@ -62,7 +55,6 @@
     <string name="share_upload_copied">Копирано у привремену меморију</string>
     <string name="share_upload_copy">Копирај URL</string>
     <string name="snackbar_retry">Pokušaj ponovo</string>
-    <string name="snackbar_data_reloaded">Emotovi su osveženi</string>
     <string name="snackbar_data_load_failed_cause">Učitavanje podataka nije uspelo: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Учитавање података није успело са више грешака:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">DankChat značke</string>
@@ -122,7 +114,6 @@
     <string name="system_message_reconnected">Поново повезан</string>
     <string name="system_message_channel_join_failed">Neuspešno pridruživanje ovom kanalu</string>
     <string name="system_message_disconnected">Veza prekinuta</string>
-    <string name="system_message_no_history">Ne vidite prethodne poruke jer ste onemogućili integraciju nedavnih poruka.</string>
     <string name="system_message_ffz_emotes_failed">Учитавање FFZ емотикона није успело (Грешка %1$s)</string>
     <string name="system_message_bttv_emotes_failed">Учитавање BTTV емотикона није успело (Грешка %1$s)</string>
     <string name="system_message_7tv_emotes_failed">Учитавање 7TV емотикона није успело (Грешка %1$s)</string>
@@ -248,20 +239,10 @@
         <item quantity="few">\u0020(%1$d пута)</item>
         <item quantity="other">\u0020(%1$d пута)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Poruka obrisana &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Neispravan regex</string>
     <string name="multi_entry_add_entry">Dodajte unos</string>
     <string name="login_expired">Prijava istekla! Prijavite se ponovo.</string>
-    <string name="message_history_disclaimer_title">Odricanje odgovornosti za istoriju poruka</string>
-    <string name="message_history_disclaimer_message">DankChat učitava istoriju poruka sa nezavisnih servisa.
-Da bi dobio poruke DankChat šalje imena kanala koje ste otvori tom servisu.
-Servis privremeno čuva poruke za kanal koji vi (i drugi) posetite kako bi pružio uslogu. 
-
-Kako biste isključili ovu uslogu, pritisnite odustati ispod ili onemogućiti učitavanje poruke iz istorije u podešavanju kasnije.
-- Posetite https://recent-messages.robotty.de/ kako biste saznali više informacija o servisu i onemogućili istoriju poruka za svoj kanal. </string>
-    <string name="dialog_optin">Omogući</string>
-    <string name="dialog_optout">Odustati</string>
     <string name="more">Još</string>
     <string name="mentions_title">Pominjanja / Šapat</string>
     <string name="replies_title">Тема одговора</string>
@@ -269,12 +250,7 @@ Kako biste isključili ovu uslogu, pritisnite odustati ispod ili onemogućiti u�
     <string name="notification_whisper_mention">%1$s vam je šapnuo</string>
     <string name="notification_whisper_conversation_title">Шапат од @%1$s</string>
     <string name="mentions">Pominjanja</string>
-    <string name="confirm_channel_removal_title">Potvrdi brisanje kanala</string>
-    <string name="confirm_channel_removal_message">Da li ste sigurni da želite da obrišete ovaj kanal?</string>
-    <string name="confirm_channel_removal_question">Ukloniti ovaj kanal?</string>
-    <string name="confirm_channel_removal_question_named">Ukloniti kanal \"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">Obriši</string>
-    <string name="confirm_channel_block_question_named">Blokirati kanal \"%1$s\"?</string>
     <string name="user_popup_block">Blokiraj</string>
     <string name="user_popup_unblock">Odblokiraj</string>
     <string name="user_popup_mention">Spomeni korisnika</string>
@@ -283,9 +259,6 @@ Kako biste isključili ovu uslogu, pritisnite odustati ispod ili onemogućiti u�
     <string name="user_popup_created">Kreirano: %1$s</string>
     <string name="user_popup_following_since">Prati od %1$s</string>
     <string name="user_popup_not_following">Ne prati</string>
-    <string name="user_popup_avatar_description">Profilna slika</string>
-    <string name="user_popup_error">Neuspešno učitavanje korisničkih podataka: %1$s</string>
-    <string name="confirm_user_block_title">Potvrdi blokiranje</string>
     <string name="confirm_user_block_message">Da li ste sigurni da želite da blokirate korisnika?</string>
     <string name="confirm_user_block_positive_button">Blokiraj</string>
     <string name="restart_required">Potrebno je restartovati aplikaciju da bi bile prihvaćene promene</string>
@@ -385,26 +358,14 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="user_popup_delete">Obriši poruku</string>
     <string name="user_popup_ban">Ban</string>
     <string name="user_popup_unban">Unban</string>
-    <string name="change_roomstate">Režim sobe</string>
-    <string name="confirm_user_ban_title">Potvrditi banovanje</string>
     <string name="confirm_user_ban_message">Da li ste sigurni da želite da banujete ovog korisnika</string>
-    <string name="confirm_user_ban_question">Banovati ovog korisnika?</string>
     <string name="confirm_user_ban_positive_button">Ban</string>
     <string name="confirm_user_timeout_title">Potvrditi timeout</string>
     <string name="confirm_user_timeout_positive_button">timeout</string>
-    <string name="confirm_user_delete_title">Potvrdite brisanje poruke</string>
     <string name="confirm_user_delete_message">Da li ste sigurni da želite da obrišete poruku?</string>
-    <string name="confirm_user_delete_question">Obrisati ovu poruku?</string>
     <string name="confirm_user_delete_positive_button">Obriši</string>
     <string name="confirm_pin_title">Трајање закачивања</string>
     <string name="confirm_pin_positive_button">Закачи</string>
-    <string name="confirm_clear_chat_question">Obrisati čet?</string>
-    <string name="confirm_user_roomstate_title">Ažuriraj režim sobe</string>
-    <string name="roomstate_emote">Samo emotovi</string>
-    <string name="roomstate_subs">Mod pretplatnika</string>
-    <string name="roomstate_slow">Spor mod</string>
-    <string name="roomstate_r9k">R9K mod</string>
-    <string name="roomstate_follow">Mod pratilaca</string>
     <string name="seconds">Sekunde</string>
     <string name="minutes">Minuti</string>
     <string name="add_command">Dodaj komandu</string>
@@ -427,7 +388,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="custom_login_error_fallback">Грешка: %1$s</string>
     <string name="custom_login_error_empty_token">Токен не може бити празан</string>
     <string name="custom_login_error_invalid_token">Токен је неважећи</string>
-    <string name="badge_tooltip_lead_moderator">Главни модератор</string>
     <string name="preference_timestamp_title">Prikaži vremensku markicu</string>
     <string name="preference_mention_format_title">Format pominjanja</string>
     <string name="preference_roomstate_title">Prikaži informacije o režimu sobe</string>
@@ -444,7 +404,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="preference_notification_summary">Stvara obaveštenja kada te neko pomene dok je aplikacija u pozadini</string>
     <string name="preference_notification_header">Notifikacije</string>
     <string name="preference_chat_header">Ćaskanje</string>
-    <string name="preference_general_header">Generalno</string>
     <string name="preference_suggestions_header">Предлози</string>
     <string name="preference_messages_header">Поруке</string>
     <string name="preference_message_tap_action_title">Радња при додиру поруке</string>
@@ -459,8 +418,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="preference_about_header">Dodatne informacije</string>
     <string name="preference_appearance_header">Izgled</string>
     <string name="preference_about_summary">DankChat %1$s je napravljen od @flex3rs i saradnicima</string>
-    <string name="preference_show_input_title">Prikaži unos</string>
-    <string name="preference_show_input_summary">Prikazuje polje za unos za slanje poruka</string>
     <string name="preference_follow_system_title">Sistem praćenja</string>
     <string name="preference_true_dark_theme_title">AMOLED tamni režim</string>
     <string name="preference_true_dark_theme_summary">Potpuno crna pozadina za OLED ekrane</string>
@@ -554,7 +511,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="preference_tts_header">Tekst u govor</string>
     <string name="preference_checkered_lines_title">Karirane linije</string>
     <string name="preference_checkered_lines_summary">Odvojite svaku liniju različitom osvetljenošću pozadine</string>
-    <string name="preference_supibot_suggestions_title">Predlozi komandi za Supibot</string>
     <string name="preference_scrollback_length_title">Dužina pomicanja poruka</string>
     <string name="preference_show_username_title">Prikaži korisničko ime</string>
     <string name="preference_visible_badges_title">Vidljivi bedževi</string>
@@ -569,8 +525,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="dankchat_badge_save_failed">Чување избора значке није успело</string>
     <string name="dankchat_account_manage_title">Управљајте налогом на dank.chat</string>
     <string name="dankchat_account_manage_summary">Преузмите своје податке или избришите налог</string>
-    <string name="preference_prefer_emote_suggestions_title">Preferiraju automatsku dopunu emote-ova</string>
-    <string name="preference_prefer_emote_suggestions_summary">Prioritizuj automatsko dovršavanje emote-a u odnosu na korisnike</string>
     <string name="preference_user_long_click_title">Ponašanje korisničkog dugog klika</string>
     <string name="preference_user_long_click_summary_on">Običan klik otvara iskačući prozor, duži klik otvara pominjanja</string>
     <string name="preference_user_long_click_summary_off">Običan klik otvara pominjanja, duži klik otvara iskačući prozor</string>
@@ -618,8 +572,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="channels_import_none_new">Сви ови канали су већ додати</string>
     <string name="preference_developer_category_general">Опште</string>
     <string name="preference_developer_category_auth">Аутентификација</string>
-    <string name="preference_eventsub_title">Укључи Twitch EventSub</string>
-    <string name="preference_eventsub_summary">Користи EventSub за различите догађаје у реалном времену уместо застарелог PubSub</string>
     <string name="preference_eventsub_debug_title">Укључи дебаг излаз за EventSub</string>
     <string name="preference_eventsub_debug_summary">Приказује дебаг излаз везан за EventSub као системске поруке</string>
     <string name="preference_revoke_token_title">Опозови токен и рестартуј</string>
@@ -633,12 +585,9 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="preference_stream_extensions_summary">Prikazuje proširenja preko plejera strima</string>
     <string name="preference_keep_stream_while_typing_title">Zadrži strim vidljivim tokom kucanja</string>
     <string name="preference_keep_stream_while_typing_summary">Prikazuje strim u uspravnom režimu čak i kada tastatura ili meni sa emotovima ostavljaju malo prostora za čet</string>
-    <string name="preference_show_changelogs">Прикажи дневник промена после ажурирања</string>
-    <string name="preference_whats_new_header">Шта је ново</string>
     <string name="preference_custom_login_title">Прилагођена пријава</string>
     <string name="preference_bypass_command_handling_title">Заобиђи Twitch обраду команди</string>
     <string name="preference_bypass_command_handling_summary">Искључује пресретање Twitch команди и шаље их директно у чат</string>
-    <string name="preference_chat_send_protocol_category">Протокол за слање порука</string>
     <string name="preference_helix_sending_title">Користи Helix API за слање</string>
     <string name="preference_helix_sending_summary">Шаље поруке у чату преко Twitch Helix API уместо IRC</string>
     <string name="preference_7tv_live_updates_title">7TV ажурирања емотикона уживо</string>
@@ -680,7 +629,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="user_display_custom_alias_enable">Прилагођени надимак</string>
     <string name="pick_custom_user_color_title">Изабери прилагођену боју корисника</string>
     <string name="custom_user_display_summary">Додај прилагођено име и боју за кориснике</string>
-    <string name="reply_to">Одговор на</string>
     <string name="message_copy">Копирај поруку</string>
     <string name="message_copy_full">Копирај целу поруку</string>
     <string name="message_reply">Одговори на поруку</string>
@@ -720,7 +668,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="crash_report_send">Извештај у чату</string>
     <string name="crash_report_send_description">Придружује се каналу #flex3rs и припрема сажетак пада за слање</string>
     <string name="crash_report_email">Извештај путем е-поште</string>
-    <string name="crash_report_email_description">Пошаљи детаљан извештај о паду путем е-поште</string>
     <string name="crash_email_confirm_title">Пошаљи извештај о паду путем е-поште</string>
     <string name="crash_email_confirm_message">Следећи подаци ће бити укључени у извештај:</string>
     <string name="crash_email_confirm_stacktrace">Траг стека</string>
@@ -729,7 +676,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="preference_crash_viewer_summary">Прегледај недавне извештаје о падовима</string>
     <string name="preference_crash_viewer_empty">Нису пронађени извештаји о падовима</string>
     <string name="crash_viewer_title">Извештај о паду</string>
-    <string name="crash_viewer_share">Подели извештај о паду</string>
     <string name="crash_viewer_delete">Обриши</string>
     <string name="crash_viewer_clear_all">Обриши све</string>
     <string name="crash_viewer_delete_confirm">Обрисати овај извештај о паду?</string>
@@ -748,8 +694,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="whisper_new_dialog_title">Пошаљи шапат</string>
     <string name="whisper_new_dialog_hint">Корисничко име</string>
     <string name="whisper_new_dialog_start">Пошаљи</string>
-    <string name="reply_thread_not_found">Тема одговора није пронађена</string>
-    <string name="message_not_found">Порука није пронађена</string>
     <string name="emote_sheet_use">Користи емотикон</string>
     <string name="emote_sheet_copy">Копирај</string>
     <string name="emote_sheet_open_link">Отвори линк емотикона</string>
@@ -766,12 +710,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="emote_sheet_alias_of">Алијас за %1$s</string>
     <string name="emote_sheet_created_by">Направио %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Нулте ширине)</string>
-    <string name="emote_copied">Емотикон копиран</string>
-    <string name="changelog_sheet_title">DankChat је ажуриран!</string>
-    <string name="changelog_sheet_subtitle">Шта је ново у v%1$s:</string>
-    <string name="confirm_login_cancel_title">Потврди отказивање пријаве</string>
-    <string name="confirm_login_cancel_message">Да ли сте сигурни да желите да откажете процес пријаве?</string>
-    <string name="confirm_login_cancel_positive_button">Откажи пријаву</string>
     <string name="login_menu_zoom_out">Умањи</string>
     <string name="login_menu_zoom_in">Увећај</string>
     <string name="back">Назад</string>
@@ -796,7 +734,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="stream_info_uptime">Време емитовања</string>
     <string name="preference_streaminfo_category_title">Прикажи категорију стрима</string>
     <string name="preference_streaminfo_category_summary">Такође приказује категорију стрима</string>
-    <string name="toggle_input">Укључи/искључи унос</string>
     <string name="badge_broadcaster">Стример</string>
     <string name="badge_admin">Админ</string>
     <string name="badge_staff">Особље</string>
@@ -811,8 +748,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="choose_highlight_color">Изабери боју</string>
     <string name="color_picker_brightness">Осветљеност</string>
     <string name="color_picker_opacity">Непрозирност</string>
-    <string name="toggle_app_bar">Prikaži/sakrij traku aplikacije</string>
-    <string name="error_with_message">Greška: %s</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
     <string name="onboarding_welcome_body">Хајде да подесимо све.</string>
@@ -949,7 +884,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="cmd_error_whisper_self">Не можете шапутати себи.</string>
     <string name="cmd_error_no_verified_phone">Због ограничења Twitch-а, сада је потребан верификован број телефона за слање шапата. Можете додати број телефона у подешавањима Twitch-а. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Прималац не дозвољава шапате од непознатих или директно од вас.</string>
-    <string name="cmd_error_rate_limited">Twitch вам ограничава брзину. Покушајте поново за неколико секунди.</string>
     <string name="cmd_error_whisper_rate_limited">Можете шапутати највише 40 јединствених прималаца дневно. У оквиру дневног ограничења, можете послати највише 3 шапата у секунди и највише 100 шапата у минуту.</string>
     <string name="cmd_error_broadcaster_required">Због ограничења Twitch-а, ову команду може користити само емитер. Молимо користите Twitch веб-сајт.</string>
     <string name="cmd_error_already_modded">%1$s је већ модератор овог канала.</string>
@@ -969,8 +903,6 @@ Pogledajte ovaj guide za pomoć https://wiki.chatterino.com/Image%20Uploader/</s
     <string name="cmd_error_shoutout_self">Емитер не може дати шаутаут сам себи.</string>
     <string name="cmd_error_shoutout_not_streaming">Емитер није уживо или нема једног или више гледалаца.</string>
     <string name="cmd_error_out_of_range">Трајање је ван дозвољеног опсега: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Порука је већ обрађена.</string>
-    <string name="cmd_error_message_not_found">Циљна порука није пронађена.</string>
     <string name="cmd_error_message_too_large">Ваша порука је била предуга.</string>
     <string name="cmd_error_chat_rate_limited">Ограничена вам је брзина. Покушајте поново за тренутак.</string>
     <string name="cmd_error_target_default">Циљни корисник</string>

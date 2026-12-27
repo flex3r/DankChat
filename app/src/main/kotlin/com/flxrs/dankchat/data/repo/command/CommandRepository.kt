@@ -134,7 +134,7 @@ class CommandRepository(
                 return CommandResult.Blocked
             }
 
-            val context = CommandContext(trigger, channel, roomState.channelId, roomState, message, args)
+            val context = CommandContext(trigger, channel, roomState.channelId, roomState, args)
             return twitchCommandRepository.handleTwitchCommand(twitchCommand, context)
         }
 

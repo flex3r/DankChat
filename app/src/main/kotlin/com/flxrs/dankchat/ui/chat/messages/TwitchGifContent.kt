@@ -2,7 +2,6 @@ package com.flxrs.dankchat.ui.chat.messages
 
 import android.content.Context
 import android.graphics.drawable.Drawable
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -28,7 +27,6 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.asDrawable
@@ -49,7 +47,6 @@ import coil3.size.Size as CoilSize
 
 private val TWITCH_GIF_MAX_HEIGHT = 140.dp
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun TwitchGifContent(
     gif: TwitchGifUi,
@@ -208,8 +205,6 @@ private class TwitchGifDrawablePainter(
     private val invalidationListener: () -> Unit = { invalidateTick++ }
 
     override val intrinsicSize: Size = Size.Unspecified
-
-    override fun applyLayoutDirection(layoutDirection: LayoutDirection): Boolean = false
 
     override fun DrawScope.onDraw() {
         invalidateTick

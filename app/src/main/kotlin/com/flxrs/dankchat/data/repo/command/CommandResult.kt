@@ -4,8 +4,6 @@ import com.flxrs.dankchat.data.twitch.command.TwitchCommand
 import com.flxrs.dankchat.utils.TextResource
 
 sealed interface CommandResult {
-    data object Accepted : CommandResult
-
     data class AcceptedTwitchCommand(
         val command: TwitchCommand,
         val response: TextResource? = null,

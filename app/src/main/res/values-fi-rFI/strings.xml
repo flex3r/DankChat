@@ -7,14 +7,11 @@
     <string name="reload_emotes">Lataa emotet uudelleen</string>
     <string name="reconnect">Yhdistä uudelleen</string>
     <string name="clear_chat">Tyhjennä chatti</string>
-    <string name="add_dialog_title">Lisää kanava</string>
     <string name="edit_dialog_title">Nimeä kanava uudelleen</string>
     <string name="dialog_ok">OK</string>
     <string name="save">Tallenna</string>
     <string name="dialog_cancel">Peruuta</string>
     <string name="dialog_dismiss">Hylkää</string>
-    <string name="error_dialog_copy">Kopioi</string>
-    <string name="error_dialog_title">Siepattu poikkeus: %1$s</string>
     <string name="add_channel">Lisää kanava</string>
     <string name="add_channels">Lisää kanavia</string>
     <string name="manage_channels">Hallitse kanavia</string>
@@ -23,15 +20,12 @@
     <string name="channel">Kanava</string>
     <string name="open_channel">Avaa kanava</string>
     <string name="remove_channel">Poista kanava</string>
-    <string name="channel_blocked_message">Kanava estetty</string>
     <string name="no_channels_added">Kanavia ei lisätty</string>
     <string name="no_channels_added_body">Lisää kanava aloittaaksesi keskustelun</string>
     <string name="enable_channel_notifications">Ota taustailmoitukset käyttöön kanavalle %1$s</string>
     <string name="disable_channel_notifications">Poista taustailmoitukset käytöstä kanavalta %1$s</string>
     <string name="channel_background_notifications">Taustailmoitukset</string>
-    <string name="confirm_logout_title">Vahvista uloskirjautuminen</string>
     <string name="confirm_logout_message">Haluatko varmasti kirjautua ulos?</string>
-    <string name="confirm_logout_question">Kirjaudutaanko ulos?</string>
     <string name="confirm_logout_positive_button">Kirjaudu ulos</string>
     <string name="upload_media">Lähetä media</string>
     <string name="take_picture">Ota kuva</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Viesti kopioitu</string>
     <string name="snackbar_message_id_copied">Viestin tunnus kopioitu</string>
     <string name="snackbar_link_copied">Linkki kopioitu</string>
-    <string name="snackbar_error_copied">Virhetiedot kopioitu</string>
     <string name="notification_stop">Pysäytä</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat on käynnissä taustalla</string>
     <string name="emote_menu_hint">Avaa hymiö-valikko</string>
     <string name="no_recent_emotes">Ei viimeaikaisia hymiöitä</string>
-    <string name="login_title">Kirjaudu sisään Twitch.tv:hen</string>
     <string name="hint_connected">Aloita chattailu</string>
     <string name="hint_disconnected">Yhteys katkaistu</string>
     <string name="hint_not_logged_int">Ei kirjautuneena</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Kopioitu leikepöydälle</string>
     <string name="share_upload_copy">Kopioi URL</string>
     <string name="snackbar_retry">Yritä uudelleen</string>
-    <string name="snackbar_data_reloaded">Emotet on ladattu uudelleen</string>
     <string name="snackbar_data_load_failed_cause">Tietojen lataaminen epäonnistui: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Tiedon lataaminen epäonnistui useilla virheillä:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">DankChat-merkit</string>
@@ -128,7 +119,6 @@
     <string name="system_message_history_unavailable">Viestihistoriapalvelu ei ole käytettävissä</string>
     <string name="system_message_history_recovering">Viestihistoriapalvelu palautuu, viestihistoriassa voi olla välejä.</string>
     <string name="system_message_history_ignored">Viestihistoria ei ole käytettävissä, koska tämä kanava on poistettu palvelusta.</string>
-    <string name="system_message_no_history">Et näe historiallisia viestejä, koska kieltäydyit viimeaikaisten viestien integraatiosta.</string>
     <string name="system_message_ffz_emotes_failed">FFZ-emoteiden lataaminen epäonnistui (Virhe %1$s)</string>
     <string name="system_message_bttv_emotes_failed">BTTV-emoteiden lataaminen epäonnistui (Virhe %1$s)</string>
     <string name="system_message_7tv_emotes_failed">7TV-emoteiden lataaminen epäonnistui (Virhe %1$s)</string>
@@ -252,20 +242,10 @@
         <item quantity="one">\u0020(%1$d kerta)</item>
         <item quantity="other">\u0020(%1$d kertaa)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Viesti poistettu &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Virheellinen regex</string>
     <string name="multi_entry_add_entry">Lisää merkintä</string>
     <string name="login_expired">Sisäänkirjautuminen on vanhentunut! Yritä kirjautua uudelleen.</string>
-    <string name="message_history_disclaimer_title">Viestihistoriaa koskeva vastuuvapauslauseke</string>
-    <string name="message_history_disclaimer_message">DankChat lataa historiallisia viestejä kolmannen osapuolen palvelusta käynnistyksen yhteydessä.
-Viestien saamiseksi DankChat lähettää avaamiesi kanavien nimet kyseiselle palvelulle.
-Palvelu tallentaa väliaikaisesti viestejä kanavilta, joilla vierailet palvelun tarjoamiseksi.
-
-Jos et halua käyttää tätä ominaisuutta, napsauta alla olevaa Kieltäydy -painiketta tai poista käytöstä myöhemmin asetuksista.
-Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kanavallasi käymällä osoitteessa https://recent-messages.robotty.de/</string>
-    <string name="dialog_optin">Hyväksy</string>
-    <string name="dialog_optout">Kieltäydy</string>
     <string name="more">Lisää</string>
     <string name="mentions_title">Maininnat / kuiskaukset</string>
     <string name="replies_title">Vastausketju</string>
@@ -273,15 +253,9 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="notification_whisper_mention">%1$s lähetti sinulle kuiskauksen</string>
     <string name="notification_whisper_conversation_title">Kuiskaus käyttäjältä @%1$s</string>
     <string name="mentions">Maininnat</string>
-    <string name="confirm_channel_removal_title">Vahvista kanavan poistaminen</string>
-    <string name="confirm_channel_removal_message">Haluatko varmasti poistaa tämän kanavan?</string>
     <string name="confirm_channel_removal_message_named">Oletko varma, että haluat poistaa kanavan \"%1$s\"?</string>
-    <string name="confirm_channel_removal_question">Poistetaanko tämä kanava?</string>
-    <string name="confirm_channel_removal_question_named">Poistetaanko kanava \"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">Poista</string>
-    <string name="confirm_channel_block_title">Vahvista kanavan esto</string>
     <string name="confirm_channel_block_message_named">Haluatko varmasti estää kanavan \"%1$s\"?</string>
-    <string name="confirm_channel_block_question_named">Estetäänkö kanava \"%1$s\"?</string>
     <string name="user_popup_block">Estä</string>
     <string name="user_popup_unblock">Poista esto</string>
     <string name="user_popup_mention">Mainitse käyttäjä</string>
@@ -290,9 +264,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="user_popup_created">Luotu: %1$s</string>
     <string name="user_popup_following_since">Seurannut %1$s alkaen</string>
     <string name="user_popup_not_following">Ei seuraa</string>
-    <string name="user_popup_avatar_description">Profiilikuva</string>
-    <string name="user_popup_error">Käyttäjätietojen lataus epäonnistui: %1$s</string>
-    <string name="confirm_user_block_title">Vahvista esto</string>
     <string name="confirm_user_block_message">Haluatko varmasti estää tämän käyttäjän?</string>
     <string name="confirm_user_block_positive_button">Estä</string>
     <string name="restart_required">Uudelleenkäynnistys vaaditaan muutosten käyttöönottamiseksi</string>
@@ -390,26 +361,14 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="user_popup_delete">Poista viesti</string>
     <string name="user_popup_ban">Estä</string>
     <string name="user_popup_unban">Poista porttikielto</string>
-    <string name="change_roomstate">Chattitilat</string>
-    <string name="confirm_user_ban_title">Vahvista porttikiellon antaminen</string>
     <string name="confirm_user_ban_message">Haluatko varmasti antaa porttikiellon tälle käyttäjälle?</string>
-    <string name="confirm_user_ban_question">Estetäänkö tämä käyttäjä?</string>
     <string name="confirm_user_ban_positive_button">Porttikielto</string>
     <string name="confirm_user_timeout_title">Varmista jäähy</string>
     <string name="confirm_user_timeout_positive_button">Jäähy</string>
-    <string name="confirm_user_delete_title">Vahvista viestin poistaminen</string>
     <string name="confirm_user_delete_message">Haluatko varmasti poistaa tämän viestin?</string>
-    <string name="confirm_user_delete_question">Poistetaanko tämä viesti?</string>
     <string name="confirm_user_delete_positive_button">Poista</string>
     <string name="confirm_pin_title">Kiinnityksen kesto</string>
     <string name="confirm_pin_positive_button">Kiinnitä</string>
-    <string name="confirm_clear_chat_question">Tyhjennetäänkö chat?</string>
-    <string name="confirm_user_roomstate_title">Päivitä chattitilat</string>
-    <string name="roomstate_emote">Vain hymiöitä</string>
-    <string name="roomstate_subs">Vain tilaajille</string>
-    <string name="roomstate_slow">Hidas tila</string>
-    <string name="roomstate_r9k">Uniikki chatti</string>
-    <string name="roomstate_follow">Vain seuraajille</string>
     <string name="seconds">Sekuntia</string>
     <string name="minutes">Minuuttia</string>
     <string name="add_command">Lisää komento</string>
@@ -439,9 +398,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="custom_login_error_fallback">Virhe: %1$s</string>
     <string name="custom_login_error_empty_token">Tunnus ei voi olla tyhjä</string>
     <string name="custom_login_error_invalid_token">Tunnus on virheellinen</string>
-    <string name="badge_tooltip_moderator">Moderaattori</string>
-    <string name="badge_tooltip_lead_moderator">Päämoderaattori</string>
-    <string name="badge_tooltip_sub_tier">Taso %1$s</string>
     <string name="preference_timestamp_title">Näytä aikaleimat</string>
     <string name="preference_mention_format_title">Maininnan muoto</string>
     <string name="preference_roomstate_title">Näytä chattitilojen tiedot</string>
@@ -458,7 +414,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_notification_summary">Luo ilmoituksia, kun sinut mainitaan, kun sovellus on taustalla</string>
     <string name="preference_notification_header">Ilmoitukset</string>
     <string name="preference_chat_header">Chatti</string>
-    <string name="preference_general_header">Yleinen</string>
     <string name="preference_suggestions_header">Ehdotukset</string>
     <string name="preference_messages_header">Viestit</string>
     <string name="preference_message_tap_action_title">Viestin napautustoiminto</string>
@@ -473,8 +428,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_about_header">Tietoja</string>
     <string name="preference_appearance_header">Ulkoasu</string>
     <string name="preference_about_summary">DankChat %1$s — kehittänyt @flex3rs ja avustajat</string>
-    <string name="preference_show_input_title">Näytä syöttö</string>
-    <string name="preference_show_input_summary">Näyttää syöttökentän viestien lähettämistä varten</string>
     <string name="preference_follow_system_title">Noudata järjestelmän oletusta</string>
     <string name="preference_true_dark_theme_title">AMOLED-tumma tila</string>
     <string name="preference_true_dark_theme_summary">Täysin musta tausta OLED-näytöille</string>
@@ -570,7 +523,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Vuorottelevat rivit</string>
     <string name="preference_checkered_lines_summary">Erota kukin rivi erilaisella taustan kirkkaudella</string>
-    <string name="preference_supibot_suggestions_title">Supibot-komentoehdotukset</string>
     <string name="preference_scrollback_length_title">Viestipuskurin pituus</string>
     <string name="preference_show_username_title">Näytä käyttäjänimet</string>
     <string name="preference_visible_badges_title">Näkyvät merkit</string>
@@ -585,8 +537,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="dankchat_badge_save_failed">Merkkivalinnan tallentaminen epäonnistui</string>
     <string name="dankchat_account_manage_title">Hallitse tiliä dank.chat-sivustolla</string>
     <string name="dankchat_account_manage_summary">Lataa tietosi tai poista tilisi</string>
-    <string name="preference_prefer_emote_suggestions_title">Suosi hymiöiden ehdottamista</string>
-    <string name="preference_prefer_emote_suggestions_summary">Priorisoi emoteehdotuksia käyttäjänimien sijaan</string>
     <string name="preference_user_long_click_title">Käyttäjänimen pitkä painallus</string>
     <string name="preference_user_long_click_summary_on">Painallus avaa ponnahdusikkunan, pitkä painallus mainitsee</string>
     <string name="preference_user_long_click_summary_off">Painallus mainitsee, pitkä painallus avaa ponnahdusikkunan</string>
@@ -636,8 +586,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_light_theme_entry_title">Vaalea teema</string>
     <string name="preference_developer_category_general">Yleiset</string>
     <string name="preference_developer_category_auth">Todennus</string>
-    <string name="preference_eventsub_title">Ota Twitch EventSub käyttöön</string>
-    <string name="preference_eventsub_summary">Käyttää EventSubia reaaliaikaisiin tapahtumiin vanhentuneen PubSubin sijaan</string>
     <string name="preference_eventsub_debug_title">Ota EventSub-virheenkorjaustuloste käyttöön</string>
     <string name="preference_eventsub_debug_summary">Tulostaa EventSubiin liittyvää virheenkorjaustietoa järjestelmäviesteinä</string>
     <string name="preference_revoke_token_title">Peruuta tunnus ja käynnistä uudelleen</string>
@@ -652,12 +600,9 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_stream_extensions_summary">Näyttää laajennukset suoratoistosoittimen päällä</string>
     <string name="preference_keep_stream_while_typing_title">Pidä suoratoisto näkyvissä kirjoittaessa</string>
     <string name="preference_keep_stream_while_typing_summary">Näyttää suoratoiston pystytilassa, vaikka näppäimistö tai hymiö-valikko jättäisi chatille vähän tilaa</string>
-    <string name="preference_show_changelogs">Näytä muutosloki päivityksen jälkeen</string>
-    <string name="preference_whats_new_header">Uutta</string>
     <string name="preference_custom_login_title">Mukautettu kirjautuminen</string>
     <string name="preference_bypass_command_handling_title">Ohita Twitch-komentojen käsittely</string>
     <string name="preference_bypass_command_handling_summary">Poistaa Twitch-komentojen haltuunoton käytöstä ja lähettää ne chattiin sellaisenaan</string>
-    <string name="preference_chat_send_protocol_category">Chatin lähetysprotokolla</string>
     <string name="preference_helix_sending_title">Käytä Helix API:a lähettämiseen</string>
     <string name="preference_helix_sending_summary">Lähetä chat-viestit Twitch Helix API:n kautta IRC:n sijaan</string>
     <string name="preference_7tv_live_updates_title">7TV reaaliaikaiset emotepäivitykset</string>
@@ -713,7 +658,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="user_display_custom_alias_enable">Mukautettu alias</string>
     <string name="pick_custom_user_color_title">Valitse käyttäjän mukautettu väri</string>
     <string name="custom_user_display_summary">Lisää mukautettu nimi ja väri käyttäjille</string>
-    <string name="reply_to">Vastataan käyttäjälle</string>
     <string name="message_copy">Kopioi viesti</string>
     <string name="message_copy_full">Kopioi koko viesti</string>
     <string name="message_reply">Vastaa viestiin</string>
@@ -752,7 +696,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="crash_report_send">Raportti chatissa</string>
     <string name="crash_report_send_description">Liittyy kanavalle #flex3rs ja valmistelee kaatumisyhteenvedon lähetettäväksi</string>
     <string name="crash_report_email">Sähköpostiraportti</string>
-    <string name="crash_report_email_description">Lähetä yksityiskohtainen kaatumisraportti sähköpostilla</string>
     <string name="crash_email_confirm_title">Lähetä kaatumisraportti sähköpostilla</string>
     <string name="crash_email_confirm_message">Seuraavat tiedot sisällytetään raporttiin:</string>
     <string name="crash_email_confirm_stacktrace">Pinojälki</string>
@@ -761,7 +704,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="preference_crash_viewer_summary">Näytä viimeisimmät kaatumisraportit</string>
     <string name="preference_crash_viewer_empty">Kaatumisraportteja ei löytynyt</string>
     <string name="crash_viewer_title">Kaatumisraportti</string>
-    <string name="crash_viewer_share">Jaa kaatumisraportti</string>
     <string name="crash_viewer_delete">Poista</string>
     <string name="crash_viewer_clear_all">Tyhjennä kaikki</string>
     <string name="crash_viewer_delete_confirm">Poistetaanko tämä kaatumisraportti?</string>
@@ -780,8 +722,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="whisper_new_dialog_title">Lähetä kuiskaus käyttäjälle</string>
     <string name="whisper_new_dialog_hint">Käyttäjänimi</string>
     <string name="whisper_new_dialog_start">Lähetä</string>
-    <string name="reply_thread_not_found">Vastausketjua ei löytynyt</string>
-    <string name="message_not_found">Viestiä ei löytynyt</string>
     <string name="emote_sheet_use">Käytä emotea</string>
     <string name="emote_sheet_copy">Kopioi</string>
     <string name="emote_sheet_open_link">Avaa emote-linkki</string>
@@ -798,12 +738,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="emote_sheet_alias_of">Alias emotelle %1$s</string>
     <string name="emote_sheet_created_by">Tekijä: %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Nollaleveys)</string>
-    <string name="emote_copied">Emote kopioitu</string>
-    <string name="changelog_sheet_title">DankChat on päivitetty!</string>
-    <string name="changelog_sheet_subtitle">Uutta versiossa v%1$s:</string>
-    <string name="confirm_login_cancel_title">Vahvista kirjautumisen peruutus</string>
-    <string name="confirm_login_cancel_message">Haluatko varmasti peruuttaa kirjautumisen?</string>
-    <string name="confirm_login_cancel_positive_button">Peruuta kirjautuminen</string>
     <string name="login_menu_zoom_out">Loitonna</string>
     <string name="login_menu_zoom_in">Lähennä</string>
     <string name="back">Takaisin</string>
@@ -825,7 +759,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="stream_info_uptime">Lähetysaika</string>
     <string name="preference_streaminfo_category_title">Näytä lähetyksen kategoria</string>
     <string name="preference_streaminfo_category_summary">Näyttää myös lähetyksen kategorian</string>
-    <string name="toggle_input">Vaihda syöttö</string>
     <string name="badge_broadcaster">Lähettäjä</string>
     <string name="badge_admin">Ylläpitäjä</string>
     <string name="badge_staff">Henkilökunta</string>
@@ -840,8 +773,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="choose_highlight_color">Valitse väri</string>
     <string name="color_picker_brightness">Kirkkaus</string>
     <string name="color_picker_opacity">Peittävyys</string>
-    <string name="toggle_app_bar">Näytä/piilota sovelluspalkki</string>
-    <string name="error_with_message">Virhe: %s</string>
     <string name="something_went_wrong">Jokin meni pieleen</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -978,7 +909,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="cmd_error_whisper_self">Et voi kuiskata itsellesi.</string>
     <string name="cmd_error_no_verified_phone">Twitchin rajoitusten vuoksi kuiskausten lähettämiseen vaaditaan vahvistettu puhelinnumero. Voit lisätä puhelinnumeron Twitchin asetuksissa. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Vastaanottaja ei salli kuiskauksia tuntemattomilta tai suoraan sinulta.</string>
-    <string name="cmd_error_rate_limited">Twitch rajoittaa nopeuttasi. Yritä uudelleen muutaman sekunnin kuluttua.</string>
     <string name="cmd_error_whisper_rate_limited">Voit kuiskata enintään 40 eri vastaanottajalle päivässä. Päivärajan sisällä voit lähettää enintään 3 kuiskausta sekunnissa ja 100 kuiskausta minuutissa.</string>
     <string name="cmd_error_broadcaster_required">Twitchin rajoitusten vuoksi tätä komentoa voi käyttää vain lähettäjä. Käytä sen sijaan Twitchin verkkosivustoa.</string>
     <string name="cmd_error_already_modded">%1$s on jo tämän kanavan moderaattori.</string>
@@ -998,8 +928,6 @@ Voit oppia lisää palvelusta ja poistaa viestihistorian käytöstä omalla kana
     <string name="cmd_error_shoutout_self">Lähettäjä ei voi antaa shoutoutia itselleen.</string>
     <string name="cmd_error_shoutout_not_streaming">Lähettäjä ei ole live-lähetyksessä tai hänellä ei ole yhtä tai useampaa katsojaa.</string>
     <string name="cmd_error_out_of_range">Kesto on kelvollisen alueen ulkopuolella: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Viesti on jo käsitelty.</string>
-    <string name="cmd_error_message_not_found">Kohdeviestiä ei löytynyt.</string>
     <string name="cmd_error_message_too_large">Viestisi oli liian pitkä.</string>
     <string name="cmd_error_chat_rate_limited">Nopeuttasi rajoitetaan. Yritä uudelleen hetken kuluttua.</string>
     <string name="cmd_error_target_default">Kohdekäyttäjä</string>

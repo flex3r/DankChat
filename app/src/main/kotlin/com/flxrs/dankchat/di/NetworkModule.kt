@@ -3,7 +3,6 @@ package com.flxrs.dankchat.di
 import com.flxrs.dankchat.BuildConfig
 import com.flxrs.dankchat.data.api.SKIP_HTTP_LOGGING
 import com.flxrs.dankchat.data.api.auth.AuthApi
-import com.flxrs.dankchat.data.api.badges.BadgesApi
 import com.flxrs.dankchat.data.api.bttv.BTTVApi
 import com.flxrs.dankchat.data.api.dankchat.DankChatApi
 import com.flxrs.dankchat.data.api.ffz.FFZApi
@@ -58,7 +57,6 @@ class NetworkModule {
         const val HELIX_BASE_URL = "https://api.twitch.tv/helix/"
         const val AUTH_BASE_URL = "https://id.twitch.tv/oauth2/"
         const val DANKCHAT_BASE_URL = "https://api.dank.chat/v1/"
-        const val BADGES_BASE_URL = "https://badges.twitch.tv/v1/badges/"
         const val FFZ_BASE_URL = "https://api.frankerfacez.com/v1/"
         const val BTTV_BASE_URL = "https://api.betterttv.net/3/cached/"
         const val SEVENTV_BASE_URL = "https://7tv.io/v3/"
@@ -199,15 +197,6 @@ class NetworkModule {
             startupValidationHolder,
         )
     }
-
-    @Single
-    fun provideBadgesApi(ktorClient: HttpClient) = BadgesApi(
-        ktorClient.config {
-            defaultRequest {
-                url(BADGES_BASE_URL)
-            }
-        },
-    )
 
     @Single
     fun provideFFZApi(ktorClient: HttpClient) = FFZApi(

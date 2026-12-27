@@ -7,14 +7,11 @@
     <string name="reload_emotes">Recarregar emotes</string>
     <string name="reconnect">Reconnecta\'t</string>
     <string name="clear_chat">Buidar el xat</string>
-    <string name="add_dialog_title">Afegir canal</string>
     <string name="edit_dialog_title">Reanomena el canal</string>
     <string name="dialog_ok">D\'acord</string>
     <string name="save">Desa</string>
     <string name="dialog_cancel">Cancel·lar</string>
     <string name="dialog_dismiss">Descartar</string>
-    <string name="error_dialog_copy">Copiar</string>
-    <string name="error_dialog_title">Excepció atrapada: %1$s</string>
     <string name="add_channel">Afegir canal</string>
     <string name="add_channels">Afegir canals</string>
     <string name="manage_channels">Gestionar canals</string>
@@ -23,15 +20,12 @@
     <string name="channel">Canal</string>
     <string name="open_channel">Obre el canal</string>
     <string name="remove_channel">Eliminar canal</string>
-    <string name="channel_blocked_message">Canal bloquejat</string>
     <string name="no_channels_added">Cap canal afegit</string>
     <string name="no_channels_added_body">Afegeix un canal per començar a xatejar</string>
     <string name="enable_channel_notifications">Activa les notificacions en segon pla per a %1$s</string>
     <string name="disable_channel_notifications">Desactiva les notificacions en segon pla per a %1$s</string>
     <string name="channel_background_notifications">Notificacions en segon pla</string>
-    <string name="confirm_logout_title">Confirma tancar la sessió</string>
     <string name="confirm_logout_message">Estàs segur que vols tancar la sessió?</string>
-    <string name="confirm_logout_question">Tancar sessió?</string>
     <string name="confirm_logout_positive_button">Tancar la sessió</string>
     <string name="upload_media">Pujar contingut</string>
     <string name="take_picture">Fer una foto</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Missatge copiat</string>
     <string name="snackbar_message_id_copied">ID del missatge copiat</string>
     <string name="snackbar_link_copied">Enllaç copiat</string>
-    <string name="snackbar_error_copied">Informació de l\'error copiada</string>
     <string name="notification_stop">Parar</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat obert en segon pla</string>
     <string name="emote_menu_hint">Obrir el menú d\'emotes</string>
     <string name="no_recent_emotes">Cap emote recent</string>
-    <string name="login_title">Iniciar sessió a Twitch.tv</string>
     <string name="hint_connected">Comença a xatejar</string>
     <string name="hint_disconnected">Desconnectat</string>
     <string name="hint_not_logged_int">Sessió no iniciada</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Copiat al porta-retalls</string>
     <string name="share_upload_copy">Copia l\'URL</string>
     <string name="snackbar_retry">Reintentar</string>
-    <string name="snackbar_data_reloaded">Emotes recarregats</string>
     <string name="snackbar_data_load_failed_cause">Càrrega de dades fallida: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Càrrega de dades fallida amb múltiples errors:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">Insígnies DankChat</string>
@@ -128,7 +119,6 @@
     <string name="system_message_history_unavailable">Servei d\'historial de missatges no disponible</string>
     <string name="system_message_history_recovering">El servei d\'historial de missatges s\'està recuperant, podrien haver-hi buits a l\'historial de missatges.</string>
     <string name="system_message_history_ignored">Servei d\'historial de missatges no està disponible ja que el canal està exclòs del servei.</string>
-    <string name="system_message_no_history">No pots veure l\'historial de missatges perquè has desactivat la integració amb missatges recents</string>
     <string name="system_message_ffz_emotes_failed">No han pogut carregar els emotes de FFZ (Error %1$s)</string>
     <string name="system_message_bttv_emotes_failed">No han pogut carregar els emotes de BTTV (Error %1$s)</string>
     <string name="system_message_7tv_emotes_failed">No han pogut carregar els emotes de 7TV (Error %1$s)</string>
@@ -252,19 +242,10 @@
         <item quantity="one">\u0020(%1$d vegada)</item>
         <item quantity="other">\u0020(%1$d vegades)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Missatge eliminat &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_invalid_regex">Regex no vàlida</string>
     <string name="multi_entry_add_entry">Afegeix una entrada</string>
     <string name="login_expired">L\'inici de sessió ha expirat! Intenta iniciar sessió de nou</string>
-    <string name="message_history_disclaimer_title">Exempció de responsabilitat de l\'historial de missatges</string>
-    <string name="message_history_disclaimer_message">DankChat carrega un historial de missatges des d\'un servei de tercers a l\'iniciar.
-Per a obtenir aquests missatges, DankChat envia els noms dels canals que tens oberts en aquest servei.
-El servei emmagatzema temporalment missatges per a canals que tu (i altres) visiten per tal de proporcionar el servei.
-
-- Per a no fer ús d\'aquesta característica, clica Opt-Out a baix o desactiva la càrrega de l\'historial de missatges des de la configuració més tard.
-- Pots aprendre més del teu propi canal visitant https://recent-messages.robotty.de/</string>
-    <string name="dialog_optout">Opt-out</string>
     <string name="more">Més</string>
     <string name="mentions_title">Mencions / Missatges privats</string>
     <string name="replies_title">Fil de respostes</string>
@@ -272,15 +253,9 @@ El servei emmagatzema temporalment missatges per a canals que tu (i altres) visi
     <string name="notification_whisper_mention">%1$s t\'ha enviat un missatge privat</string>
     <string name="notification_whisper_conversation_title">Missatge privat de @%1$s</string>
     <string name="mentions">Mencions</string>
-    <string name="confirm_channel_removal_title">Confirmar eliminació del canal</string>
-    <string name="confirm_channel_removal_message">Estàs segur que vols eliminar aquest canal?</string>
     <string name="confirm_channel_removal_message_named">Estàs segur que vols eliminar el canal \"%1$s\"?</string>
-    <string name="confirm_channel_removal_question">Eliminar aquest canal?</string>
-    <string name="confirm_channel_removal_question_named">Eliminar el canal \"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">Eliminar</string>
-    <string name="confirm_channel_block_title">Confirmar el bloqueig del canal</string>
     <string name="confirm_channel_block_message_named">Estàs segur que vols bloquejar el canal \"%1$s\"?</string>
-    <string name="confirm_channel_block_question_named">Bloquejar el canal \"%1$s\"?</string>
     <string name="user_popup_block">Bloquejar</string>
     <string name="user_popup_unblock">Desbloquejar</string>
     <string name="user_popup_mention">Mencionar l\'usuari</string>
@@ -289,9 +264,6 @@ El servei emmagatzema temporalment missatges per a canals que tu (i altres) visi
     <string name="user_popup_created">Creat: %1$s</string>
     <string name="user_popup_following_since">Seguint des de %1$s</string>
     <string name="user_popup_not_following">Sense seguir</string>
-    <string name="user_popup_avatar_description">Imatge de perfil</string>
-    <string name="user_popup_error">Error al carregar dades d\'usuari: %1$s</string>
-    <string name="confirm_user_block_title">Confirmar bloqueig</string>
     <string name="confirm_user_block_message">Estàs segur que vols bloquejar aquest usuari?</string>
     <string name="confirm_user_block_positive_button">Bloquejar</string>
     <string name="restart_required">Reinici requerit per aplicar canvis</string>
@@ -389,23 +361,11 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="user_popup_timeout">Suspendre temporalment</string>
     <string name="user_popup_delete">Eliminar missatge</string>
     <string name="user_popup_ban">Vetar</string>
-    <string name="change_roomstate">Modes de xat</string>
-    <string name="confirm_user_ban_title">Confirmar ban</string>
     <string name="confirm_user_ban_message">Estàs segur que vols vetar aquest usuari?</string>
-    <string name="confirm_user_ban_question">Vetar aquest usuari?</string>
     <string name="confirm_user_timeout_title">Confirmar expulsió temporal</string>
-    <string name="confirm_user_delete_title">Confirmar eliminació del missatge</string>
-    <string name="confirm_user_delete_question">Eliminar aquest missatge?</string>
     <string name="confirm_user_delete_positive_button">Eliminar</string>
     <string name="confirm_pin_title">Durada de la fixació</string>
     <string name="confirm_pin_positive_button">Fixar</string>
-    <string name="confirm_clear_chat_question">Netejar el xat?</string>
-    <string name="confirm_user_roomstate_title">Actualitzar modes de xat</string>
-    <string name="roomstate_emote">Només emotes</string>
-    <string name="roomstate_subs">Només subscriptors</string>
-    <string name="roomstate_slow">Mode lent</string>
-    <string name="roomstate_r9k">Mode R9K</string>
-    <string name="roomstate_follow">Mode seguidors</string>
     <string name="seconds">Segons</string>
     <string name="minutes">Minuts</string>
     <string name="add_command">Afegir un commandament</string>
@@ -436,10 +396,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="custom_login_error_fallback">Error: %1$s</string>
     <string name="custom_login_error_empty_token">El token no pot estar buit</string>
     <string name="custom_login_error_invalid_token">El token no és vàlid</string>
-    <string name="badge_tooltip_moderator">Moderador</string>
-    <string name="badge_tooltip_lead_moderator">Moderador en cap</string>
-    <string name="badge_tooltip_predictions">Predit \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">Nivell %1$s</string>
     <string name="preference_timestamp_title">Mostrar l\'hora</string>
     <string name="preference_mention_format_title">Format de mencions</string>
     <string name="preference_roomstate_title">Mostrar informació de modes de xat</string>
@@ -456,7 +412,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_notification_summary">Crea notificacions quan siguis mencionat mentre l\'app és en segon pla</string>
     <string name="preference_notification_header">Notificacions</string>
     <string name="preference_chat_header">Xat</string>
-    <string name="preference_general_header">General</string>
     <string name="preference_suggestions_header">Suggeriments</string>
     <string name="preference_messages_header">Missatges</string>
     <string name="preference_message_tap_action_title">Acció en tocar un missatge</string>
@@ -470,8 +425,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_suggestion_mode_prefix_only">Suggereix només després d\'un caràcter activador</string>
     <string name="preference_appearance_header">Aparença</string>
     <string name="preference_about_summary">DankChat %1$s creat per @flex3rs i col·laboradors</string>
-    <string name="preference_show_input_title">Mostrar entrada</string>
-    <string name="preference_show_input_summary">Mostra el camp d\'entrada per enviar missatges</string>
     <string name="preference_follow_system_title">Seguir sistema per defecte</string>
     <string name="preference_true_dark_theme_title">Mode fosc AMOLED</string>
     <string name="preference_true_dark_theme_summary">Fons negre pur per a pantalles OLED</string>
@@ -569,7 +522,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">Línies a quadres</string>
     <string name="preference_checkered_lines_summary">Separar cada línia amb diferent brillantor de fons</string>
-    <string name="preference_supibot_suggestions_title">Suggeriments de commandaments de Supibot</string>
     <string name="preference_scrollback_length_title">Longitud de scrollback de missatges</string>
     <string name="preference_show_username_title">Mostrar noms d\'usuari</string>
     <string name="preference_visible_badges_title">Insígnies visibles</string>
@@ -584,8 +536,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="dankchat_badge_save_failed">No s\'ha pogut desar la teva tria d\'insígnia</string>
     <string name="dankchat_account_manage_title">Gestiona el compte a dank.chat</string>
     <string name="dankchat_account_manage_summary">Baixa les teves dades o elimina el teu compte</string>
-    <string name="preference_prefer_emote_suggestions_title">Preferir suggeriments d\'emotes</string>
-    <string name="preference_prefer_emote_suggestions_summary">Prioritzar suggeriments d\'emotes per sobre de suggeriments d\'usuari</string>
     <string name="preference_user_long_click_title">Comportament del clic llarg sobre usuaris</string>
     <string name="preference_user_long_click_summary_on">Clic normal obre una finestra emergent, clic llarg per a mencions</string>
     <string name="preference_user_long_click_summary_off">Clic normal per a mencions, clic llarg obre una finestra emergent</string>
@@ -599,8 +549,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_tts_force_english_summary">Forçar llenguatge de la veu TTS a anglès en comptes del per defecte en el sistema</string>
     <string name="preference_visible_emotes_title">Emotes de tercers visibles</string>
     <string name="preference_about_tos">Twitch termes de servei i política d\'usuari</string>
-    <string name="preference_show_chip_actions_title">Mostrar accions chip</string>
-    <string name="preference_show_chip_actions_summary">Mostrar chips per alternar pantalla completa, streams i ajustar modes de xat</string>
     <string name="preference_show_character_counter_title">Mostra el comptador de caràcters</string>
     <string name="preference_show_character_counter_summary">Mostra el recompte de punts de codi al camp d\'entrada</string>
     <string name="preference_show_send_wait_timer_title">Mostra el compte enrere del mode lent i de la suspensió</string>
@@ -645,8 +593,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_unlisted_emotes_summary">Desactiva la filtració d\'emotes no aprovats o no llistats</string>
     <string name="preference_developer_category_general">General</string>
     <string name="preference_developer_category_auth">Autenticació</string>
-    <string name="preference_eventsub_title">Activa Twitch EventSub</string>
-    <string name="preference_eventsub_summary">Utilitza EventSub per a diversos esdeveniments en temps real en lloc del PubSub obsolet</string>
     <string name="preference_eventsub_debug_title">Activa la sortida de depuració d\'EventSub</string>
     <string name="preference_eventsub_debug_summary">Mostra la sortida de depuració relacionada amb EventSub com a missatges del sistema</string>
     <string name="preference_revoke_token_title">Revoca el token i reinicia</string>
@@ -668,12 +614,9 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_stream_extensions_summary">Mostra les superposicions d\'extensions al reproductor de l\'stream</string>
     <string name="preference_keep_stream_while_typing_title">Mantenir l\'stream visible mentre escrius</string>
     <string name="preference_keep_stream_while_typing_summary">Mostra l\'stream en vertical encara que el teclat o el menú d\'emotes deixin poc espai per al xat</string>
-    <string name="preference_show_changelogs">Mostra els canvis després d\'actualitzar</string>
-    <string name="preference_whats_new_header">Novetats</string>
     <string name="preference_custom_login_title">Inici de sessió personalitzat</string>
     <string name="preference_bypass_command_handling_title">Omet la gestió de comandaments de Twitch</string>
     <string name="preference_bypass_command_handling_summary">Desactiva la intercepció de comandaments de Twitch i els envia al xat</string>
-    <string name="preference_chat_send_protocol_category">Protocol d\'enviament del xat</string>
     <string name="preference_helix_sending_title">Utilitza Helix API per enviar</string>
     <string name="preference_helix_sending_summary">Envia missatges de xat mitjançant Twitch Helix API en lloc d\'IRC</string>
     <string name="preference_7tv_live_updates_title">Actualitzacions en viu d\'emotes 7TV</string>
@@ -699,7 +642,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_battery_pause_7tv_summary">Desconnecta les actualitzacions en viu d\'emotes 7TV en segon pla</string>
     <string name="battery_saver_channel_paused">Xat en pausa per estalviar bateria</string>
     <string name="reset_media_uploader_dialog_positive">Reinicia</string>
-    <string name="clear_recent_uploads_dialog_title">Esborrar pujades recents</string>
     <string name="clear_recent_uploads_dialog_message">Vols esborrar l\'historial de pujada? Els arxius pujats no seran eliminats.</string>
     <string name="clear">Esborrar</string>
     <string name="pattern">Patró</string>
@@ -752,7 +694,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="user_display_custom_alias_enable">Àlies personalitzat</string>
     <string name="pick_custom_user_color_title">Escollir color d\'usuari personalitzat</string>
     <string name="custom_user_display_summary">Afegeix un nom i color personalitzat per a usuaris</string>
-    <string name="reply_to">Responent a</string>
     <string name="message_copy">Copia el missatge</string>
     <string name="message_copy_full">Copia el missatge complet</string>
     <string name="message_reply">Respon al missatge</string>
@@ -791,7 +732,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="crash_report_send">Informe per xat</string>
     <string name="crash_report_send_description">S\'uneix a #flex3rs i prepara un resum de l\'error per enviar</string>
     <string name="crash_report_email">Informe per correu</string>
-    <string name="crash_report_email_description">Envia un informe detallat de l\'error per correu electrònic</string>
     <string name="crash_email_confirm_title">Enviar informe d\'error per correu electrònic</string>
     <string name="crash_email_confirm_message">Les dades següents s\'inclouran a l\'informe:</string>
     <string name="crash_email_confirm_stacktrace">Traça de la pila</string>
@@ -800,7 +740,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="preference_crash_viewer_summary">Veure els informes d\'error recents</string>
     <string name="preference_crash_viewer_empty">No s\'han trobat informes d\'error</string>
     <string name="crash_viewer_title">Informe d\'error</string>
-    <string name="crash_viewer_share">Comparteix l\'informe d\'error</string>
     <string name="crash_viewer_delete">Elimina</string>
     <string name="crash_viewer_clear_all">Esborra-ho tot</string>
     <string name="crash_viewer_delete_confirm">Eliminar aquest informe d\'error?</string>
@@ -819,8 +758,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="whisper_new_dialog_title">Envia missatge privat a</string>
     <string name="whisper_new_dialog_hint">Nom d\'usuari</string>
     <string name="whisper_new_dialog_start">Enviar</string>
-    <string name="reply_thread_not_found">No s\'ha trobat el fil de respostes</string>
-    <string name="message_not_found">No s\'ha trobat el missatge</string>
     <string name="emote_sheet_use">Utilitza l\'emote</string>
     <string name="emote_sheet_copy">Copia</string>
     <string name="emote_sheet_open_link">Obre l\'enllaç de l\'emote</string>
@@ -837,12 +774,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="emote_sheet_alias_of">Àlies de %1$s</string>
     <string name="emote_sheet_created_by">Creat per %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Amplada zero)</string>
-    <string name="emote_copied">Emote copiat</string>
-    <string name="changelog_sheet_title">DankChat s\'ha actualitzat!</string>
-    <string name="changelog_sheet_subtitle">Novetats de la v%1$s:</string>
-    <string name="confirm_login_cancel_title">Confirmar cancel·lació de l\'inici de sessió</string>
-    <string name="confirm_login_cancel_message">Estàs segur que vols cancel·lar el procés d\'inici de sessió?</string>
-    <string name="confirm_login_cancel_positive_button">Cancel·la l\'inici de sessió</string>
     <string name="login_menu_zoom_out">Redueix</string>
     <string name="login_menu_zoom_in">Amplia</string>
     <string name="back">Enrere</string>
@@ -864,7 +795,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="stream_info_uptime">Temps en directe</string>
     <string name="preference_streaminfo_category_title">Mostra la categoria de l\'emissió</string>
     <string name="preference_streaminfo_category_summary">Mostra també la categoria de l\'emissió</string>
-    <string name="toggle_input">Commuta l\'entrada</string>
     <string name="badge_broadcaster">Emissor</string>
     <string name="badge_admin">Admin</string>
     <string name="badge_staff">Staff</string>
@@ -879,8 +809,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="choose_highlight_color">Escull un color</string>
     <string name="color_picker_brightness">Lluminositat</string>
     <string name="color_picker_opacity">Opacitat</string>
-    <string name="toggle_app_bar">Mostra/amaga la barra d\'aplicació</string>
-    <string name="error_with_message">Error: %s</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
     <string name="onboarding_welcome_body">Configurem-ho tot.</string>
@@ -1016,7 +944,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="cmd_error_whisper_self">No us podeu enviar un xiuxiueig a vós mateix.</string>
     <string name="cmd_error_no_verified_phone">A causa de les restriccions de Twitch, ara es requereix un número de telèfon verificat per enviar xiuxiueigs. Podeu afegir un número de telèfon a la configuració de Twitch. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">El destinatari no accepta xiuxiueigs de desconeguts o directament de vós.</string>
-    <string name="cmd_error_rate_limited">Twitch us està limitant la velocitat. Torneu-ho a provar d\'aquí a uns segons.</string>
     <string name="cmd_error_whisper_rate_limited">Podeu enviar xiuxiueigs a un màxim de 40 destinataris únics per dia. Dins del límit diari, podeu enviar un màxim de 3 xiuxiueigs per segon i un màxim de 100 xiuxiueigs per minut.</string>
     <string name="cmd_error_broadcaster_required">A causa de les restriccions de Twitch, aquesta comanda només la pot utilitzar l\'emissor. Utilitzeu el lloc web de Twitch en el seu lloc.</string>
     <string name="cmd_error_already_modded">%1$s ja és moderador d\'aquest canal.</string>
@@ -1036,8 +963,6 @@ Mira aquesta guia per a més ajuda: https://wiki.chatterino.com/Image%20Uploader
     <string name="cmd_error_shoutout_self">L\'emissor no es pot fer un shoutout a si mateix.</string>
     <string name="cmd_error_shoutout_not_streaming">L\'emissor no està en directe o no té un o més espectadors.</string>
     <string name="cmd_error_out_of_range">La durada està fora del rang vàlid: %1$s.</string>
-    <string name="cmd_error_message_already_processed">El missatge ja s\'ha processat.</string>
-    <string name="cmd_error_message_not_found">No s\'ha trobat el missatge objectiu.</string>
     <string name="cmd_error_message_too_large">El vostre missatge era massa llarg.</string>
     <string name="cmd_error_chat_rate_limited">Se us està limitant la velocitat. Torneu-ho a provar d\'aquí a un moment.</string>
     <string name="cmd_error_target_default">L\'usuari objectiu</string>

@@ -142,7 +142,6 @@ internal fun BoxScope.NormalStackedLayout(
                         Modifier
                             .align(Alignment.TopCenter)
                             .fillMaxWidth()
-                            .graphicsLayer { alpha = streamState.alpha.value }
                             .onSizeChanged { size ->
                                 streamState.heightDp = with(density) { size.height.toDp() }
                             }
@@ -166,10 +165,7 @@ internal fun BoxScope.NormalStackedLayout(
     if (showStream && !isFullscreen && !isInPipMode) {
         StatusBarScrim(
             colorAlpha = 1f,
-            modifier =
-                Modifier
-                    .align(Alignment.TopCenter)
-                    .graphicsLayer { alpha = streamState.alpha.value },
+            modifier = Modifier.align(Alignment.TopCenter),
         )
     }
 

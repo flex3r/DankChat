@@ -22,7 +22,6 @@ import com.flxrs.dankchat.preferences.DankChatPreferenceStore
 import com.flxrs.dankchat.preferences.chat.ChatSettings
 import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import com.flxrs.dankchat.utils.DateTimeUtils
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -57,7 +56,6 @@ sealed interface PinnedMessageUiState {
     ) : PinnedMessageUiState
 }
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @KoinViewModel
 class PinnedMessageViewModel(
     @InjectedParam private val channel: UserName,

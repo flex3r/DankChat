@@ -7,14 +7,11 @@
     <string name="reload_emotes">Оновити смайли</string>
     <string name="reconnect">Перез\'єднатися</string>
     <string name="clear_chat">Очистити чат</string>
-    <string name="add_dialog_title">Додати канал</string>
     <string name="edit_dialog_title">Перейменувати канал</string>
     <string name="dialog_ok">ОК</string>
     <string name="save">Зберегти</string>
     <string name="dialog_cancel">Відмінити</string>
     <string name="dialog_dismiss">Закрити</string>
-    <string name="error_dialog_copy">Копіювати</string>
-    <string name="error_dialog_title">Помилка: %1$s</string>
     <string name="add_channel">Додати канал</string>
     <string name="add_channels">Додати канали</string>
     <string name="manage_channels">Керування каналами</string>
@@ -23,15 +20,12 @@
     <string name="channel">Канал</string>
     <string name="open_channel">Відкрити канал</string>
     <string name="remove_channel">Видалити канал</string>
-    <string name="channel_blocked_message">Канал заблоковано</string>
     <string name="no_channels_added">Немає доданих каналів</string>
     <string name="no_channels_added_body">Додайте канал, щоб почати спілкування</string>
     <string name="enable_channel_notifications">Увімкнути фонові сповіщення для %1$s</string>
     <string name="disable_channel_notifications">Вимкнути фонові сповіщення для %1$s</string>
     <string name="channel_background_notifications">Фонові сповіщення</string>
-    <string name="confirm_logout_title">Підтвердити вихід</string>
     <string name="confirm_logout_message">Ви дійсно хочете вийти?</string>
-    <string name="confirm_logout_question">Вийти?</string>
     <string name="confirm_logout_positive_button">Вийти</string>
     <string name="upload_media">Завантажити медіа</string>
     <string name="take_picture">Зробити фото</string>
@@ -45,13 +39,11 @@
     <string name="snackbar_message_copied">Повідомлення скопійовано</string>
     <string name="snackbar_message_id_copied">Ідентифікатор повідомлення скопійовано</string>
     <string name="snackbar_link_copied">Посилання скопійовано</string>
-    <string name="snackbar_error_copied">Інформацію про помилку скопійовано</string>
     <string name="notification_stop">Стоп</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat працює у фоновому режимі</string>
     <string name="emote_menu_hint">Відкрити меню смайлів</string>
     <string name="no_recent_emotes">Немає нещодавніх емоутів</string>
-    <string name="login_title">Увійти в Twitch.tv</string>
     <string name="hint_connected">Розпочати чат</string>
     <string name="hint_disconnected">Від\'єднано</string>
     <string name="hint_not_logged_int">Ви не ввійшли</string>
@@ -67,7 +59,6 @@
     <string name="share_upload_copied">Скопійовано до буфера обміну</string>
     <string name="share_upload_copy">Копіювати URL</string>
     <string name="snackbar_retry">Повторити</string>
-    <string name="snackbar_data_reloaded">Смайли оновлені</string>
     <string name="snackbar_data_load_failed_cause">Помилка завантаження даних: %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">Не вдалося завантажити дані через кількох помилок:\n%1$s</string>
     <string name="data_loading_step_dankchat_badges">Значки DankChat</string>
@@ -138,7 +129,6 @@
     <string name="system_message_history_unavailable">Сервіс нещодавніх повідомлень недоступний</string>
     <string name="system_message_history_recovering">Сервіс нещодавніх повідомлень відновлюється, в історії повідомлень можуть бути пропуски</string>
     <string name="system_message_history_ignored">Нещодавні повідомлення недоступні, бо цей канал виключено зі сервісу.</string>
-    <string name="system_message_no_history">Ви не бачите історію повідомлень, оскільки Ви відхилили інтеграцію нещодавніх повідомлень.</string>
     <string name="system_message_ffz_emotes_failed">Не вдалося завантажити емоції FFZ (помилка %1$s)</string>
     <string name="system_message_bttv_emotes_failed">Не вдалося завантажити емоції BTTV (помилка %1$s)</string>
     <string name="system_message_7tv_emotes_failed">Не вдалося завантажити емоції 7TV (помилка %1$s)</string>
@@ -266,20 +256,10 @@
         <item quantity="many">\u0020(%1$d разів)</item>
         <item quantity="other">\u0020(%1$d разів)</item>
     </plurals>
-    <string name="timed_out_message">&lt; Повідомлення видалено &gt;</string>
     <string name="multi_entry_header_regex">Регулярний вираз (regex)</string>
     <string name="multi_entry_invalid_regex">Некоректний регулярний вираз</string>
     <string name="multi_entry_add_entry">Додати запис</string>
     <string name="login_expired">Сеанс входу закінчився! Спробуйте ввійти ще раз.</string>
-    <string name="message_history_disclaimer_title">Примітка щодо історії повідомлень</string>
-    <string name="message_history_disclaimer_message">DankChat завантажує історію повідомлень зі стороннього ресурсу при запуску додатка.
-Щоб отримувати повідомлення, DankChat надсилає імена відкритих каналів цьому ресурсу.
-Ресурс тимчасово зберігає повідомлення каналів, які Ви (та інші користувачі) відсилаєте ресурсу.
-
-- Аби не використовувати цю функцію, натистніть Відмінити, або виключіть історію повідомлень пізніше.
-- Докладніше про історію повідомлень, ресурс та як виключити Вашу історію повідомлень за цим посиланням (англійською): https://recent-messages.robotty.de/</string>
-    <string name="dialog_optin">Прийняти</string>
-    <string name="dialog_optout">Відхилити</string>
     <string name="more">Більше</string>
     <string name="mentions_title">Згадки / Особисті повідомлення</string>
     <string name="replies_title">Тема для відповіді</string>
@@ -287,15 +267,9 @@
     <string name="notification_whisper_mention">%1$s надіслав особисте повідомлення</string>
     <string name="notification_whisper_conversation_title">Особисте повідомлення від @%1$s</string>
     <string name="mentions">Згадки</string>
-    <string name="confirm_channel_removal_title">Підтвердити видалення каналу</string>
-    <string name="confirm_channel_removal_message">Ви дійсно хочете видалити канал?</string>
     <string name="confirm_channel_removal_message_named">Ви впевнені, що хочете видалити канал «%1$s»?</string>
-    <string name="confirm_channel_removal_question">Видалити цей канал?</string>
-    <string name="confirm_channel_removal_question_named">Видалити канал \"%1$s\"?</string>
     <string name="confirm_channel_removal_positive_button">Видалити</string>
-    <string name="confirm_channel_block_title">Підтвердити блокування каналу</string>
     <string name="confirm_channel_block_message_named">Ви впевнені, що бажаєте заблокувати канал «%1$s»?</string>
-    <string name="confirm_channel_block_question_named">Заблокувати канал \"%1$s\"?</string>
     <string name="user_popup_block">Заблокувати</string>
     <string name="user_popup_unblock">Розблокувати</string>
     <string name="user_popup_mention">Згадати користувача</string>
@@ -304,9 +278,6 @@
     <string name="user_popup_created">Канал створений: %1$s</string>
     <string name="user_popup_following_since">Відстежується з %1$s</string>
     <string name="user_popup_not_following">Не відстежується</string>
-    <string name="user_popup_avatar_description">Аватар профіля</string>
-    <string name="user_popup_error">Не вдалося завантажити інформацію користувача: %1$s</string>
-    <string name="confirm_user_block_title">Підтвердити блокування</string>
     <string name="confirm_user_block_message">Ви дійсно хочете заблокувати цього користувача?</string>
     <string name="confirm_user_block_positive_button">Заблокувати</string>
     <string name="restart_required">Необхідно перезапустити програму для застосування змін</string>
@@ -407,26 +378,14 @@
     <string name="user_popup_delete">Видалити повідомлення</string>
     <string name="user_popup_ban">Забанити</string>
     <string name="user_popup_unban">Розбанити</string>
-    <string name="change_roomstate">Режими чату</string>
-    <string name="confirm_user_ban_title">Підтвердити бан</string>
     <string name="confirm_user_ban_message">Ви впевнені, що хочете забанити цього користувача?</string>
-    <string name="confirm_user_ban_question">Забанити цього користувача?</string>
     <string name="confirm_user_ban_positive_button">Забанити</string>
     <string name="confirm_user_timeout_title">Підтвердження тимчасового бану</string>
     <string name="confirm_user_timeout_positive_button">Тимчасовий бан</string>
-    <string name="confirm_user_delete_title">Підтвердження видалення повідомлення</string>
     <string name="confirm_user_delete_message">Ви дійсно хочете видалити це повідомлення?</string>
-    <string name="confirm_user_delete_question">Видалити це повідомлення?</string>
     <string name="confirm_user_delete_positive_button">Видалити</string>
     <string name="confirm_pin_title">Тривалість закріплення</string>
     <string name="confirm_pin_positive_button">Закріпити</string>
-    <string name="confirm_clear_chat_question">Очистити чат?</string>
-    <string name="confirm_user_roomstate_title">Оновлення режимів чату</string>
-    <string name="roomstate_emote">Тільки смайлики</string>
-    <string name="roomstate_subs">Тільки підписники</string>
-    <string name="roomstate_slow">Повільний режим</string>
-    <string name="roomstate_r9k">Режим R9K</string>
-    <string name="roomstate_follow">Тільки фоловери</string>
     <string name="seconds">Секунди</string>
     <string name="minutes">Хвилини</string>
     <string name="add_command">Додати команду</string>
@@ -458,10 +417,6 @@
     <string name="custom_login_error_fallback">Помилка: %1$s</string>
     <string name="custom_login_error_empty_token">Токен не може бути порожнім</string>
     <string name="custom_login_error_invalid_token">Токен недійсний</string>
-    <string name="badge_tooltip_moderator">Модератор</string>
-    <string name="badge_tooltip_lead_moderator">Провідний модератор</string>
-    <string name="badge_tooltip_predictions">Передбачено \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">%1$s рівень</string>
     <string name="preference_timestamp_title">Показувати часові мітки</string>
     <string name="preference_mention_format_title">Формат згадок</string>
     <string name="preference_roomstate_title">Показувати статус чату</string>
@@ -478,7 +433,6 @@
     <string name="preference_notification_summary">Створює сповіщення при згадках, працюючи у фоновому режимі</string>
     <string name="preference_notification_header">Сповіщення</string>
     <string name="preference_chat_header">Чат</string>
-    <string name="preference_general_header">Загальні</string>
     <string name="preference_suggestions_header">Підказки</string>
     <string name="preference_messages_header">Повідомлення</string>
     <string name="preference_message_tap_action_title">Дія при натисканні на повідомлення</string>
@@ -493,8 +447,6 @@
     <string name="preference_about_header">Про додаток</string>
     <string name="preference_appearance_header">Зовнішній вигляд</string>
     <string name="preference_about_summary">DankChat %1$s зроблений @flex3rs та іншими учасниками</string>
-    <string name="preference_show_input_title">Показувати поле введення</string>
-    <string name="preference_show_input_summary">Показувати поле для введення тексту повідомлень</string>
     <string name="preference_follow_system_title">За замовчуванням системи</string>
     <string name="preference_true_dark_theme_title">AMOLED темний режим</string>
     <string name="preference_true_dark_theme_summary">Чисто чорний фон для OLED-екранів</string>
@@ -593,7 +545,6 @@
     <string name="preference_tts_header">Синтезатор мовлення</string>
     <string name="preference_checkered_lines_title">Строкаті лінії</string>
     <string name="preference_checkered_lines_summary">Відокремлювати кожну строку з різною яскравістю фону</string>
-    <string name="preference_supibot_suggestions_title">Підказки команд бота Supibot</string>
     <string name="preference_scrollback_length_title">Довжина прокручування повідомлень</string>
     <string name="preference_show_username_title">Показати ім\'я</string>
     <string name="preference_visible_badges_title">Видимі значки</string>
@@ -608,8 +559,6 @@
     <string name="dankchat_badge_save_failed">Не вдалося зберегти вибір значка</string>
     <string name="dankchat_account_manage_title">Керувати обліковим записом на dank.chat</string>
     <string name="dankchat_account_manage_summary">Завантажте свої дані або видаліть обліковий запис</string>
-    <string name="preference_prefer_emote_suggestions_title">Надати перевагу підказкам смайлів</string>
-    <string name="preference_prefer_emote_suggestions_summary">Надати перевагу підказкам смайлів над підказками імен користувачів</string>
     <string name="preference_user_long_click_title">Поведінка при довгому натиску на ім\'я користувача</string>
     <string name="preference_user_long_click_summary_on">Один натиск відкриває попап, довгий натиск відкриває згадування</string>
     <string name="preference_user_long_click_summary_off">Один натиск відкриває згадування, довгий натиск відкриває попап</string>
@@ -623,8 +572,6 @@
     <string name="preference_tts_force_english_summary">Використання англійської мови для синтезу мовлення замість мови системи</string>
     <string name="preference_visible_emotes_title">Видимі сторонні смайли</string>
     <string name="preference_about_tos">Умови обслуговування Twitch</string>
-    <string name="preference_show_chip_actions_title">Показувати плаваючі кнопки</string>
-    <string name="preference_show_chip_actions_summary">Показує кнопки для перемикання повноекранного режиму та плеєру і змінення режимів чату</string>
     <string name="preference_show_character_counter_title">Показувати лічильник символів</string>
     <string name="preference_show_character_counter_summary">Відображає кількість кодових точок у полі введення</string>
     <string name="preference_show_send_wait_timer_title">Показувати відлік повільного режиму та тимчасового бану</string>
@@ -674,8 +621,6 @@
     <string name="preference_rm_host_title">Користувацький сервіс нещодавніх повідомлень</string>
     <string name="preference_developer_category_general">Загальне</string>
     <string name="preference_developer_category_auth">Авторизація</string>
-    <string name="preference_eventsub_title">Увімкнути Twitch EventSub</string>
-    <string name="preference_eventsub_summary">Використовує EventSub для різних подій у реальному часі замість застарілого PubSub</string>
     <string name="preference_eventsub_debug_title">Увімкнути налагоджувальний вивід EventSub</string>
     <string name="preference_eventsub_debug_summary">Виводить налагоджувальну інформацію щодо EventSub як системні повідомлення</string>
     <string name="preference_revoke_token_title">Відкликати токен і перезапустити</string>
@@ -698,12 +643,9 @@
     <string name="preference_stream_extensions_summary">Показує накладання розширень у програвачі трансляції</string>
     <string name="preference_keep_stream_while_typing_title">Залишати трансляцію видимою під час набору</string>
     <string name="preference_keep_stream_while_typing_summary">Показує трансляцію в портретній орієнтації, навіть якщо клавіатура чи меню смайлів залишають мало місця для чату</string>
-    <string name="preference_show_changelogs">Показувати журнали змін після оновлення</string>
-    <string name="preference_whats_new_header">Що нового</string>
     <string name="preference_custom_login_title">Користувацький логін</string>
     <string name="preference_bypass_command_handling_title">Обхід обробки команд Twitch</string>
     <string name="preference_bypass_command_handling_summary">Вимикає перехоплення команд Twitch і надсилає їх до чату</string>
-    <string name="preference_chat_send_protocol_category">Протокол надсилання чату</string>
     <string name="preference_helix_sending_title">Використовувати Helix API для надсилання</string>
     <string name="preference_helix_sending_summary">Надсилати повідомлення чату через Twitch Helix API замість IRC</string>
     <string name="preference_7tv_live_updates_title">Оновлення емоцій в прямому ефірі 7TV</string>
@@ -728,10 +670,8 @@
     <string name="preference_battery_pause_7tv_title">Призупиняти оновлення емоцій в прямому ефірі</string>
     <string name="preference_battery_pause_7tv_summary">Вимикає оновлення емоцій 7TV в прямому ефірі у фоновому режимі</string>
     <string name="battery_saver_channel_paused">Чат призупинено для економії заряду акумулятора</string>
-    <string name="reset_media_uploader_dialog_title">Скинути налаштування медіа-завантажувача</string>
     <string name="reset_media_uploader_dialog_message">Ви впевнені, що бажаєте скинути налаштування медіа-завантажувача до стандартних?</string>
     <string name="reset_media_uploader_dialog_positive">Скинути</string>
-    <string name="clear_recent_uploads_dialog_title">Очистити останні завантаження</string>
     <string name="clear_recent_uploads_dialog_message">Ви впевнені, що бажаєте очистити історію завантажень? Ваші завантажені файли не будуть видалені.</string>
     <string name="clear">Очистити</string>
     <string name="pattern">Шаблон</string>
@@ -786,7 +726,6 @@
     <string name="user_display_custom_alias_enable">Користувацький псевдонім</string>
     <string name="pick_custom_user_color_title">Виберіть власний колір користувача</string>
     <string name="custom_user_display_summary">Додати власне ім’я та колір для користувачів</string>
-    <string name="reply_to">У відповідь на</string>
     <string name="message_copy">Скопіювати повідомлення</string>
     <string name="message_copy_full">Скопіювати повне повідомлення</string>
     <string name="message_reply">Відповісти на повідомлення</string>
@@ -827,7 +766,6 @@
     <string name="crash_report_send">Звіт у чат</string>
     <string name="crash_report_send_description">Приєднується до #flex3rs і готує зведення збою для відправки</string>
     <string name="crash_report_email">Звіт електронною поштою</string>
-    <string name="crash_report_email_description">Надіслати детальний звіт про збій електронною поштою</string>
     <string name="crash_email_confirm_title">Надіслати звіт про збій електронною поштою</string>
     <string name="crash_email_confirm_message">Наступні дані будуть включені у звіт:</string>
     <string name="crash_email_confirm_stacktrace">Стек викликів</string>
@@ -836,7 +774,6 @@
     <string name="preference_crash_viewer_summary">Переглянути останні звіти про збої</string>
     <string name="preference_crash_viewer_empty">Звітів про збої не знайдено</string>
     <string name="crash_viewer_title">Звіт про збій</string>
-    <string name="crash_viewer_share">Поділитися звітом про збій</string>
     <string name="crash_viewer_delete">Видалити</string>
     <string name="crash_viewer_clear_all">Очистити все</string>
     <string name="crash_viewer_delete_confirm">Видалити цей звіт про збій?</string>
@@ -855,8 +792,6 @@
     <string name="whisper_new_dialog_title">Надіслати шепіт до</string>
     <string name="whisper_new_dialog_hint">Ім\'я користувача</string>
     <string name="whisper_new_dialog_start">Надіслати</string>
-    <string name="reply_thread_not_found">Тема відповіді не знайдена</string>
-    <string name="message_not_found">Повідомлення не знайдено</string>
     <string name="emote_sheet_use">Використати смайлик</string>
     <string name="emote_sheet_copy">Скопіювати</string>
     <string name="emote_sheet_open_link">Відкрити посилання на смайл</string>
@@ -873,12 +808,6 @@
     <string name="emote_sheet_alias_of">Псевдонім %1$s</string>
     <string name="emote_sheet_created_by">Створено %1$s</string>
     <string name="emote_sheet_zero_width_emote">(Нульова ширина)</string>
-    <string name="emote_copied">Смайлик скопійовано</string>
-    <string name="changelog_sheet_title">DankChat оновився!</string>
-    <string name="changelog_sheet_subtitle">Що нового в v%1$s:</string>
-    <string name="confirm_login_cancel_title">Підтвердити скасування входу</string>
-    <string name="confirm_login_cancel_message">Ви впевнені, що хочете скасувати процес входу?</string>
-    <string name="confirm_login_cancel_positive_button">Скасувати вхід</string>
     <string name="login_menu_zoom_out">Зменшити</string>
     <string name="login_menu_zoom_in">Збільшити</string>
     <string name="back">Назад</string>
@@ -888,12 +817,6 @@
         <item quantity="few">Наживо з %1$d глядачами протягом %2$s</item>
         <item quantity="many">Наживо з %1$d глядачами протягом %2$s</item>
         <item quantity="other">Наживо з %1$d глядачами протягом %2$s</item>
-    </plurals>
-    <plurals name="months">
-        <item quantity="one">%d місяць</item>
-        <item quantity="few">%d місяці</item>
-        <item quantity="many">%d місяців</item>
-        <item quantity="other">%d місяців</item>
     </plurals>
     <string name="open_source_licenses">Ліцензії відкритого коду</string>
     <plurals name="viewers_and_uptime_with_cateogry" comment="Live with 1 viewer in Just Chatting for 1h 1m&#13;&#10;Live with 10 viewers in Just Chatting for 1h 1m">
@@ -926,8 +849,6 @@
     <string name="choose_highlight_color">Обрати колір</string>
     <string name="color_picker_brightness">Яскравість</string>
     <string name="color_picker_opacity">Непрозорість</string>
-    <string name="toggle_app_bar">Перемкнути панель додатку</string>
-    <string name="error_with_message">Помилка: %s</string>
     <string name="something_went_wrong">Щось пішло не так</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">DankChat</string>
@@ -1066,7 +987,6 @@
     <string name="cmd_error_whisper_self">Ви не можете надсилати особисті повідомлення самому собі.</string>
     <string name="cmd_error_no_verified_phone">Через обмеження Twitch тепер для надсилання особистих повідомлень потрібен підтверджений номер телефону. Ви можете додати номер телефону в налаштуваннях Twitch. https://www.twitch.tv/settings/security</string>
     <string name="cmd_error_recipient_blocked">Одержувач не приймає особисті повідомлення від незнайомців або від вас безпосередньо.</string>
-    <string name="cmd_error_rate_limited">Twitch обмежив частоту ваших запитів. Спробуйте через кілька секунд.</string>
     <string name="cmd_error_whisper_rate_limited">Ви можете надсилати особисті повідомлення максимум 40 унікальним одержувачам на день. В межах денного ліміту ви можете надсилати максимум 3 особистих повідомлення на секунду та максимум 100 особистих повідомлень на хвилину.</string>
     <string name="cmd_error_broadcaster_required">Через обмеження Twitch ця команда доступна лише стрімеру. Будь ласка, скористайтеся веб-сайтом Twitch.</string>
     <string name="cmd_error_already_modded">%1$s вже є модератором цього каналу.</string>
@@ -1086,8 +1006,6 @@
     <string name="cmd_error_shoutout_self">Стрімер не може дати Shoutout самому собі.</string>
     <string name="cmd_error_shoutout_not_streaming">Стрімер не веде трансляцію або не має одного чи більше глядачів.</string>
     <string name="cmd_error_out_of_range">Тривалість поза допустимим діапазоном: %1$s.</string>
-    <string name="cmd_error_message_already_processed">Повідомлення вже було оброблено.</string>
-    <string name="cmd_error_message_not_found">Цільове повідомлення не знайдено.</string>
     <string name="cmd_error_message_too_large">Ваше повідомлення було занадто довгим.</string>
     <string name="cmd_error_chat_rate_limited">Частоту ваших запитів обмежено. Спробуйте через мить.</string>
     <string name="cmd_error_target_default">Цільовий користувач</string>

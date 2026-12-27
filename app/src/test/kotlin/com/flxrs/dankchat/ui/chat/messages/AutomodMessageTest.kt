@@ -29,7 +29,6 @@ class AutomodMessageTest {
     fun `only the ban text opens the ban dialog`() {
         val message = ChatMessageUiState.AutomodMessageUi(
             id = "1",
-            tag = 0,
             timestamp = "",
             lightBackgroundColor = Color.White,
             darkBackgroundColor = Color.Black,

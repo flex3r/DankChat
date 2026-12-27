@@ -15,7 +15,6 @@ data class PointRedemptionMessage(
     val title: String,
     val rewardImageUrl: String,
     val cost: Int,
-    val requiresUserInput: Boolean,
     val userDisplay: UserDisplay? = null,
 ) : Message {
     companion object {
@@ -34,7 +33,6 @@ data class PointRedemptionMessage(
                         ?.imageLarge
                         .orEmpty(),
             cost = data.reward.effectiveCost,
-            requiresUserInput = data.reward.requiresUserInput,
         )
     }
 

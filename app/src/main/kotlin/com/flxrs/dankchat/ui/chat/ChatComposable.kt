@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TooltipState
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -47,7 +46,6 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatComposable(
     channel: UserName,
@@ -126,7 +124,6 @@ fun ChatComposable(
                 fullMessage = fullMessage,
                 canModerate = isLoggedIn,
                 replyAction = MessageReplyAction.Channel.takeIf { isLoggedIn },
-                canCopy = true,
             ),
         )
     }
@@ -137,7 +134,6 @@ fun ChatComposable(
                 channel = null,
                 fullMessage = fullMessage,
                 canModerate = false,
-                canCopy = true,
                 replyAction = MessageReplyAction.Whisper(replyTarget).takeIf { isLoggedIn },
             ),
         )
@@ -196,7 +192,6 @@ fun ChatComposable(
                         channel = ch?.let { UserName(it) },
                         fullMessage = fullMessage,
                         canModerate = isLoggedIn,
-                        canCopy = false,
                         startWithBan = true,
                     ),
                 )

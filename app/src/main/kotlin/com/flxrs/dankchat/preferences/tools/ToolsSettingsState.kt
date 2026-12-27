@@ -1,6 +1,6 @@
 package com.flxrs.dankchat.preferences.tools
 
-import kotlinx.collections.immutable.ImmutableSet
+import androidx.compose.runtime.Immutable
 
 sealed interface ToolsSettingsInteraction {
     data class TTSEnabled(
@@ -48,18 +48,8 @@ sealed interface ToolsSettingsInteraction {
     ) : ToolsSettingsInteraction
 }
 
+@Immutable
 data class ToolsSettingsState(
-    val imageUploader: ImageUploaderConfig,
+    val settings: ToolsSettings,
     val hasRecentUploads: Boolean,
-    val ttsEnabled: Boolean,
-    val ttsPlayMode: TTSPlayMode,
-    val ttsMessageFormat: TTSMessageFormat,
-    val ttsForceEnglish: Boolean,
-    val ttsIgnoreUrls: Boolean,
-    val ttsIgnoreEmotes: Boolean,
-    val ttsIgnoreCommands: Boolean,
-    val ttsIgnoreUserNameNumbers: Boolean,
-    val ttsVolume: Float,
-    val ttsAudioDucking: Boolean,
-    val ttsUserIgnoreList: ImmutableSet<String>,
 )

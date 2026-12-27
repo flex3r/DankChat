@@ -18,17 +18,13 @@ package com.flxrs.dankchat.utils.compose
 
 import androidx.annotation.FloatRange
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.luminance
 import com.flxrs.dankchat.ui.theme.LocalAdaptiveColors
 
 /**
  * Default alpha levels used by Material components.
- *
- * See [LocalContentAlpha].
  */
 object ContentAlpha {
     /**
@@ -93,22 +89,6 @@ object ContentAlpha {
         }
     }
 }
-
-/**
- * CompositionLocal containing the preferred content alpha for a given position in the hierarchy.
- * This alpha is used for text and iconography ([Text] and [Icon]) to emphasize / de-emphasize
- * different parts of a component. See the Material guide on
- * [Text Legibility](https://material.io/design/color/text-legibility.html) for more information on
- * alpha levels used by text and iconography.
- *
- * See [ContentAlpha] for the default levels used by most Material components.
- *
- * [MaterialTheme] sets this to [ContentAlpha.high] by default, as this is the default alpha for
- * body text.
- *
- * @sample androidx.compose.material.samples.ContentAlphaSample
- */
-val LocalContentAlpha = compositionLocalOf { 1f }
 
 /**
  * Alpha levels for high luminance content in light theme, or low luminance content in dark theme.

@@ -33,8 +33,6 @@ sealed interface HelixError {
 
     data object WhisperRateLimited : HelixError
 
-    data object RateLimited : HelixError
-
     data object BroadcasterTokenRequired : HelixError
 
     data object UserNotAuthorized : HelixError
@@ -82,10 +80,6 @@ sealed interface HelixError {
     data object ShoutoutSelf : HelixError
 
     data object ShoutoutTargetNotStreaming : HelixError
-
-    data object MessageAlreadyProcessed : HelixError
-
-    data object MessageNotFound : HelixError
 
     data object MessageTooLarge : HelixError
 

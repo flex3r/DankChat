@@ -1,12 +1,12 @@
 package com.flxrs.dankchat.ui.chat.history
 
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import com.flxrs.dankchat.R
 import com.flxrs.dankchat.data.toUserName
 import com.flxrs.dankchat.ui.chat.suggestion.Suggestion
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -15,7 +15,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
-@OptIn(ExperimentalCoroutinesApi::class)
 internal class MessageHistoryViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
     private val forsen = HistoryChannel.Channel("forsen".toUserName())
@@ -73,7 +72,7 @@ internal class MessageHistoryViewModelTest {
 
     private fun applySuggestion(input: String): String {
         val viewModel = createViewModel()
-        viewModel.insertText(input)
+        viewModel.searchFieldState.setTextAndPlaceCursorAtEnd(input)
         viewModel.applySuggestion(Suggestion.FilterSuggestion("from:forsen", R.string.search_filter_user))
         return viewModel.searchFieldState.text.toString()
     }

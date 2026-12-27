@@ -3,7 +3,6 @@ package com.flxrs.dankchat.preferences.tools
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.flxrs.dankchat.data.repo.RecentUploadsRepository
-import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
@@ -22,11 +21,11 @@ class ToolsSettingsViewModel(
             toolsSettingsDataStore.settings,
             recentUploadsRepository.getRecentUploads(),
         ) { toolsSettings, recentUploads ->
-            toolsSettings.toState(hasRecentUploads = recentUploads.isNotEmpty())
+            ToolsSettingsState(settings = toolsSettings, hasRecentUploads = recentUploads.isNotEmpty())
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5.seconds),
-            initialValue = toolsSettingsDataStore.current().toState(hasRecentUploads = false),
+            initialValue = ToolsSettingsState(settings = toolsSettingsDataStore.current(), hasRecentUploads = false),
         )
 
     fun onInteraction(interaction: ToolsSettingsInteraction) = viewModelScope.launch {
@@ -47,19 +46,3 @@ class ToolsSettingsViewModel(
         }
     }
 }
-
-private fun ToolsSettings.toState(hasRecentUploads: Boolean) = ToolsSettingsState(
-    imageUploader = uploaderConfig,
-    hasRecentUploads = hasRecentUploads,
-    ttsEnabled = ttsEnabled,
-    ttsPlayMode = ttsPlayMode,
-    ttsMessageFormat = ttsMessageFormat,
-    ttsForceEnglish = ttsForceEnglish,
-    ttsIgnoreUrls = ttsIgnoreUrls,
-    ttsIgnoreEmotes = ttsIgnoreEmotes,
-    ttsIgnoreCommands = ttsIgnoreCommands,
-    ttsIgnoreUserNameNumbers = ttsIgnoreUserNameNumbers,
-    ttsVolume = ttsVolume,
-    ttsAudioDucking = ttsAudioDucking,
-    ttsUserIgnoreList = ttsUserIgnoreList.toImmutableSet(),
-)

@@ -3,7 +3,6 @@ package com.flxrs.dankchat.data.repo.data
 import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.UserId
 import com.flxrs.dankchat.data.UserName
-import com.flxrs.dankchat.data.api.badges.BadgesApiClient
 import com.flxrs.dankchat.data.api.cache.CachedEmoteProvider
 import com.flxrs.dankchat.data.api.cache.CachedResult
 import com.flxrs.dankchat.data.api.dankchat.DankChatApiClient
@@ -49,7 +48,6 @@ private val logger = KotlinLogging.logger("DataRepository")
 class DataRepository(
     private val helixApiClient: HelixApiClient,
     private val dankChatApiClient: DankChatApiClient,
-    private val badgesApiClient: BadgesApiClient,
     private val cachedEmoteProvider: CachedEmoteProvider,
     private val sevenTVApiClient: SevenTVApiClient,
     private val sevenTVEventApiClient: SevenTVEventApiClient,
@@ -141,14 +139,17 @@ class DataRepository(
     }
 
     suspend fun loadGlobalBadges(): Result<Unit> = withContext(dispatchersProvider.io) {
+        if (!authDataStore.isLoggedIn) {
+            return@withContext Result.success(Unit)
+        }
+
         measureTimeAndLog(logger, "global badges") {
-            val result =
-                when {
-                    authDataStore.isLoggedIn -> helixApiClient.getGlobalBadges().map { it.toBadgeSets() }
-                    System.currentTimeMillis() < BADGES_SUNSET_MILLIS -> badgesApiClient.getGlobalBadges().map { it.toBadgeSets() }
-                    else -> return@withContext Result.success(Unit)
-                }.getOrEmitFailure { DataLoadingStep.GlobalBadges }
-            result.onSuccess { emoteRepository.setGlobalBadges(it) }.map { }
+            helixApiClient
+                .getGlobalBadges()
+                .map { it.toBadgeSets() }
+                .getOrEmitFailure { DataLoadingStep.GlobalBadges }
+                .onSuccess { emoteRepository.setGlobalBadges(it) }
+                .map { }
         }
     }
 
@@ -177,14 +178,17 @@ class DataRepository(
         channel: UserName,
         id: UserId,
     ): Result<Unit> = withContext(dispatchersProvider.io) {
+        if (!authDataStore.isLoggedIn) {
+            return@withContext Result.success(Unit)
+        }
+
         measureTimeAndLog(logger, "channel badges for #$id") {
-            val result =
-                when {
-                    authDataStore.isLoggedIn -> helixApiClient.getChannelBadges(id).map { it.toBadgeSets() }
-                    System.currentTimeMillis() < BADGES_SUNSET_MILLIS -> badgesApiClient.getChannelBadges(id).map { it.toBadgeSets() }
-                    else -> return@withContext Result.success(Unit)
-                }.getOrEmitFailure { DataLoadingStep.ChannelBadges(channel, id) }
-            result.onSuccess { emoteRepository.setChannelBadges(channel, it) }.map { }
+            helixApiClient
+                .getChannelBadges(id)
+                .map { it.toBadgeSets() }
+                .getOrEmitFailure { DataLoadingStep.ChannelBadges(channel, id) }
+                .onSuccess { emoteRepository.setChannelBadges(channel, it) }
+                .map { }
         }
     }
 
@@ -409,9 +413,5 @@ class DataRepository(
         val loadingStep = step()
         logger.error(throwable) { "Data request failed [$loadingStep]" }
         _dataLoadingFailures.update { it + DataLoadingFailure(loadingStep, throwable) }
-    }
-
-    companion object {
-        private const val BADGES_SUNSET_MILLIS = 1685637000000L // 2023-06-01 16:30:00
     }
 }

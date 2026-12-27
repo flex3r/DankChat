@@ -7,7 +7,6 @@ data class MessageOptionsParams(
     val channel: UserName?,
     val fullMessage: String,
     val canModerate: Boolean,
-    val canCopy: Boolean = true,
     val canJump: Boolean = false,
     val startWithBan: Boolean = false,
     val replyAction: MessageReplyAction? = null,

@@ -88,7 +88,6 @@ class ChatScreenScrollPositionTest {
     private fun messages(count: Int): ImmutableList<ChatMessageUiState> = List(count) { index ->
         ChatMessageUiState.NoticeMessageUi(
             id = "message-$index",
-            tag = 0,
             timestamp = "",
             lightBackgroundColor = Color.Transparent,
             darkBackgroundColor = Color.Transparent,

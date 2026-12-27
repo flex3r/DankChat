@@ -29,7 +29,6 @@ import io.mockk.mockk
 import io.mockk.runs
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,7 +41,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @ExtendWith(MockKExtension::class)
 internal class ChannelDataCoordinatorTest {
     private val testDispatcher = UnconfinedTestDispatcher()
@@ -276,7 +274,7 @@ internal class ChannelDataCoordinatorTest {
     @Test
     fun `loadChannelData transitions to Failed on loader failure`() = runTest(testDispatcher) {
         val channel = UserName("testchannel")
-        val failures = listOf(ChannelLoadingFailure.BTTVEmotes(channel, RuntimeException("network")))
+        val failures = listOf(ChannelLoadingFailure.BTTVEmotes(RuntimeException("network")))
         coEvery { channelDataLoader.loadChannelData(channel, any()) } returns ChannelLoadingState.Failed(failures)
 
         coordinator.loadChannelData(channel)

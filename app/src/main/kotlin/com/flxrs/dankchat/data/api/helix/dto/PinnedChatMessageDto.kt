@@ -1,6 +1,5 @@
 package com.flxrs.dankchat.data.api.helix.dto
 
-import androidx.annotation.Keep
 import com.flxrs.dankchat.data.DisplayName
 import com.flxrs.dankchat.data.UserId
 import com.flxrs.dankchat.data.UserName
@@ -9,7 +8,6 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.time.Instant
 
-@Keep
 @Serializable
 data class PinnedChatMessageDto(
     @SerialName("message_id") val messageId: String,
@@ -25,7 +23,6 @@ data class PinnedChatMessageDto(
     @SerialName("ends_at") val endsAt: String? = null,
 )
 
-@Keep
 @Serializable
 data class PinnedChatMessageContentDto(
     @SerialName("text") val text: String,

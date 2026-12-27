@@ -3,7 +3,6 @@ package com.flxrs.dankchat.ui.main.dialog
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +23,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -110,7 +108,6 @@ private fun formatFollowerPreset(minutes: Int): String = when (minutes) {
     else -> stringResource(R.string.room_state_duration_months, minutes / 43200)
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ModActionsDialog(
     roomState: RoomState?,
@@ -259,7 +256,6 @@ fun ModActionsDialog(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModActionsMainView(
     roomState: RoomState?,
@@ -386,7 +382,6 @@ private fun SectionHeader(title: String) {
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RoomStateModeChips(
     roomState: RoomState?,
@@ -504,7 +499,6 @@ private fun RoomStateModeChips(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PresetChips(
     titleRes: Int,
@@ -550,7 +544,6 @@ private fun PresetChips(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FollowerPresetChips(
     onPresetClick: (FollowerPreset) -> Unit,

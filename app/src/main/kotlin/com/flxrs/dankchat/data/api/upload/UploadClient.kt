@@ -119,7 +119,6 @@ class UploadClient(
         }
     }
 
-    @Suppress("RegExpRedundantEscape")
     private suspend fun JsonElement.extractLink(linkPattern: String): String? = withContext(dispatchersProvider.default) {
         extractJsonLink(linkPattern)
     }
@@ -156,7 +155,6 @@ class UploadClient(
         private const val FALLBACK_MIME_TYPE = "application/octet-stream"
         private val LINK_PATTERN_REGEX = "\\{(.+?)\\}".toRegex()
 
-        @Suppress("RegExpRedundantEscape")
         // Null when the response lacks a value the pattern refers to
         internal fun JsonElement.extractJsonLink(linkPattern: String): String? {
             var result = linkPattern

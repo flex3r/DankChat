@@ -32,7 +32,6 @@ import com.flxrs.dankchat.preferences.appearance.AppearanceSettingsDataStore
 import com.flxrs.dankchat.preferences.chat.ChatSettingsDataStore
 import com.flxrs.dankchat.preferences.chat.SuggestionMode
 import com.flxrs.dankchat.preferences.chat.SuggestionType
-import com.flxrs.dankchat.preferences.chat.UserLongClickBehavior
 import com.flxrs.dankchat.preferences.notifications.NotificationsSettingsDataStore
 import com.flxrs.dankchat.preferences.stream.StreamsSettingsDataStore
 import com.flxrs.dankchat.ui.chat.suggestion.Suggestion
@@ -46,7 +45,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -68,7 +66,6 @@ import org.koin.core.annotation.KoinViewModel
 
 private val logger = KotlinLogging.logger("ChatInputViewModel")
 
-@OptIn(FlowPreview::class)
 @KoinViewModel
 class ChatInputViewModel(
     private val chatRepository: ChatRepository,
@@ -316,7 +313,6 @@ class ChatInputViewModel(
                 appearanceSettingsDataStore.settings.map {
                     InputSettings(
                         autoDisableInput = it.autoDisableInput,
-                        showCharacterCounter = it.showCharacterCounter,
                         showSendWaitTimer = it.showSendWaitTimer,
                         showClearInputButton = it.showClearInputButton,
                         showSendButton = it.showSendButton,
@@ -343,10 +339,10 @@ class ChatInputViewModel(
             inputOverlayFlow,
             helperText,
             chatSettingsDataStore.settings
-                .map { InputChatSettings(userLongClickBehavior = it.userLongClickBehavior, animateEmotes = it.animateGifs) }
+                .map { it.animateGifs }
                 .distinctUntilChanged(),
             chatRepository.lastMessagesFlow,
-        ) { deps, overlayState, helperText, chatSettings, _ ->
+        ) { deps, overlayState, helperText, animateEmotes, _ ->
             val isMentionsTabActive = (overlayState.sheetState is FullScreenSheetState.Mention || overlayState.sheetState is FullScreenSheetState.Whisper) && overlayState.tab == 0
             val isWhisperTabActive = (overlayState.sheetState is FullScreenSheetState.Mention || overlayState.sheetState is FullScreenSheetState.Whisper) && overlayState.tab == 1
             val isInReplyThread = overlayState.sheetState is FullScreenSheetState.Replies
@@ -405,11 +401,8 @@ class ChatInputViewModel(
                     },
                 activeChannel = deps.activeChannel.channel,
                 isModerator = deps.activeChannel.isModerator,
-                connectionState = deps.connectionState,
-                isLoggedIn = deps.isLoggedIn,
                 inputState = inputState,
                 overlay = overlay,
-                replyMessageId = reply?.messageId ?: (overlayState.sheetState as? FullScreenSheetState.Replies)?.replyMessageId,
                 isEmoteMenuOpen = overlayState.isEmoteMenuOpen,
                 helperText = helperText,
                 isWhisperTabActive = isWhisperTabActive,
@@ -417,8 +410,7 @@ class ChatInputViewModel(
                 showSendButton = deps.inputSettings.showSendButton,
                 showSendWaitTimer = deps.inputSettings.showSendWaitTimer && !isWhisperTabActive,
                 isCompactMode = deps.inputSettings.isCompactMode,
-                userLongClickBehavior = chatSettings.userLongClickBehavior,
-                animateEmotes = chatSettings.animateEmotes,
+                animateEmotes = animateEmotes,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ChatInputUiState()).also { _uiState = it }
     }
@@ -499,9 +491,7 @@ class ChatInputViewModel(
             }
 
         when (commandResult) {
-            is CommandResult.Accepted,
-            is CommandResult.Blocked,
-            -> Unit
+            is CommandResult.Blocked -> Unit
 
             is CommandResult.IrcCommand -> {
                 chatRepository.sendMessage(message, replyIdOrNull, forceIrc = true)
@@ -783,16 +773,10 @@ private data class SuggestionInput(
 
 private data class InputSettings(
     val autoDisableInput: Boolean,
-    val showCharacterCounter: Boolean,
     val showSendWaitTimer: Boolean,
     val showClearInputButton: Boolean,
     val showSendButton: Boolean,
     val isCompactMode: Boolean,
-)
-
-private data class InputChatSettings(
-    val userLongClickBehavior: UserLongClickBehavior,
-    val animateEmotes: Boolean,
 )
 
 private data class InputTextState(

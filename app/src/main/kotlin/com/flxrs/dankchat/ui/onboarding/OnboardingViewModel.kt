@@ -16,7 +16,6 @@ import org.koin.core.annotation.KoinViewModel
 
 data class OnboardingState(
     val initialPage: Int = 0,
-    val currentPage: Int = 0,
     val loginCompleted: Boolean = false,
     val messageHistoryDecided: Boolean = false,
 )
@@ -38,7 +37,6 @@ class OnboardingViewModel(
             MutableStateFlow(
                 OnboardingState(
                     initialPage = savedPage,
-                    currentPage = savedPage,
                     loginCompleted = isLoggedIn,
                     // If we're past the history page, the decision was already made and saved in a previous session
                     messageHistoryDecided = savedPage > 2,
@@ -60,7 +58,6 @@ class OnboardingViewModel(
     }
 
     fun setCurrentPage(page: Int) {
-        _state.update { it.copy(currentPage = page) }
         viewModelScope.launch {
             onboardingDataStore.update { it.copy(onboardingPage = page) }
         }

@@ -12,5 +12,4 @@ data class CheermoteTier(
     val minBits: Int,
     @param:ColorInt val color: Int,
     val animatedUrl: String,
-    val staticUrl: String,
 )

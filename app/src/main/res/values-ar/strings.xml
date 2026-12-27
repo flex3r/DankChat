@@ -7,13 +7,10 @@
     <string name="reload_emotes">إعادة تحميل الايموتات</string>
     <string name="reconnect">اعادة الاتصال</string>
     <string name="clear_chat">Clear chat</string>
-    <string name="add_dialog_title">اضافة قناة</string>
     <string name="edit_dialog_title">إعادة تسمية القناة</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">الغاء</string>
     <string name="dialog_dismiss">الغاء</string>
-    <string name="error_dialog_copy">نسخ</string>
-    <string name="error_dialog_title">Caught exception: %1$s</string>
     <string name="add_channel">اضافة قناة</string>
     <string name="manage_channels">إدارة القنوات</string>
     <string name="report_channel">قناة التقرير</string>
@@ -21,9 +18,7 @@
     <string name="channel">القناة</string>
     <string name="open_channel">فتح القناة</string>
     <string name="remove_channel">إزالة القناة</string>
-    <string name="channel_blocked_message">تم حظر القناة</string>
     <string name="no_channels_added">لا توجد قنوات مضافة</string>
-    <string name="confirm_logout_title">تأكيد تسجيل الخروج</string>
     <string name="confirm_logout_message">هل أنت متأكد أنك تريد تسجيل الخروج؟ </string>
     <string name="confirm_logout_positive_button">تسجيل الخروج</string>
     <string name="upload_media">تحميل الوسائط </string>
@@ -37,12 +32,10 @@
     <string name="nuuls_upload_title">تحميل صورة مخصصة</string>
     <string name="snackbar_message_copied">تم نسخ الرسالة</string>
     <string name="snackbar_message_id_copied">تم نسخ معرف الرسالة</string>
-    <string name="snackbar_error_copied">Error information copied</string>
     <string name="notification_stop">Stop</string>
     <string name="notification_title">FeelsDankMan</string>
     <string name="notification_message">DankChat running in the background</string>
     <string name="emote_menu_hint">فتح قائمة الايموتات</string>
-    <string name="login_title">Twitch.tv تسجيل الدخول الى</string>
     <string name="hint_connected">ابدأ الدردشة</string>
     <string name="hint_disconnected">انقطع الاتصال</string>
     <string name="hint_not_logged_int">لم تقم بتسجيل الدخول</string>
@@ -53,7 +46,6 @@
     <string name="snackbar_upload_failed">خطأ أثناء التحميل </string>
     <string name="snackbar_upload_failed_cause">خطأ أثناء التحميل : %1$s</string>
     <string name="snackbar_retry">أعد المحاولة </string>
-    <string name="snackbar_data_reloaded">Emotes reloaded</string>
     <string name="snackbar_data_load_failed_cause">فشل تحميل البيانات : %1$s</string>
     <string name="snackbar_data_load_failed_multiple_causes">فشل تحميل البيانات مع وجود أخطاء متعددة:\n%1$s</string>
     <string name="snackbar_paste">لصق</string>
@@ -69,7 +61,6 @@
     <string name="system_message_history_unavailable">خدمة سجل الرسائل غير متوفرة</string>
     <string name="system_message_history_recovering">استعادة خدمة سجل الرسائل، قد تكون هناك ثغرات في سجل الرسائل.</string>
     <string name="system_message_history_ignored">سجل الرسائل غير متوفر لأن هذه القناة مستثناة من الخدمة.</string>
-    <string name="system_message_no_history">You are not seeing any historical messages because you opted out of the recent-messages integration.</string>
     <string name="system_message_ffz_emotes_failed">فشل تحميل عواطف FFZ (خطأ %1$s)</string>
     <string name="system_message_bttv_emotes_failed">فشل تحميل عواطف BTTV (خطأ %1$s)</string>
     <string name="system_message_7tv_emotes_failed">فشل تحميل عواطف 7TV (خطأ %1$s)</string>
@@ -92,30 +83,17 @@
     <!-- Shared chat -->
     <!-- Helper: message + count concatenation -->
     <!-- Parenthetical count (appended after complete sentences, safe for all languages) -->
-    <string name="timed_out_message">&lt; الرسالة مسحت &gt;</string>
     <string name="multi_entry_header_regex">Regex</string>
     <string name="multi_entry_add_entry">أضف إدخالاً </string>
     <string name="login_expired">نتهت صلاحية تسجيل الدخول! حاول تسجيل الدخول مرة أخرى.</string>
-    <string name="message_history_disclaimer_title">إخلاء مسؤولية سجل الرسائل </string>
-    <string name="message_history_disclaimer_message">DankChat loads historical messages from a third-party service on startup.
-To get the messages, DankChat sends the names of the channels you have open to that service.
-The service temporarily stores messages for channels you (and others) visit to provide the service.
-
-- To not use this feature, click Opt-Out below or disable message history loading in the settings later.
-- You can learn more about the service and disable message history for your own channel by visiting https://recent-messages.robotty.de/</string>
-    <string name="dialog_optin">Opt-in</string>
-    <string name="dialog_optout">Opt-out</string>
     <string name="more">المزيد</string>
     <string name="mentions_title">الاشارات / الرسأل الخاصة</string>
     <string name="replies_title">موضوع الرد</string>
     <string name="whispers"> الرسأل الخاصة</string>
     <string name="notification_whisper_mention">%1$s أرسل لك رسالة خاصة</string>
     <string name="mentions">الاشارات</string>
-    <string name="confirm_channel_removal_title">تأكيد إزالة القناة</string>
-    <string name="confirm_channel_removal_message">هل أنت متأكد أنك تريد إزالة هذه القناة؟</string>
     <string name="confirm_channel_removal_message_named">هل تريد بالتأكيد إزالة القناة \"%1$s\"؟</string>
     <string name="confirm_channel_removal_positive_button">إزالة</string>
-    <string name="confirm_channel_block_title">تأكيد كتلة القناة</string>
     <string name="confirm_channel_block_message_named">هل تريد بالتأكيد حظر القناة \"%1$s\"؟</string>
     <string name="user_popup_block">حظر</string>
     <string name="user_popup_unblock">الغاء الحظر</string>
@@ -124,9 +102,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="user_popup_created">Created: %1$s</string>
     <string name="user_popup_following_since">متابع منذ %1$s</string>
     <string name="user_popup_not_following">غير متابع</string>
-    <string name="user_popup_avatar_description">صورة الملف الشخصي</string>
-    <string name="user_popup_error">فشل تحميل بيانات المستخدم: %1$s</string>
-    <string name="confirm_user_block_title">تأكيد الحظر</string>
     <string name="confirm_user_block_message">هل أنت متأكد أنك تريد حظر هذا المستخدم؟</string>
     <string name="confirm_user_block_positive_button">حظر</string>
     <string name="restart_required">إعادة التشغيل مطلوبة لتطبيق التغييرات</string>
@@ -147,21 +122,12 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="user_popup_delete">حذف الرسالة</string>
     <string name="user_popup_ban">المنع</string>
     <string name="user_popup_unban">إلغاء الحظر</string>
-    <string name="change_roomstate">أوضاع الدردشة</string>
-    <string name="confirm_user_ban_title">تأكيد الحظر</string>
     <string name="confirm_user_ban_message">هل أنت متأكد من أنك تريد حظر هذا المستخدم؟</string>
     <string name="confirm_user_ban_positive_button">المنع</string>
     <string name="confirm_user_timeout_title">تأكيد المهلة</string>
     <string name="confirm_user_timeout_positive_button">المهلة</string>
-    <string name="confirm_user_delete_title">تأكيد حذف الرسالة</string>
     <string name="confirm_user_delete_message">هل أنت متأكد من رغبتك في حذف هذه الرسالة؟</string>
     <string name="confirm_user_delete_positive_button">حذف</string>
-    <string name="confirm_user_roomstate_title">تحديث أوضاع الدردشة</string>
-    <string name="roomstate_emote">التعبير عن المشاعر فقط</string>
-    <string name="roomstate_subs">للمشتركين فقط</string>
-    <string name="roomstate_slow">الوضع البطيء</string>
-    <string name="roomstate_r9k">وضع R9K</string>
-    <string name="roomstate_follow">وضع المتابعين</string>
     <string name="seconds">الثواني</string>
     <string name="add_command">إضافة أمر</string>
     <string name="remove_command">إزالة الأمر</string>
@@ -188,9 +154,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="custom_login_error_fallback">الخطأ: %1$s</string>
     <string name="custom_login_error_empty_token">لا يمكن أن يكون الرمز فارغاً</string>
     <string name="custom_login_error_invalid_token">الرمز المميز غير صالح</string>
-    <string name="badge_tooltip_moderator">مدير الجلسة</string>
-    <string name="badge_tooltip_predictions">المتوقع \"%1$s\"</string>
-    <string name="badge_tooltip_sub_tier">الفئة %1$s</string>
     <string name="preference_timestamp_title">Show timestamps</string>
     <string name="preference_mention_format_title"> تنسيق الإشارة</string>
     <string name="preference_roomstate_title">Show roomstate information</string>
@@ -201,12 +164,9 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="preference_notification_summary">ينشئ إشعارات عند ذكرك أثناء وجود التطبيق في الخلفية</string>
     <string name="preference_notification_header">إشعارات</string>
     <string name="preference_chat_header">دردشة</string>
-    <string name="preference_general_header">عام</string>
     <string name="preference_about_header">حول</string>
     <string name="preference_appearance_header">المظهر</string>
     <string name="preference_about_summary">DankChat %1$s made by @flex3rs and contributors</string>
-    <string name="preference_show_input_title">إظهار المدخلات </string>
-    <string name="preference_show_input_summary">يعرض حقل الإدخال لإرسال الرسائل </string>
     <string name="preference_follow_system_title">اتبع النظام الافتراضي</string>
     <string name="preference_true_dark_theme_title">سمة داكنة حقيقية</string>
     <string name="preference_true_dark_theme_summary">إجبار لون خلفية الدردشة على اللون الأسود</string>
@@ -248,12 +208,9 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="preference_tts_header">TTS</string>
     <string name="preference_checkered_lines_title">خطوط متقلبه</string>
     <string name="preference_checkered_lines_summary">افصل كل سطر بسطوع خلفية مختلف </string>
-    <string name="preference_supibot_suggestions_title">اقتراحات أوامر Supibot </string>
     <string name="preference_scrollback_length_title">طول التمرير للرسالة </string>
     <string name="preference_show_username_title">اظهر اسم المستخدم</string>
     <string name="preference_visible_badges_title">Visible badges</string>
-    <string name="preference_prefer_emote_suggestions_title">تفضيل اقتراحات الايموتات</string>
-    <string name="preference_prefer_emote_suggestions_summary">إعطاء الأولوية لأقتراحات الايموتات على اقتراحات المستخدم</string>
     <string name="preference_user_long_click_title">انقر فوق اسم المستخدم لفترة طويلة</string>
     <string name="preference_user_long_click_summary_on">النقر المنتظم يفتح نافذة منبثقة ، انقر طويلا يذكر اسم المستخدم</string>
     <string name="preference_user_long_click_summary_off">النقر المنتظم يذكر اسم المستخدم ، انقر طويلا يفتح نافذة منبثقة</string>
@@ -261,8 +218,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="preference_tts_force_english_summary">فرض لغة TTS الصوتية على اللغة الإنجليزية بدلاً من اللغة الافتراضية للنظام</string>
     <string name="preference_visible_emotes_title">عواطف الطرف الثالث المرئية</string>
     <string name="preference_about_tos">شروط خدمة Twitch &amp; سياسة المستخدم:</string>
-    <string name="preference_show_chip_actions_title">إظهار إجراءات الرقاقة</string>
-    <string name="preference_show_chip_actions_summary">يعرض شرائح لتبديل وضع ملء الشاشة والبث وضبط أوضاع المحادثة</string>
     <string name="preference_uploader_header">أداة تحميل الوسائط</string>
     <string name="preference_uploader_configure_title">تكوين أداة التحميل</string>
     <string name="preference_uploader_recent_uploads_title">التحميلات الأخيرة</string>
@@ -284,8 +239,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="oauth_expired_message">انتهت صلاحية رمز تسجيل الدخول الخاص بك! يرجى تسجيل الدخول مرة أخرى.</string>
     <string name="oauth_expired_login_again">تسجيل الدخول مرة أخرى</string>
     <string name="oauth_verify_failed">فشل التحقق من الرمز المميز لتسجيل الدخول، تحقق من الاتصال.</string>
-    <string name="preference_show_changelogs">إظهار سجلات التغيير بعد التحديث</string>
-    <string name="preference_whats_new_header">ما الجديد</string>
     <string name="preference_custom_login_title">تسجيل الدخول المخصص</string>
     <string name="preference_bypass_command_handling_title">تجاوز معالجة أوامر Twitch</string>
     <string name="preference_bypass_command_handling_summary">تعطيل اعتراض أوامر Twitch وإرسالها إلى الدردشة بدلاً من ذلك</string>
@@ -293,10 +246,8 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="preference_streams_header">البث المباشر</string>
     <string name="preference_pip_title">تمكين وضع صورة داخل صورة</string>
     <string name="preference_pip_summary">السماح باستمرار تشغيل التدفقات أثناء وجود التطبيق في الخلفية</string>
-    <string name="reset_media_uploader_dialog_title">إعادة تعيين إعدادات أداة تحميل الوسائط</string>
     <string name="reset_media_uploader_dialog_message">هل أنت متأكد أنك تريد إعادة تعيين إعدادات أداة رفع الوسائط إلى الإعدادات الافتراضية؟</string>
     <string name="reset_media_uploader_dialog_positive">إعادة تعيين</string>
-    <string name="clear_recent_uploads_dialog_title">مسح التحميلات الأخيرة</string>
     <string name="clear_recent_uploads_dialog_message">هل أنت متأكد من رغبتك في مسح سجل التحميل؟ لن يتم حذف ملفاتك التي تم تحميلها.</string>
     <string name="clear">واضح</string>
     <string name="pattern">النمط</string>
@@ -344,7 +295,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="user_display_custom_alias_enable">الاسم المستعار المخصص</string>
     <string name="pick_custom_user_color_title">اختر لون المستخدم المخصص</string>
     <string name="custom_user_display_summary">إضافة اسم ولون مخصصين للمستخدمين</string>
-    <string name="reply_to">الرد على</string>
     <string name="message_copy">نسخ الرسالة</string>
     <string name="message_copy_full">نسخ الرسالة كاملة</string>
     <string name="message_reply">الرد على الرسالة</string>
@@ -353,8 +303,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="message_more_actions">المزيد…</string>
     <string name="message_history_title">تاريخ: %1$s</string>
     <string name="reply_header">الرد على @%1$s</string>
-    <string name="reply_thread_not_found">موضوع الرد غير موجود</string>
-    <string name="message_not_found">لم يتم العثور على الرسالة</string>
     <string name="emote_sheet_use">استخدام الإيموت</string>
     <string name="emote_sheet_copy">نسخ</string>
     <string name="emote_sheet_open_link">فتح رابط انبعاثات مفتوحة</string>
@@ -367,12 +315,6 @@ The service temporarily stores messages for channels you (and others) visit to p
     <string name="emote_sheet_alias_of">الاسم المستعار لـ %1$s</string>
     <string name="emote_sheet_created_by">تم إنشاؤها بواسطة %1$s</string>
     <string name="emote_sheet_zero_width_emote">(عرض الصفر)</string>
-    <string name="emote_copied">تم نسخ التعبير عن المشاعر</string>
-    <string name="changelog_sheet_title">تم تحديث DankChat!</string>
-    <string name="changelog_sheet_subtitle">ما الجديد في v%1$s:</string>
-    <string name="confirm_login_cancel_title">تأكيد إلغاء تسجيل الدخول</string>
-    <string name="confirm_login_cancel_message">هل أنت متأكد من رغبتك في إلغاء عملية تسجيل الدخول؟</string>
-    <string name="confirm_login_cancel_positive_button">إلغاء تسجيل الدخول</string>
     <string name="login_menu_zoom_out">تصغير</string>
     <string name="login_menu_zoom_in">تكبير الصورة</string>
     <!-- Onboarding -->
