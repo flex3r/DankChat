@@ -15,20 +15,23 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListLayoutInfo
@@ -44,14 +47,13 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipBox
@@ -79,6 +81,9 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
@@ -472,7 +477,6 @@ private fun RecoveryFabs(
         label = "fabDragContent",
     )
     val isTourHighlighted = recoveryFabTooltipState != null
-    val fabShape = FloatingActionButtonDefaults.smallShape
 
     var confirmPending by remember { mutableStateOf(false) }
     SideEffect(isFullscreen, requireConfirmation) {
@@ -487,7 +491,7 @@ private fun RecoveryFabs(
 
     val showInputLabel = stringResource(R.string.menu_show_input)
     val showInputFab: @Composable () -> Unit = {
-        SmallFloatingActionButton(
+        FloatingChatButton(
             onClick = {
                 onMenuExpandedChange(false)
                 // The tour callback shows the input as well
@@ -501,10 +505,10 @@ private fun RecoveryFabs(
                 else -> animatedContainer
             },
             contentColor = animatedContent,
-            elevation = FloatingActionButtonDefaults.elevation(dragElevation, dragElevation, dragElevation, dragElevation),
-            modifier = when {
-                isTourHighlighted -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary, fabShape)
-                else -> Modifier
+            elevation = dragElevation,
+            border = when {
+                isTourHighlighted -> BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                else -> null
             },
         ) {
             Icon(
@@ -527,16 +531,22 @@ private fun RecoveryFabs(
             label = "ExitFullscreenFabConfirm",
         ) { pending ->
             when {
-                pending -> ExtendedFloatingActionButton(
+                pending -> FilledTonalButton(
                     onClick = commitExitFullscreen,
-                    containerColor = animatedContainer,
-                    contentColor = animatedContent,
-                    elevation = FloatingActionButtonDefaults.elevation(dragElevation, dragElevation, dragElevation, dragElevation),
-                    icon = { Icon(Icons.Default.FullscreenExit, contentDescription = null) },
-                    text = { Text(exitFullscreenLabel) },
-                )
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.filledTonalButtonColors(containerColor = animatedContainer, contentColor = animatedContent),
+                    contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight, hasStartIcon = true),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.FullscreenExit,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.SmallIconSize),
+                    )
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(exitFullscreenLabel)
+                }
 
-                else -> SmallFloatingActionButton(
+                else -> FloatingChatButton(
                     onClick = {
                         when {
                             requireConfirmation -> confirmPending = true
@@ -545,7 +555,7 @@ private fun RecoveryFabs(
                     },
                     containerColor = animatedContainer,
                     contentColor = animatedContent,
-                    elevation = FloatingActionButtonDefaults.elevation(dragElevation, dragElevation, dragElevation, dragElevation),
+                    elevation = dragElevation,
                 ) {
                     Icon(
                         imageVector = Icons.Default.FullscreenExit,
@@ -617,11 +627,11 @@ private fun RecoveryFabs(
                     }
                 }
                 if (!showInput && showTheaterChatModeFab) {
-                    SmallFloatingActionButton(
+                    FloatingChatButton(
                         onClick = onToggleTheaterChatMode,
                         containerColor = animatedContainer,
                         contentColor = animatedContent,
-                        elevation = FloatingActionButtonDefaults.elevation(dragElevation, dragElevation, dragElevation, dragElevation),
+                        elevation = dragElevation,
                     ) {
                         TheaterChatModeIcon(isDocked = isTheaterChatDocked)
                     }
@@ -639,6 +649,41 @@ private fun RecoveryFabs(
                     exitFullscreenFab()
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun FloatingChatButton(
+    onClick: () -> Unit,
+    containerColor: Color,
+    contentColor: Color,
+    elevation: Dp,
+    border: BorderStroke? = null,
+    content: @Composable () -> Unit,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val cornerRadius by animateDpAsState(
+        targetValue = if (isPressed) 8.dp else 20.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "floatingButtonCorner",
+    )
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(cornerRadius),
+        color = containerColor,
+        contentColor = contentColor,
+        shadowElevation = elevation,
+        border = border,
+        interactionSource = interactionSource,
+        modifier = Modifier.semantics { role = Role.Button },
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(40.dp),
+        ) {
+            content()
         }
     }
 }
@@ -712,11 +757,11 @@ private fun FabMenuToggle(
             }
 
             else -> {
-                SmallFloatingActionButton(
+                FloatingChatButton(
                     onClick = { onMenuExpandedChange(true) },
                     containerColor = containerColor,
                     contentColor = contentColor,
-                    elevation = FloatingActionButtonDefaults.elevation(dragElevation, dragElevation, dragElevation, dragElevation),
+                    elevation = dragElevation,
                 ) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,

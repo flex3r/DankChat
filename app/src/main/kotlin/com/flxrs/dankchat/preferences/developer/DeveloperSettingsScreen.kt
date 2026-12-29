@@ -332,6 +332,7 @@ private fun DeveloperSettingsContent(
                                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                             OutlinedButton(
                                                 onClick = { confirmationState = CrashDeleteConfirmation.None },
+                                                shapes = ButtonDefaults.shapes(),
                                                 modifier = Modifier.weight(1f),
                                             ) {
                                                 Text(stringResource(R.string.dialog_cancel))
@@ -342,6 +343,7 @@ private fun DeveloperSettingsContent(
                                                     crashes = emptyList()
                                                     confirmationState = CrashDeleteConfirmation.None
                                                 },
+                                                shapes = ButtonDefaults.shapes(),
                                                 modifier = Modifier.weight(1f),
                                                 colors = ButtonDefaults.buttonColors(
                                                     containerColor = MaterialTheme.colorScheme.error,

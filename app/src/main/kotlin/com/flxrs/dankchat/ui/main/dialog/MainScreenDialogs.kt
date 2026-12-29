@@ -356,11 +356,11 @@ private fun UploadDisclaimerSheet(
                         .fillMaxWidth()
                         .padding(top = 24.dp),
             ) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = onDismiss, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.dialog_cancel))
                 }
                 Spacer(modifier = Modifier.width(12.dp))
-                Button(onClick = onConfirm, modifier = Modifier.weight(1f)) {
+                Button(onClick = onConfirm, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.dialog_ok))
                 }
             }
@@ -478,12 +478,14 @@ private fun CrashReportDialog(
                         ) {
                             OutlinedButton(
                                 onClick = { showEmailConfirmation = false },
+                                shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Text(stringResource(R.string.dialog_cancel))
                             }
                             Button(
                                 onClick = { onSendEmail(includeLogs) },
+                                shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Text(stringResource(R.string.crash_report_email))
@@ -547,6 +549,7 @@ private fun CrashReportDialog(
                             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 OutlinedButton(
                                     onClick = onCopy,
+                                    shapes = ButtonDefaults.shapes(),
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Icon(
@@ -559,6 +562,7 @@ private fun CrashReportDialog(
                                 }
                                 Button(
                                     onClick = { showEmailConfirmation = true },
+                                    shapes = ButtonDefaults.shapes(),
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Icon(
@@ -572,6 +576,7 @@ private fun CrashReportDialog(
                             }
                             OutlinedButton(
                                 onClick = onReport,
+                                shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Icon(

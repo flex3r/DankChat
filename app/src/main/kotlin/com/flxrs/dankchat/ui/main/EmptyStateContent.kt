@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +57,7 @@ fun EmptyStateContent(
             )
             Spacer(modifier = Modifier.height(32.dp))
 
-            Button(onClick = onAddChannel) {
+            Button(onClick = onAddChannel, shapes = ButtonDefaults.shapes()) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = null,
@@ -68,7 +69,7 @@ fun EmptyStateContent(
 
             if (!isLoggedIn) {
                 Spacer(modifier = Modifier.height(12.dp))
-                FilledTonalButton(onClick = onLogin) {
+                FilledTonalButton(onClick = onLogin, shapes = ButtonDefaults.shapes()) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Login,
                         contentDescription = null,

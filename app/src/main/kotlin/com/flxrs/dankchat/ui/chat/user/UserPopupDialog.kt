@@ -126,7 +126,7 @@ fun UserPopupDialog(
                                     .fillMaxWidth()
                                     .padding(top = 24.dp),
                         ) {
-                            OutlinedButton(onClick = { showBlockConfirmation = false }, modifier = Modifier.weight(1f)) {
+                            OutlinedButton(onClick = { showBlockConfirmation = false }, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                                 Text(stringResource(R.string.dialog_cancel))
                             }
                             Spacer(modifier = Modifier.width(12.dp))
@@ -135,6 +135,7 @@ fun UserPopupDialog(
                                     onBlockUser()
                                     showBlockConfirmation = false
                                 },
+                                shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             ) {

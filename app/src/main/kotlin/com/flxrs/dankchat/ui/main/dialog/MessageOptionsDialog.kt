@@ -445,11 +445,11 @@ private fun PinSubView(
                     .fillMaxWidth()
                     .padding(top = 24.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onBack, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.dialog_cancel))
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Button(onClick = { onConfirm(currentIndex) }, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onConfirm(currentIndex) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.confirm_pin_positive_button))
             }
         }
@@ -501,11 +501,11 @@ private fun TimeoutSubView(
                     .fillMaxWidth()
                     .padding(top = 24.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onBack, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.dialog_cancel))
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Button(onClick = { onConfirm(currentIndex) }, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onConfirm(currentIndex) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.confirm_user_timeout_positive_button))
             }
         }
@@ -544,12 +544,13 @@ private fun ConfirmationSubView(
                     .fillMaxWidth()
                     .padding(top = 24.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onBack, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.dialog_cancel))
             }
             Spacer(modifier = Modifier.width(12.dp))
             Button(
                 onClick = onConfirm,
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
             ) {
@@ -607,12 +608,13 @@ private fun WarnSubView(
                     .fillMaxWidth()
                     .padding(top = 24.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onBack, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.dialog_cancel))
             }
             Spacer(modifier = Modifier.width(12.dp))
             Button(
                 onClick = { onConfirm(reason.trim()) },
+                shapes = ButtonDefaults.shapes(),
                 enabled = reason.isNotBlank(),
                 modifier = Modifier.weight(1f),
             ) {

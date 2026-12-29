@@ -281,6 +281,7 @@ private fun UserDisplayItem(
                         var selectedColor by remember(item.color) { mutableIntStateOf(item.color) }
                         OutlinedButton(
                             onClick = { showColorPicker = true },
+                            shapes = ButtonDefaults.shapes(),
                             enabled = item.enabled && item.colorEnabled,
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(item.color)),
                             content = { Text(item.formattedDisplayColor) },

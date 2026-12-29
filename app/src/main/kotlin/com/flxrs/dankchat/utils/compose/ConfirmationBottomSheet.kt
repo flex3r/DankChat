@@ -73,6 +73,7 @@ fun ConfirmationBottomSheet(
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f),
                 ) {
                     Text(dismissText)
@@ -80,6 +81,7 @@ fun ConfirmationBottomSheet(
                 Spacer(modifier = Modifier.width(12.dp))
                 Button(
                     onClick = onConfirm,
+                    shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f),
                     colors = confirmColors ?: ButtonDefaults.buttonColors(),
                 ) {

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -214,7 +215,7 @@ private fun WelcomePage(
         body = { OnboardingBody(stringResource(R.string.onboarding_welcome_body)) },
         modifier = modifier,
     ) {
-        Button(onClick = onStart) {
+        Button(onClick = onStart, shapes = ButtonDefaults.shapes()) {
             Text(stringResource(R.string.onboarding_get_started))
         }
     }
@@ -271,13 +272,13 @@ private fun LoginPage(
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Spacer(modifier = Modifier.height(16.dp))
-                        Button(onClick = onContinue) {
+                        Button(onClick = onContinue, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(R.string.onboarding_continue))
                         }
                     }
 
                     else -> {
-                        Button(onClick = onLogin) {
+                        Button(onClick = onLogin, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(R.string.onboarding_login_button))
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -342,10 +343,10 @@ private fun MessageHistoryPage(
     ) {
         if (!decided) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = onDisable) {
+                OutlinedButton(onClick = onDisable, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.onboarding_history_disable))
                 }
-                Button(onClick = onEnable) {
+                Button(onClick = onEnable, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(R.string.onboarding_history_enable))
                 }
             }
@@ -414,7 +415,7 @@ private fun NotificationsPage(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     when (state) {
                         NotificationPermissionState.Granted -> {
-                            Button(onClick = onContinue) {
+                            Button(onClick = onContinue, shapes = ButtonDefaults.shapes()) {
                                 Text(stringResource(R.string.onboarding_continue))
                             }
                         }
@@ -435,6 +436,7 @@ private fun NotificationsPage(
                                         }
                                     context.startActivity(intent)
                                 },
+                                shapes = ButtonDefaults.shapes(),
                             ) {
                                 Text(stringResource(R.string.onboarding_notifications_open_settings))
                             }
@@ -449,6 +451,7 @@ private fun NotificationsPage(
                                 onClick = {
                                     permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 },
+                                shapes = ButtonDefaults.shapes(),
                             ) {
                                 Text(stringResource(R.string.onboarding_notifications_allow))
                             }
@@ -462,7 +465,7 @@ private fun NotificationsPage(
             }
         } else {
             // Pre-Tiramisu: no runtime permission needed
-            Button(onClick = onContinue) {
+            Button(onClick = onContinue, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.onboarding_continue))
             }
         }

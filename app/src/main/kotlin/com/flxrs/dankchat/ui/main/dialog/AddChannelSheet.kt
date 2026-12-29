@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -268,6 +269,7 @@ private fun FloatingAddButton(
     ) {
         Button(
             onClick = onAdd,
+            shapes = ButtonDefaults.shapes(),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(WindowInsets.navigationBars.asPaddingValues())
@@ -590,7 +592,7 @@ private fun LoadingFailedRow(onRetry: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
         )
-        OutlinedButton(onClick = onRetry) {
+        OutlinedButton(onClick = onRetry, shapes = ButtonDefaults.shapes()) {
             Text(stringResource(R.string.snackbar_retry))
         }
     }

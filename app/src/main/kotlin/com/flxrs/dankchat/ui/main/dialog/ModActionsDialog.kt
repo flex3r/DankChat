@@ -4,15 +4,18 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationSource
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -20,18 +23,22 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedToggleButton
+import androidx.compose.material3.OutlinedToggleButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButtonShapes
+import androidx.compose.material3.ToggleButtonSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
@@ -290,13 +297,10 @@ private fun ModActionsMainView(
 
         // Mod actions section
         SectionHeader(stringResource(R.string.mod_actions_section))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        ActionFlowRow {
             val isShieldActive = shieldModeActive == true
-            FilterChip(
-                selected = isShieldActive,
+            ShieldModeButton(
+                isActive = isShieldActive,
                 onClick = {
                     when {
                         isShieldActive -> {
@@ -309,29 +313,22 @@ private fun ModActionsMainView(
                         }
                     }
                 },
-                label = { Text(stringResource(R.string.mod_actions_shield_mode)) },
-                leadingIcon =
-                    if (isShieldActive) {
-                        { Icon(Icons.Default.Check, contentDescription = null) }
-                    } else {
-                        null
-                    },
             )
-            AssistChip(
+            ActionButton(
+                text = stringResource(R.string.mod_actions_clear_chat),
                 onClick = onClearChat,
-                label = { Text(stringResource(R.string.mod_actions_clear_chat)) },
             )
-            AssistChip(
+            ActionButton(
+                text = stringResource(R.string.mod_actions_announce),
                 onClick = {
                     onAnnounce()
                     onDismiss()
                 },
-                label = { Text(stringResource(R.string.mod_actions_announce)) },
             )
             if (isLive) {
-                AssistChip(
+                ActionButton(
+                    text = stringResource(R.string.mod_actions_shoutout),
                     onClick = { onShowSubView(SubView.ShoutoutInput) },
-                    label = { Text(stringResource(R.string.mod_actions_shoutout)) },
                 )
             }
         }
@@ -341,31 +338,28 @@ private fun ModActionsMainView(
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
             SectionHeader(stringResource(R.string.mod_actions_broadcaster_section))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                AssistChip(
+            ActionFlowRow {
+                ActionButton(
+                    text = stringResource(R.string.mod_actions_commercial),
                     onClick = { onShowSubView(SubView.CommercialPresets) },
-                    label = { Text(stringResource(R.string.mod_actions_commercial)) },
                 )
-                AssistChip(
+                ActionButton(
+                    text = stringResource(R.string.mod_actions_raid),
                     onClick = { onShowSubView(SubView.RaidInput) },
-                    label = { Text(stringResource(R.string.mod_actions_raid)) },
                 )
-                AssistChip(
+                ActionButton(
+                    text = stringResource(R.string.mod_actions_cancel_raid),
                     onClick = {
                         onSendCommand("/unraid")
                         onDismiss()
                     },
-                    label = { Text(stringResource(R.string.mod_actions_cancel_raid)) },
                 )
-                AssistChip(
+                ActionButton(
+                    text = stringResource(R.string.mod_actions_stream_marker),
                     onClick = {
                         onSendCommand("/marker")
                         onDismiss()
                     },
-                    label = { Text(stringResource(R.string.mod_actions_stream_marker)) },
                 )
             }
         }
@@ -389,45 +383,32 @@ private fun RoomStateModeChips(
     onShowSubView: (SubView) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    ActionFlowRow {
         val isEmoteOnly = roomState?.isEmoteMode == true
-        FilterChip(
+        ModeChip(
+            text = stringResource(R.string.room_state_emote_only),
             selected = isEmoteOnly,
             onClick = {
                 onSendCommand(if (isEmoteOnly) "/emoteonlyoff" else "/emoteonly")
                 onDismiss()
             },
-            label = { Text(stringResource(R.string.room_state_emote_only)) },
-            leadingIcon =
-                if (isEmoteOnly) {
-                    { Icon(Icons.Default.Check, contentDescription = null) }
-                } else {
-                    null
-                },
         )
 
         val isSubOnly = roomState?.isSubscriberMode == true
-        FilterChip(
+        ModeChip(
+            text = stringResource(R.string.room_state_subscriber_only),
             selected = isSubOnly,
             onClick = {
                 onSendCommand(if (isSubOnly) "/subscribersoff" else "/subscribers")
                 onDismiss()
             },
-            label = { Text(stringResource(R.string.room_state_subscriber_only)) },
-            leadingIcon =
-                if (isSubOnly) {
-                    { Icon(Icons.Default.Check, contentDescription = null) }
-                } else {
-                    null
-                },
         )
 
         val isSlowMode = roomState?.isSlowMode == true
         val slowModeWaitTime = roomState?.slowModeWaitTime
-        FilterChip(
+        val slowModeLabel = stringResource(R.string.room_state_slow_mode)
+        ModeChip(
+            text = if (isSlowMode && slowModeWaitTime != null) "$slowModeLabel (${DateTimeUtils.formatSeconds(slowModeWaitTime)})" else slowModeLabel,
             selected = isSlowMode,
             onClick = {
                 when {
@@ -441,37 +422,26 @@ private fun RoomStateModeChips(
                     }
                 }
             },
-            label = {
-                val label = stringResource(R.string.room_state_slow_mode)
-                Text(if (isSlowMode && slowModeWaitTime != null) "$label (${DateTimeUtils.formatSeconds(slowModeWaitTime)})" else label)
-            },
-            leadingIcon =
-                if (isSlowMode) {
-                    { Icon(Icons.Default.Check, contentDescription = null) }
-                } else {
-                    null
-                },
         )
 
         val isUniqueChat = roomState?.isUniqueChatMode == true
-        FilterChip(
+        ModeChip(
+            text = stringResource(R.string.room_state_unique_chat),
             selected = isUniqueChat,
             onClick = {
                 onSendCommand(if (isUniqueChat) "/uniquechatoff" else "/uniquechat")
                 onDismiss()
             },
-            label = { Text(stringResource(R.string.room_state_unique_chat)) },
-            leadingIcon =
-                if (isUniqueChat) {
-                    { Icon(Icons.Default.Check, contentDescription = null) }
-                } else {
-                    null
-                },
         )
 
         val isFollowerOnly = roomState?.isFollowMode == true
         val followerDuration = roomState?.followerModeDuration
-        FilterChip(
+        val followerOnlyLabel = stringResource(R.string.room_state_follower_only)
+        ModeChip(
+            text = when {
+                isFollowerOnly && followerDuration != null && followerDuration > 0 -> "$followerOnlyLabel (${DateTimeUtils.formatSeconds(followerDuration * 60)})"
+                else -> followerOnlyLabel
+            },
             selected = isFollowerOnly,
             onClick = {
                 when {
@@ -485,17 +455,83 @@ private fun RoomStateModeChips(
                     }
                 }
             },
-            label = {
-                val label = stringResource(R.string.room_state_follower_only)
-                Text(if (isFollowerOnly && followerDuration != null && followerDuration > 0) "$label (${DateTimeUtils.formatSeconds(followerDuration * 60)})" else label)
-            },
-            leadingIcon =
-                if (isFollowerOnly) {
-                    { Icon(Icons.Default.Check, contentDescription = null) }
-                } else {
-                    null
-                },
         )
+    }
+}
+
+// The 48dp touch targets already space the rows
+@Composable
+private fun ActionFlowRow(content: @Composable FlowRowScope.() -> Unit) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
+    )
+}
+
+@Composable
+private fun ModeChip(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(text) },
+        shapes = FilterChipDefaults.shapes(),
+        leadingIcon = when {
+            selected -> {
+                { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+            }
+
+            else -> null
+        },
+    )
+}
+
+@Composable
+private fun ActionButton(
+    text: String,
+    onClick: () -> Unit,
+) {
+    val height = ButtonDefaults.ExtraSmallContainerHeight
+    OutlinedButton(
+        onClick = onClick,
+        shapes = ButtonDefaults.shapes(shape = ButtonDefaults.squareShape, pressedShape = ButtonDefaults.extraSmallPressedShape),
+        contentPadding = ButtonDefaults.contentPaddingFor(height),
+        modifier = Modifier.heightIn(min = height),
+    ) {
+        Text(text = text, style = ButtonDefaults.textStyleFor(height))
+    }
+}
+
+@Composable
+private fun ShieldModeButton(
+    isActive: Boolean,
+    onClick: () -> Unit,
+) {
+    OutlinedToggleButton(
+        checked = isActive,
+        onCheckedChange = { onClick() },
+        buttonSize = ToggleButtonSize.ExtraSmall,
+        icon = when {
+            isActive -> {
+                { Icon(Icons.Default.Check, contentDescription = null) }
+            }
+
+            else -> null
+        },
+        shapes = ToggleButtonShapes(
+            shape = ButtonDefaults.squareShape,
+            pressedShape = ButtonDefaults.extraSmallPressedShape,
+            checkedShape = ButtonDefaults.shape,
+        ),
+        colors = OutlinedToggleButtonDefaults.colors(
+            checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        ),
+    ) {
+        Text(stringResource(R.string.mod_actions_shield_mode))
     }
 }
 
@@ -523,21 +559,18 @@ private fun PresetChips(
             modifier = Modifier.padding(bottom = 12.dp),
         )
 
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        ActionFlowRow {
             presets.forEach { value ->
-                AssistChip(
+                ActionButton(
+                    text = formatLabel(value),
                     onClick = { onPresetClick(value) },
-                    label = { Text(formatLabel(value)) },
                 )
             }
 
             if (onCustomClick != null) {
-                AssistChip(
+                ActionButton(
+                    text = stringResource(R.string.room_state_preset_custom),
                     onClick = onCustomClick,
-                    label = { Text(stringResource(R.string.room_state_preset_custom)) },
                 )
             }
         }
@@ -565,20 +598,17 @@ private fun FollowerPresetChips(
             modifier = Modifier.padding(bottom = 12.dp),
         )
 
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        ActionFlowRow {
             FOLLOWER_MODE_PRESETS.forEach { preset ->
-                AssistChip(
+                ActionButton(
+                    text = formatFollowerPreset(preset.minutes),
                     onClick = { onPresetClick(preset) },
-                    label = { Text(formatFollowerPreset(preset.minutes)) },
                 )
             }
 
-            AssistChip(
+            ActionButton(
+                text = stringResource(R.string.room_state_preset_custom),
                 onClick = onCustomClick,
-                label = { Text(stringResource(R.string.room_state_preset_custom)) },
             )
         }
     }
@@ -691,12 +721,13 @@ private fun ClearChatConfirmSubView(
                     .fillMaxWidth()
                     .padding(top = 24.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onBack, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.dialog_cancel))
             }
             Spacer(modifier = Modifier.width(12.dp))
             Button(
                 onClick = onConfirm,
+                shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
             ) {
@@ -742,11 +773,11 @@ private fun ShieldModeConfirmSubView(
                     .fillMaxWidth()
                     .padding(top = 24.dp),
         ) {
-            OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onBack, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.dialog_cancel))
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Button(onClick = onConfirm, modifier = Modifier.weight(1f)) {
+            Button(onClick = onConfirm, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.mod_actions_shield_mode_activate))
             }
         }

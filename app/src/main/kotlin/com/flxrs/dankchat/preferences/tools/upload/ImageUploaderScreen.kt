@@ -237,6 +237,7 @@ private fun ImageUploaderScreen(
                             .padding(top = 8.dp)
                             .fillMaxWidth(),
                     onClick = { onSaveAndNavBack(currentConfig()) },
+                    shapes = ButtonDefaults.shapes(),
                     content = { Text(stringResource(R.string.save)) },
                 )
             }

@@ -714,8 +714,9 @@ private fun HighlightColorPicker(
     var selectedColor by remember(color) { mutableIntStateOf(color) }
     OutlinedButton(
         onClick = { showColorPicker = true },
+        shapes = ButtonDefaults.shapes(),
         enabled = enabled,
-        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+        contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight, hasStartIcon = true),
         content = {
             Spacer(
                 Modifier
