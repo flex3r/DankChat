@@ -871,6 +871,17 @@ fun MainScreen(
                 }
             }
 
+            val dismissInputPopup = {
+                inputOverflowExpanded = false
+                recentMessagesExpanded = false
+            }
+            // Shared by all channels, so switching channels keeps the menu open or closed
+            var fabMenuExpanded by remember { mutableStateOf(false) }
+            // The menu leaves with the hidden input, its dismiss scrim must not stay behind
+            if (showInput) {
+                fabMenuExpanded = false
+            }
+
             // Shared floating toolbar
             var isToolbarMenuOpen by remember { mutableStateOf(false) }
             val floatingToolbar: @Composable (Modifier, Boolean, Boolean, Boolean) -> Unit = { toolbarModifier, visible, endAligned, showTabs ->
@@ -887,7 +898,10 @@ fun MainScreen(
                     hasActivePinnedMessage = activePinnedMessageState != PinnedMessageUiState.Hidden,
                     isPinnedMessageShown = activePinnedMessageState is PinnedMessageUiState.Expanded,
                     channelNotificationsEnabled = channelNotificationsEnabled,
-                    onAction = handleToolbarAction,
+                    onAction = { action ->
+                        dismissInputPopup()
+                        handleToolbarAction(action)
+                    },
                     onAudioOnly = { streamViewModel.toggleAudioOnly() },
                     onStreamClose = { streamViewModel.closeStream() },
                     endAligned = endAligned,
@@ -901,7 +915,14 @@ fun MainScreen(
                     onToolbarBottomChange = { toolbarBottomPx = it },
                     isEmoteMenuOpen = inputState.isEmoteMenuOpen,
                     onCloseEmoteMenu = { chatInputViewModel.setEmoteMenuOpen(false) },
-                    onMenuVisibleChange = { isToolbarMenuOpen = it },
+                    isChatMenuOpen = inputOverflowExpanded || recentMessagesExpanded || fabMenuExpanded,
+                    onMenuVisibleChange = { isMenuVisible ->
+                        isToolbarMenuOpen = isMenuVisible
+                        if (isMenuVisible) {
+                            dismissInputPopup()
+                            fabMenuExpanded = false
+                        }
+                    },
                     modifier = toolbarModifier,
                 )
             }
@@ -990,12 +1011,6 @@ fun MainScreen(
                         }
                     }
                 }
-            // Shared by all channels, so switching channels keeps the menu open or closed
-            var fabMenuExpanded by remember { mutableStateOf(false) }
-            // The menu leaves with the hidden input, its dismiss scrim must not stay behind
-            if (showInput) {
-                fabMenuExpanded = false
-            }
             val fabMenuCallbacks =
                 FabMenuCallbacks(
                     onAction = fabActionHandler,
@@ -1250,10 +1265,7 @@ fun MainScreen(
                     swipeDownThresholdPx = swipeDownThresholdPx,
                     suggestionDropdown = suggestionDropdown,
                     onHideInput = { mainScreenViewModel.hideInput() },
-                    onDismissInputPopup = {
-                        inputOverflowExpanded = false
-                        recentMessagesExpanded = false
-                    },
+                    onDismissInputPopup = dismissInputPopup,
                     modifier = modifier,
                 )
             } else {
@@ -1290,10 +1302,7 @@ fun MainScreen(
                     swipeDownThresholdPx = swipeDownThresholdPx,
                     suggestionDropdown = suggestionDropdown,
                     onHideInput = { mainScreenViewModel.hideInput() },
-                    onDismissInputPopup = {
-                        inputOverflowExpanded = false
-                        recentMessagesExpanded = false
-                    },
+                    onDismissInputPopup = dismissInputPopup,
                     modifier = modifier,
                 )
             }

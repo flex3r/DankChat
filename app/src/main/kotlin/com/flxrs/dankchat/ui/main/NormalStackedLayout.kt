@@ -169,6 +169,15 @@ internal fun BoxScope.NormalStackedLayout(
         )
     }
 
+    // Below the toolbar, so the toolbar stays tappable while an input popup is open. A sheet hides the toolbar and
+    // needs the scrim on top.
+    if (!isInPipMode && inputPopupExpanded && !isSheetOpen) {
+        InputDismissScrim(
+            forceOpen = forceOverflowOpen,
+            onDismiss = onDismissInputPopup,
+        )
+    }
+
     if (!isInPipMode) {
         floatingToolbar(
             Modifier.align(Alignment.TopCenter),
@@ -188,7 +197,7 @@ internal fun BoxScope.NormalStackedLayout(
         fullScreenSheetOverlay()
     }
 
-    if (!isInPipMode && inputPopupExpanded) {
+    if (!isInPipMode && inputPopupExpanded && isSheetOpen) {
         InputDismissScrim(
             forceOpen = forceOverflowOpen,
             onDismiss = onDismissInputPopup,

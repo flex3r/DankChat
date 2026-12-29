@@ -112,6 +112,15 @@ internal fun BoxScope.WideSplitLayout(
                     scaffoldContent(paddingValues, statusBarTop, toolbarVisible)
                 }
 
+                // Below the toolbar, so the toolbar stays tappable while an input popup is open. A sheet hides the toolbar and
+                // needs the scrim on top.
+                if (inputPopupExpanded && !isSheetOpen) {
+                    InputDismissScrim(
+                        forceOpen = forceOverflowOpen,
+                        onDismiss = onDismissInputPopup,
+                    )
+                }
+
                 floatingToolbar(
                     Modifier.align(Alignment.TopCenter),
                     toolbarVisible,
@@ -127,7 +136,7 @@ internal fun BoxScope.WideSplitLayout(
 
                 fullScreenSheetOverlay()
 
-                if (inputPopupExpanded) {
+                if (inputPopupExpanded && isSheetOpen) {
                     InputDismissScrim(
                         forceOpen = forceOverflowOpen,
                         onDismiss = onDismissInputPopup,

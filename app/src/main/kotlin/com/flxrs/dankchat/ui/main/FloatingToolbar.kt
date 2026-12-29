@@ -159,6 +159,7 @@ fun FloatingToolbar(
     onToolbarBottomChange: (Int) -> Unit = {},
     isEmoteMenuOpen: Boolean = false,
     onCloseEmoteMenu: () -> Unit = {},
+    isChatMenuOpen: Boolean = false,
     onMenuVisibleChange: (Boolean) -> Unit = {},
 ) {
     val density = LocalDensity.current
@@ -213,6 +214,12 @@ fun FloatingToolbar(
     }
     SideEffect(isEmoteMenuOpen) {
         if (isEmoteMenuOpen) {
+            showOverflowMenu = false
+            showQuickSwitch = false
+        }
+    }
+    SideEffect(isChatMenuOpen) {
+        if (isChatMenuOpen) {
             showOverflowMenu = false
             showQuickSwitch = false
         }
