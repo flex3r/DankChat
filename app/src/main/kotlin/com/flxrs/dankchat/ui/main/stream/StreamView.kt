@@ -42,6 +42,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -55,6 +56,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.getDisplayCutoutBounds
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
@@ -79,7 +81,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private const val OVERLAY_AUTO_HIDE_MS = 5_000L
-private const val DOUBLE_TAP_TIMEOUT_MS = 300L
+internal const val DOUBLE_TAP_TIMEOUT_MS = 300L
 
 @Composable
 fun StreamView(
@@ -97,7 +99,7 @@ fun StreamView(
     onTheaterChatDragEnd: () -> Unit = {},
     onTheaterDoubleTap: () -> Unit = {},
     overlayEndPadding: Dp = 0.dp,
-    webViewHorizontalInset: Dp = 0.dp,
+    dockedChatInset: () -> Float = { 0f },
 ) {
     val streamViewModel: StreamViewModel = koinViewModel()
     val touchSlop = LocalViewConfiguration.current.touchSlop
@@ -158,11 +160,12 @@ fun StreamView(
                             // followed by a quick drag never pokes the player UI mid-drag
                             pendingTapForward?.let(view::removeCallbacks)
                             pendingTapForward = null
-                            downX = event.x
-                            downY = event.y
-                            lastX = event.x
+                            // Raw positions, because the view moves and scales along with a dragged chat
+                            downX = event.rawX
+                            downY = event.rawY
+                            lastX = event.rawX
                             // Only drags starting on the chat's side of the stream move the chat
-                            chatDragQualifies = currentIsTheaterMode && downX > view.width / 2f
+                            chatDragQualifies = currentIsTheaterMode && event.x > view.width / 2f
                             chatDragActive = false
                             forwardTapAllowed = showOverlayButtons
                             // Theater mode consumes all taps so quick double taps never reach the
@@ -175,24 +178,24 @@ fun StreamView(
                             // With the pager gone in theater mode, horizontal drags on the
                             // stream drag the chat overlay along with the finger
                             if (chatDragQualifies && !chatDragActive) {
-                                val totalDx = event.x - downX
-                                val totalDy = event.y - downY
+                                val totalDx = event.rawX - downX
+                                val totalDy = event.rawY - downY
                                 if (abs(totalDx) > touchSlop && abs(totalDx) > abs(totalDy)) {
                                     chatDragActive = true
-                                    lastX = event.x
+                                    lastX = event.rawX
                                 }
                             }
                             if (chatDragActive) {
-                                currentOnTheaterChatDrag(event.x - lastX)
-                                lastX = event.x
+                                currentOnTheaterChatDrag(event.rawX - lastX)
+                                lastX = event.rawX
                             }
                             blockingGesture
                         }
 
                         MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                             val isTap = event.action == MotionEvent.ACTION_UP &&
-                                abs(event.x - downX) < touchSlop &&
-                                abs(event.y - downY) < touchSlop
+                                abs(event.rawX - downX) < touchSlop &&
+                                abs(event.rawY - downY) < touchSlop
                             when {
                                 // Only actual taps reveal the overlay buttons, swipes never do
                                 isTap -> overlayTapTrigger++
@@ -265,24 +268,45 @@ fun StreamView(
         }
     }
 
+    SideEffect(webView, isTheaterMode) {
+        if (!isTheaterMode) {
+            webView.scaleX = 1f
+            webView.scaleY = 1f
+        }
+    }
+
+    // Outside of the caller's modifier, so the positions don't move along with the stream
+    val barGestureModifier =
+        when {
+            isTheaterMode -> {
+                Modifier.pointerInput(Unit) {
+                    detectTheaterBarGestures(
+                        onTap = { overlayTapTrigger++ },
+                        onDoubleTap = { currentOnTheaterDoubleTap() },
+                        onChatDrag = { currentOnTheaterChatDrag(it) },
+                        onChatDragEnd = { currentOnTheaterChatDragEnd() },
+                    )
+                }
+            }
+
+            else -> Modifier
+        }
     Box(
         modifier =
-            modifier
+            barGestureModifier
+                .then(modifier)
                 .then(if (isInPipMode || fillPane) Modifier else Modifier.statusBarsPadding())
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface),
+                .background(if (isTheaterMode) Color.Black else MaterialTheme.colorScheme.surface),
     ) {
         val webViewModifier =
             when {
-                isInPipMode || fillPane -> {
-                    Modifier.fillMaxSize().then(
-                        when {
-                            // The inset area stands in for the player's letterbox
-                            webViewHorizontalInset > 0.dp -> Modifier.background(Color.Black).padding(horizontal = webViewHorizontalInset)
+                isTheaterMode -> {
+                    Modifier.fitTheaterStream(view = webView, dockedChatInset = dockedChatInset)
+                }
 
-                            else -> Modifier
-                        },
-                    )
+                isInPipMode || fillPane -> {
+                    Modifier.fillMaxSize()
                 }
 
                 else -> {

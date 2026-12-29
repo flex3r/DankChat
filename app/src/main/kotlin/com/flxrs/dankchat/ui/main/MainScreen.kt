@@ -137,7 +137,7 @@ internal data class StreamViewConfig(
     val isTheaterChatVisible: Boolean = false,
     val canDockTheaterChat: Boolean = false,
     val overlayEndPadding: Dp = 0.dp,
-    val webViewHorizontalInset: Dp = 0.dp,
+    val dockedChatInset: () -> Float = { 0f },
 )
 
 @Suppress("ModifierNotUsedAtRoot")
@@ -1169,7 +1169,7 @@ fun MainScreen(
                             isTheaterMode = config.isTheaterMode,
                             isTheaterChatVisible = config.isTheaterChatVisible,
                             overlayEndPadding = config.overlayEndPadding,
-                            webViewHorizontalInset = config.webViewHorizontalInset,
+                            dockedChatInset = config.dockedChatInset,
                             onClose = onStreamClose,
                             onAudioOnly = onAudioOnly,
                             onToggleTheater = streamViewModel::toggleTheaterMode,

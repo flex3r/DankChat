@@ -128,30 +128,15 @@ internal fun TheaterLayout(
                 val targetPanelWidthPx = with(density) { targetPanelWidth.toPx() }
                 SideEffect { onChatPanelWidthChange(targetPanelWidthPx) }
 
-                // The stream keeps its full size while the chat moves, because the web player reflows resizes
-                // asynchronously, which glitches during animations. Shifting it left by half the visible chat puts
-                // the full-height video exactly in the remaining area.
-                // The player controls span the whole WebView, so once docking has settled with the chat shown,
-                // the WebView is inset by half the docked chat on both sides, which lands it exactly left of the chat.
-                // The inset is dropped again only once the chat is fully hidden or undocking has finished.
+                // Width the docked chat takes from the stream. Shifting the stream left by half of it centers the
+                // player in the remaining area, and the player scales down when it doesn't fit there.
+                val dockedChatInset = { dockProgress * (panelWidthPx - chatOffsetX()).coerceAtLeast(0f) }
                 val isChatFullyShown by remember(chatOffsetX) { derivedStateOf { chatOffsetX() == 0f } }
-                val isChatFullyHidden by remember(chatOffsetX, targetPanelWidthPx) { derivedStateOf { chatOffsetX() >= targetPanelWidthPx } }
-                val canFitStream = isDocked && isChatVisible && dockProgress == 1f && isChatFullyShown
-                val mustUnfitStream = dockProgress == 0f || isChatFullyHidden
-                var isStreamFitted by remember { mutableStateOf(false) }
-                SideEffect(canFitStream, mustUnfitStream) {
-                    when {
-                        canFitStream -> isStreamFitted = true
-                        mustUnfitStream -> isStreamFitted = false
-                    }
-                }
+                val isDockingSettled = isDocked && isChatVisible && dockProgress == 1f && isChatFullyShown
                 val streamModifier =
                     Modifier
                         .fillMaxSize()
-                        .graphicsLayer {
-                            val visibleChat = (panelWidthPx - chatOffsetX()).coerceAtLeast(0f)
-                            translationX = -dockProgress * visibleChat / 2f
-                        }
+                        .graphicsLayer { translationX = -dockedChatInset() / 2f }
                 streamView(
                     StreamViewConfig(
                         channel = currentStream,
@@ -167,11 +152,7 @@ internal fun TheaterLayout(
 
                                 else -> 0.dp
                             },
-                        webViewHorizontalInset =
-                            when {
-                                isStreamFitted -> chatWidth / 2
-                                else -> 0.dp
-                            },
+                        dockedChatInset = dockedChatInset,
                     ),
                     streamModifier,
                 )
@@ -261,7 +242,7 @@ internal fun TheaterLayout(
                     }
                 }
 
-                if (canFitStream) {
+                if (isDockingSettled) {
                     val currentMaxDockedChatWidth by rememberUpdatedState(maxDockedChatWidth)
                     val currentOnDockedChatWidthChange by rememberUpdatedState(onDockedChatWidthChange)
                     val currentChatWidth by rememberUpdatedState(chatWidth)
