@@ -105,6 +105,17 @@
     <string name="add_channels_hint">Арна аттары</string>
     <string name="add_channels_empty">Кемінде бір арна атын енгізіңіз</string>
     <string name="add_channel_already_added">Арна әлдеқашан қосылған</string>
+    <string name="add_channel_section_live">Тікелей эфирде</string>
+    <string name="add_channel_section_offline">Эфирде емес</string>
+    <string name="add_channel_section_followed">Жазылған арналар</string>
+    <string name="add_channel_section_more">Басқа арналар</string>
+    <string name="add_channel_no_followed">Жазылған арналар жоқ</string>
+    <string name="add_channel_followed_failed">Жазылған арналар жүктелмеді</string>
+    <string name="add_channel_named">%1$s арнасын қосу</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">%1$d арна қосу</item>
+        <item quantity="other">%1$d арна қосу</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Соңғы</string>
     <string name="backspace">Кері жою</string>
     <string name="emote_menu_tab_subs">Жазылымдар</string>

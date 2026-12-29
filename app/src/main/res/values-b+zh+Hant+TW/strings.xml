@@ -100,6 +100,16 @@
     <string name="add_channels_hint">頻道名稱</string>
     <string name="add_channels_empty">請輸入至少一個頻道名稱</string>
     <string name="add_channel_already_added">頻道已經加入</string>
+    <string name="add_channel_section_live">直播中</string>
+    <string name="add_channel_section_offline">離線</string>
+    <string name="add_channel_section_followed">已追隨</string>
+    <string name="add_channel_section_more">更多頻道</string>
+    <string name="add_channel_no_followed">沒有追隨的頻道</string>
+    <string name="add_channel_followed_failed">無法載入追隨的頻道</string>
+    <string name="add_channel_named">新增%1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="other">新增%1$d個頻道</item>
+    </plurals>
     <string name="emote_menu_tab_recent">最近</string>
     <string name="backspace">退格鍵</string>
     <string name="emote_menu_tab_subs">訂閱</string>

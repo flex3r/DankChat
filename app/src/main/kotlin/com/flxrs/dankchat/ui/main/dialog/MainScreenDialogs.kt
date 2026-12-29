@@ -98,11 +98,18 @@ fun MainScreenDialogs(
     val startupValidation by startupValidationHolder.state.collectAsStateWithLifecycle()
 
     if (dialogState.showAddChannel) {
-        AddChannelDialog(
-            onDismiss = dialogViewModel::dismissAddChannel,
-            onAddChannels = onAddChannels,
-            isChannelAlreadyAdded = channelManagementViewModel::isChannelAdded,
-        )
+        when {
+            !isLoggedIn -> AddChannelDialog(
+                onDismiss = dialogViewModel::dismissAddChannel,
+                onAddChannels = onAddChannels,
+                isChannelAlreadyAdded = channelManagementViewModel::isChannelAdded,
+            )
+
+            sheetsReady -> AddChannelSheetContainer(
+                onOpenChannels = channelManagementViewModel::openChannels,
+                onDismiss = dialogViewModel::dismissAddChannel,
+            )
+        }
     }
 
     if (dialogState.showManageChannels) {

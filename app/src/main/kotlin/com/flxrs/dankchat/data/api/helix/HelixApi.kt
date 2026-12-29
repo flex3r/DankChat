@@ -80,12 +80,36 @@ class HelixApi(
 
     suspend fun getFollowedChannels(
         userId: UserId,
-        broadcasterId: UserId,
+        broadcasterId: UserId? = null,
+        first: Int? = null,
+        after: String? = null,
     ): HttpResponse? = ktorClient.get("channels/followed") {
         val oAuth = getValidToken() ?: return null
         bearerAuth(oAuth)
         parameter("user_id", userId)
-        parameter("broadcaster_id", broadcasterId)
+        if (broadcasterId != null) {
+            parameter("broadcaster_id", broadcasterId)
+        }
+        if (first != null) {
+            parameter("first", first)
+        }
+        if (after != null) {
+            parameter("after", after)
+        }
+    }
+
+    suspend fun getFollowedStreams(
+        userId: UserId,
+        first: Int,
+        after: String? = null,
+    ): HttpResponse? = ktorClient.get("streams/followed") {
+        val oAuth = getValidToken() ?: return null
+        bearerAuth(oAuth)
+        parameter("user_id", userId)
+        parameter("first", first)
+        if (after != null) {
+            parameter("after", after)
+        }
     }
 
     suspend fun getStreams(channels: List<UserName>): HttpResponse? = ktorClient.get("streams") {
@@ -97,6 +121,12 @@ class HelixApi(
     }
 
     suspend fun searchCategories(query: String): HttpResponse? = ktorClient.get("search/categories") {
+        val oAuth = getValidToken() ?: return null
+        bearerAuth(oAuth)
+        parameter("query", query)
+    }
+
+    suspend fun searchChannels(query: String): HttpResponse? = ktorClient.get("search/channels") {
         val oAuth = getValidToken() ?: return null
         bearerAuth(oAuth)
         parameter("query", query)

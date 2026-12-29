@@ -115,6 +115,19 @@
     <string name="add_channels_hint">Имена каналов</string>
     <string name="add_channels_empty">Введите хотя бы одно имя канала</string>
     <string name="add_channel_already_added">Канал уже добавлен</string>
+    <string name="add_channel_section_live">В эфире</string>
+    <string name="add_channel_section_offline">Не в эфире</string>
+    <string name="add_channel_section_followed">Отслеживаемые</string>
+    <string name="add_channel_section_more">Другие каналы</string>
+    <string name="add_channel_no_followed">Нет отслеживаемых каналов</string>
+    <string name="add_channel_followed_failed">Не удалось загрузить отслеживаемые каналы</string>
+    <string name="add_channel_named">Добавить %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Добавить %1$d канал</item>
+        <item quantity="few">Добавить %1$d канала</item>
+        <item quantity="many">Добавить %1$d каналов</item>
+        <item quantity="other">Добавить %1$d канала</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Недавние</string>
     <string name="backspace">Удалить</string>
     <string name="emote_menu_tab_subs">Смайлы подписки</string>

@@ -94,6 +94,17 @@
     <string name="add_channels_hint">ଚ୍ୟାନେଲ ନାମଗୁଡ଼ିକ</string>
     <string name="add_channels_empty">ଅତି କମରେ ଗୋଟିଏ ଚ୍ୟାନେଲ ନାମ ଲେଖନ୍ତୁ</string>
     <string name="add_channel_already_added">ଚ୍ୟାନେଲ ପୂର୍ବରୁ ଯୋଡ଼ା ହୋଇସାରିଛି</string>
+    <string name="add_channel_section_live">ଲାଇଭ</string>
+    <string name="add_channel_section_offline">ଅଫଲାଇନ</string>
+    <string name="add_channel_section_followed">ଅନୁସରଣ କରୁଥିବା</string>
+    <string name="add_channel_section_more">ଅଧିକ ଚ୍ୟାନେଲ</string>
+    <string name="add_channel_no_followed">ଅନୁସରଣ କରୁଥିବା କୌଣସି ଚ୍ୟାନେଲ ନାହିଁ</string>
+    <string name="add_channel_followed_failed">ଅନୁସରଣ କରୁଥିବା ଚ୍ୟାନେଲଗୁଡ଼ିକ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ</string>
+    <string name="add_channel_named">%1$s ଯୋଡନ୍ତୁ</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">%1$dଟି ଚ୍ୟାନେଲ ଯୋଡନ୍ତୁ</item>
+        <item quantity="other">%1$dଟି ଚ୍ୟାନେଲ ଯୋଡନ୍ତୁ</item>
+    </plurals>
     <string name="emote_menu_tab_recent">ସମ୍ପ୍ରତି</string>
     <string name="emote_menu_tab_subs">ଗ୍ରାହକଗଣ</string>
     <string name="emote_menu_tab_channel">ଚ୍ୟାନେଲ୍‌</string>

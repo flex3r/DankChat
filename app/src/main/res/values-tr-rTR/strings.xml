@@ -105,6 +105,17 @@
     <string name="add_channels_hint">Kanal adları</string>
     <string name="add_channels_empty">En az bir kanal adı girin</string>
     <string name="add_channel_already_added">Kanal zaten eklenmiş</string>
+    <string name="add_channel_section_live">Yayında</string>
+    <string name="add_channel_section_offline">Çevrimdışı</string>
+    <string name="add_channel_section_followed">Takip edilenler</string>
+    <string name="add_channel_section_more">Diğer kanallar</string>
+    <string name="add_channel_no_followed">Takip edilen kanal yok</string>
+    <string name="add_channel_followed_failed">Takip edilen kanallar yüklenemedi</string>
+    <string name="add_channel_named">%1$s ekle</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">%1$d kanal ekle</item>
+        <item quantity="other">%1$d kanal ekle</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Son kullanılanlar</string>
     <string name="backspace">Geri sil</string>
     <string name="emote_menu_tab_subs">Abonelikler</string>

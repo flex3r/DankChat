@@ -105,6 +105,17 @@
     <string name="add_channels_hint">Nomes dos canais</string>
     <string name="add_channels_empty">Introduz pelo menos um nome de canal</string>
     <string name="add_channel_already_added">O canal já foi adicionado</string>
+    <string name="add_channel_section_live">Em direto</string>
+    <string name="add_channel_section_offline">Offline</string>
+    <string name="add_channel_section_followed">Seguidos</string>
+    <string name="add_channel_section_more">Mais canais</string>
+    <string name="add_channel_no_followed">Sem canais seguidos</string>
+    <string name="add_channel_followed_failed">Não foi possível carregar os canais seguidos</string>
+    <string name="add_channel_named">Adicionar %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Adicionar %1$d canal</item>
+        <item quantity="other">Adicionar %1$d canais</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Recente</string>
     <string name="backspace">Apagar</string>
     <string name="emote_menu_tab_subs">Subscritores</string>

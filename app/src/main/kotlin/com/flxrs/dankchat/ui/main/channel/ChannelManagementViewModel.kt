@@ -95,6 +95,13 @@ class ChannelManagementViewModel(
 
     fun isChannelAdded(name: String): Boolean = preferenceStore.channels.any { it.value.equals(name, ignoreCase = true) }
 
+    fun openChannels(channels: List<UserName>) {
+        when {
+            channels.all { isChannelAdded(it.value) } -> preferenceStore.channels.find { it.matches(channels.last()) }?.let(::selectChannel)
+            else -> addChannels(channels)
+        }
+    }
+
     fun addChannels(channels: List<UserName>) {
         val current = preferenceStore.channels
         val newChannels =

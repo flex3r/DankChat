@@ -8,6 +8,7 @@ import com.flxrs.dankchat.data.api.helix.dto.AnnouncementRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.BadgeSetDto
 import com.flxrs.dankchat.data.api.helix.dto.BanRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.ChannelEmoteDto
+import com.flxrs.dankchat.data.api.helix.dto.ChannelSearchDto
 import com.flxrs.dankchat.data.api.helix.dto.ChatSettingsDto
 import com.flxrs.dankchat.data.api.helix.dto.ChatSettingsRequestDto
 import com.flxrs.dankchat.data.api.helix.dto.CheermoteSetDto
@@ -105,6 +106,18 @@ class HelixApiClient(
             .firstOrNull()
     }
 
+    suspend fun getFollowedChannels(userId: UserId): Result<List<FollowedChannelDto>> = runCatchingCancellable {
+        pageUntil(Int.MAX_VALUE) { cursor ->
+            helixApi.getFollowedChannels(userId, first = DEFAULT_PAGE_SIZE, after = cursor)
+        }
+    }
+
+    suspend fun getFollowedStreams(userId: UserId): Result<List<StreamDto>> = runCatchingCancellable {
+        pageUntil(Int.MAX_VALUE) { cursor ->
+            helixApi.getFollowedStreams(userId, DEFAULT_PAGE_SIZE, cursor)
+        }
+    }
+
     suspend fun getStreams(channels: List<UserName>): Result<List<StreamDto>> = runCatchingCancellable {
         channels.chunked(DEFAULT_PAGE_SIZE).flatMap {
             helixApi
@@ -120,6 +133,14 @@ class HelixApiClient(
             .searchCategories(query)
             .throwHelixApiErrorOnFailure()
             .body<DataListDto<StreamCategoryDto>>()
+            .data
+    }
+
+    suspend fun searchChannels(query: String): Result<List<ChannelSearchDto>> = runCatchingCancellable {
+        helixApi
+            .searchChannels(query)
+            .throwHelixApiErrorOnFailure()
+            .body<DataListDto<ChannelSearchDto>>()
             .data
     }
 

@@ -100,6 +100,16 @@
     <string name="add_channels_hint">チャンネル名</string>
     <string name="add_channels_empty">チャンネル名を1つ以上入力してください</string>
     <string name="add_channel_already_added">チャンネルは既に追加されています</string>
+    <string name="add_channel_section_live">配信中</string>
+    <string name="add_channel_section_offline">オフライン</string>
+    <string name="add_channel_section_followed">フォロー中</string>
+    <string name="add_channel_section_more">その他のチャンネル</string>
+    <string name="add_channel_no_followed">フォロー中のチャンネルはありません</string>
+    <string name="add_channel_followed_failed">フォロー中のチャンネルを読み込めませんでした</string>
+    <string name="add_channel_named">%1$sを追加</string>
+    <plurals name="add_channel_count">
+        <item quantity="other">%1$d件のチャンネルを追加</item>
+    </plurals>
     <string name="emote_menu_tab_recent">最近</string>
     <string name="backspace">バックスペース</string>
     <string name="emote_menu_tab_subs">サブスク</string>

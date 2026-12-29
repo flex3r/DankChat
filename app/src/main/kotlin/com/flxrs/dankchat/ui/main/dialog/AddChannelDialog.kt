@@ -44,4 +44,10 @@ internal fun parseChannelNames(input: String): List<UserName> = input
     .map(::UserName)
     .distinctBy { it.value.lowercase() }
 
+/** The part of the input up to and including its last separator, null without one. */
+internal fun String.throughLastSeparator(): String? = CHANNEL_NAME_SEPARATOR
+    .findAll(this)
+    .lastOrNull()
+    ?.let { take(it.range.last + 1) }
+
 private val CHANNEL_NAME_SEPARATOR = "[,\\s]+".toRegex()

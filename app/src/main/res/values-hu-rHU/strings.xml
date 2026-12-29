@@ -105,6 +105,17 @@
     <string name="add_channels_hint">Csatornák nevei</string>
     <string name="add_channels_empty">Adj meg legalább egy csatornanevet</string>
     <string name="add_channel_already_added">A csatorna már hozzá van adva</string>
+    <string name="add_channel_section_live">Élő</string>
+    <string name="add_channel_section_offline">Offline</string>
+    <string name="add_channel_section_followed">Követett</string>
+    <string name="add_channel_section_more">További csatornák</string>
+    <string name="add_channel_no_followed">Nincsenek követett csatornák</string>
+    <string name="add_channel_followed_failed">Nem sikerült betölteni a követett csatornákat</string>
+    <string name="add_channel_named">%1$s hozzáadása</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">%1$d csatorna hozzáadása</item>
+        <item quantity="other">%1$d csatorna hozzáadása</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Legutóbbi</string>
     <string name="backspace">Törlés</string>
     <string name="emote_menu_tab_subs">Feliratkozói</string>

@@ -316,7 +316,8 @@ fun MainScreen(
         messageOptionsActive ||
         userPopupActive ||
         emoteInfoActive ||
-        modActionsActive
+        modActionsActive ||
+        (dialogState.showAddChannel && isLoggedIn)
     var sheetsReady by remember { mutableStateOf(true) }
     LaunchedEffect(hasBottomSheet) {
         if (hasBottomSheet && isImeVisible) {

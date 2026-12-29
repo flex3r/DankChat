@@ -78,6 +78,20 @@ internal class HelixApiClientTest {
         assertEquals(expected = "503 Service Unavailable", actual = sendError()?.message)
     }
 
+    @Test
+    fun `followed streams are loaded from all pages`() = runBlocking {
+        enqueue(code = 200, body = """{"data":[${stream("forsen")}],"pagination":{"cursor":"next"}}""")
+        enqueue(code = 200, body = """{"data":[${stream("nymn")}],"pagination":{}}""")
+
+        val streams = client.getFollowedStreams(userId).getOrThrow()
+
+        assertEquals(expected = listOf("forsen", "nymn"), actual = streams.map { it.userLogin.value })
+        assertEquals(expected = "/helix/streams/followed?user_id=1&first=100", actual = server.takeRequest().target)
+        assertEquals(expected = "/helix/streams/followed?user_id=1&first=100&after=next", actual = server.takeRequest().target)
+    }
+
+    private fun stream(name: String) = """{"user_login":"$name","user_name":"$name","viewer_count":1,"started_at":"","game_name":""}"""
+
     private suspend fun sendError(): Throwable? = client
         .postChatMessage(SendChatMessageRequestDto(broadcasterId = userId, senderId = userId, message = "test"))
         .exceptionOrNull()

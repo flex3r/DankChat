@@ -106,6 +106,18 @@
     <string name="add_channels_hint">Називи канала</string>
     <string name="add_channels_empty">Унесите бар један назив канала</string>
     <string name="add_channel_already_added">Канал је већ додат</string>
+    <string name="add_channel_section_live">Уживо</string>
+    <string name="add_channel_section_offline">Офлајн</string>
+    <string name="add_channel_section_followed">Праћени</string>
+    <string name="add_channel_section_more">Још канала</string>
+    <string name="add_channel_no_followed">Нема праћених канала</string>
+    <string name="add_channel_followed_failed">Учитавање праћених канала није успело</string>
+    <string name="add_channel_named">Додај %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Додај %1$d канал</item>
+        <item quantity="few">Додај %1$d канала</item>
+        <item quantity="other">Додај %1$d канала</item>
+    </plurals>
     <string name="backspace">Обриши</string>
     <string name="emote_menu_tab_subs">Pretplatnici</string>
     <string name="emote_menu_tab_channel">Kanal</string>

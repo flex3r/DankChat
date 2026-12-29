@@ -105,6 +105,17 @@
     <string name="add_channels_hint">Noms dels canals</string>
     <string name="add_channels_empty">Introdueix almenys un nom de canal</string>
     <string name="add_channel_already_added">El canal ja està afegit</string>
+    <string name="add_channel_section_live">En directe</string>
+    <string name="add_channel_section_offline">Fora de línia</string>
+    <string name="add_channel_section_followed">Seguits</string>
+    <string name="add_channel_section_more">Més canals</string>
+    <string name="add_channel_no_followed">Cap canal seguit</string>
+    <string name="add_channel_followed_failed">No s\'han pogut carregar els canals seguits</string>
+    <string name="add_channel_named">Afegir %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Afegir %1$d canal</item>
+        <item quantity="other">Afegir %1$d canals</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Recent</string>
     <string name="backspace">Retrocés</string>
     <string name="emote_menu_tab_subs">Subscriptors</string>

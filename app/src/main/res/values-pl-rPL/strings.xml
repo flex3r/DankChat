@@ -115,6 +115,19 @@
     <string name="add_channels_hint">Nazwy kanałów</string>
     <string name="add_channels_empty">Wpisz co najmniej jedną nazwę kanału</string>
     <string name="add_channel_already_added">Kanał jest już dodany</string>
+    <string name="add_channel_section_live">Na żywo</string>
+    <string name="add_channel_section_offline">Offline</string>
+    <string name="add_channel_section_followed">Obserwowane</string>
+    <string name="add_channel_section_more">Więcej kanałów</string>
+    <string name="add_channel_no_followed">Brak obserwowanych kanałów</string>
+    <string name="add_channel_followed_failed">Nie udało się załadować obserwowanych kanałów</string>
+    <string name="add_channel_named">Dodaj %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Dodaj %1$d kanał</item>
+        <item quantity="few">Dodaj %1$d kanały</item>
+        <item quantity="many">Dodaj %1$d kanałów</item>
+        <item quantity="other">Dodaj %1$d kanału</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Ostatnie</string>
     <string name="backspace">Cofnij</string>
     <string name="emote_menu_tab_subs">Subskrypcje</string>

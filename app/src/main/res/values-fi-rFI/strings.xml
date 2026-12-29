@@ -105,6 +105,17 @@
     <string name="add_channels_hint">Kanavien nimet</string>
     <string name="add_channels_empty">Anna vähintään yksi kanavan nimi</string>
     <string name="add_channel_already_added">Kanava on jo lisätty</string>
+    <string name="add_channel_section_live">Livenä</string>
+    <string name="add_channel_section_offline">Offline</string>
+    <string name="add_channel_section_followed">Seuratut</string>
+    <string name="add_channel_section_more">Muita kanavia</string>
+    <string name="add_channel_no_followed">Ei seurattuja kanavia</string>
+    <string name="add_channel_followed_failed">Seurattuja kanavia ei voitu ladata</string>
+    <string name="add_channel_named">Lisää %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Lisää %1$d kanava</item>
+        <item quantity="other">Lisää %1$d kanavaa</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Viimeisimmät</string>
     <string name="backspace">Askelpalautin</string>
     <string name="emote_menu_tab_subs">Tilaukset</string>

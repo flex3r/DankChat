@@ -38,21 +38,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -63,7 +55,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -95,6 +86,7 @@ import com.flxrs.dankchat.ui.chat.message.MessageOptionsViewModel
 import com.flxrs.dankchat.ui.chat.user.UserPopupStateParams
 import com.flxrs.dankchat.ui.chat.user.UserPopupViewModel
 import com.flxrs.dankchat.ui.main.input.SuggestionDropdown
+import com.flxrs.dankchat.utils.compose.SearchField
 import com.flxrs.dankchat.utils.compose.bottomInsetsPadding
 import com.flxrs.dankchat.utils.compose.predictiveBackScale
 import com.flxrs.dankchat.utils.compose.selectedIndicatorBar
@@ -437,6 +429,7 @@ fun MessageHistorySheet(
         )
 
         // Floating search bar pill
+        val keyboardController = LocalSoftwareKeyboardController.current
         Box(
             modifier =
                 Modifier
@@ -449,51 +442,14 @@ fun MessageHistorySheet(
                     }.padding(bottom = 8.dp)
                     .padding(horizontal = 8.dp),
         ) {
-            SearchToolbar(
+            SearchField(
                 state = viewModel.searchFieldState,
+                hint = stringResource(R.string.search_messages_hint),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                onKeyboardAction = { keyboardController?.hide() },
             )
         }
     }
-}
-
-@Composable
-private fun SearchToolbar(state: TextFieldState) {
-    val keyboardController = LocalSoftwareKeyboardController.current
-
-    val textFieldColors =
-        TextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-        )
-
-    TextField(
-        state = state,
-        modifier = Modifier.fillMaxWidth(),
-        placeholder = { Text(stringResource(R.string.search_messages_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = null,
-            )
-        },
-        trailingIcon = {
-            if (state.text.isNotEmpty()) {
-                IconButton(onClick = { state.clearText() }) {
-                    Icon(
-                        imageVector = Icons.Default.Clear,
-                        contentDescription = stringResource(R.string.dialog_dismiss),
-                    )
-                }
-            }
-        },
-        lineLimits = TextFieldLineLimits.SingleLine,
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        onKeyboardAction = { keyboardController?.hide() },
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = textFieldColors,
-    )
 }
 
 private const val DROPDOWN_FREEZE_MS = 400L

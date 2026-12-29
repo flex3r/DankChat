@@ -115,6 +115,19 @@
     <string name="add_channels_hint">Назвы каналаў</string>
     <string name="add_channels_empty">Увядзіце хаця б адну назву канала</string>
     <string name="add_channel_already_added">Канал ужо дададзены</string>
+    <string name="add_channel_section_live">У эфіры</string>
+    <string name="add_channel_section_offline">Не ў эфіры</string>
+    <string name="add_channel_section_followed">Адсочваныя</string>
+    <string name="add_channel_section_more">Іншыя каналы</string>
+    <string name="add_channel_no_followed">Няма адсочваных каналаў</string>
+    <string name="add_channel_followed_failed">Не атрымалася загрузіць адсочваныя каналы</string>
+    <string name="add_channel_named">Дадаць %1$s</string>
+    <plurals name="add_channel_count">
+        <item quantity="one">Дадаць %1$d канал</item>
+        <item quantity="few">Дадаць %1$d каналы</item>
+        <item quantity="many">Дадаць %1$d каналаў</item>
+        <item quantity="other">Дадаць %1$d канала</item>
+    </plurals>
     <string name="emote_menu_tab_recent">Нядаўнія</string>
     <string name="backspace">Выдаліць</string>
     <string name="emote_menu_tab_subs">Смайлы падпіскі</string>
