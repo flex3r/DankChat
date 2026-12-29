@@ -127,6 +127,7 @@ fun FabCluster(
     offsetXFraction: Float,
     offsetYFraction: Float,
     onPositionChange: (FabAnchor, Float, Float) -> Unit,
+    onDragChange: (Boolean) -> Unit,
     topSystemInset: Dp,
     bottomSystemInset: Dp,
     stackOffsetAtBottomEnd: () -> Dp,
@@ -212,6 +213,7 @@ fun FabCluster(
                     scope.launch { offsetAnim.snapTo(currentPos) }
                     fingerPos = currentPos
                     isDragging = true
+                    onDragChange(true)
                 },
                 onDrag = { change, drag ->
                     change.consume()
@@ -253,10 +255,12 @@ fun FabCluster(
                         newFx != latestFractionX ||
                         newFy != latestFractionY
                     isDragging = false
+                    onDragChange(false)
                     hoveredCorner = null
                 },
                 onDragCancel = {
                     isDragging = false
+                    onDragChange(false)
                     hoveredCorner = null
                 },
             )

@@ -17,6 +17,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -175,9 +176,10 @@ internal fun MainScreenPagerContent(
                             }
                         }
                     }
+                    var isFabDragged by remember { mutableStateOf(false) }
                     HorizontalPager(
                         state = composePagerState,
-                        modifier = Modifier.fillMaxSize().nestedScroll(crossAxisGestureGuard).edgeGestureGuard(),
+                        modifier = Modifier.fillMaxSize().nestedScroll(crossAxisGestureGuard).edgeGestureGuard(isChildDragged = { isFabDragged }),
                         userScrollEnabled = swipeNavigation,
                         beyondViewportPageCount = 1,
                         key = { index -> pagerState.channels.getOrNull(index)?.value ?: index },
@@ -199,6 +201,7 @@ internal fun MainScreenPagerContent(
                                     showFabs = !isSheetOpen,
                                     onShowInput = callbacks.onShowInput,
                                     onExitFullscreen = callbacks.onExitFullscreen,
+                                    onFabDragChange = { isFabDragged = it },
                                     fabMenuCallbacks = fabMenuCallbacks,
                                     showPinnedMessage = showPinnedMessage,
                                     isToolbarMenuOpen = isToolbarMenuOpen,

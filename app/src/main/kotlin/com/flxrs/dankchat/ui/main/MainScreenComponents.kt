@@ -418,9 +418,10 @@ internal fun Modifier.coverWindow(): Modifier {
  * to prevent the HorizontalPager from intercepting system back/edge gestures.
  * Uses [PointerEventPass.Initial] so the pager never sees these drags,
  * while taps pass through normally to the content underneath.
+ * Drags already owned by a child are left alone.
  */
 @Composable
-internal fun Modifier.edgeGestureGuard(): Modifier {
+internal fun Modifier.edgeGestureGuard(isChildDragged: () -> Boolean): Modifier {
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
     val systemGestureInsets = WindowInsets.systemGestures
@@ -439,7 +440,7 @@ internal fun Modifier.edgeGestureGuard(): Modifier {
             do {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                if (!change.pressed) break
+                if (!change.pressed || isChildDragged()) break
 
                 totalDx += change.positionChange().x
                 if (!claimed && abs(totalDx) > viewConfiguration.touchSlop) {
