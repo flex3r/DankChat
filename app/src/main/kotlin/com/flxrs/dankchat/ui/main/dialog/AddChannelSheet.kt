@@ -51,7 +51,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
@@ -98,6 +98,7 @@ import com.flxrs.dankchat.data.UserName
 import com.flxrs.dankchat.data.repo.channel.ChannelLiveStatus
 import com.flxrs.dankchat.ui.theme.LocalAdaptiveColors
 import com.flxrs.dankchat.utils.compose.SearchField
+import com.flxrs.dankchat.utils.compose.SmallCircularWavyProgressIndicator
 import com.flxrs.dankchat.utils.compose.rememberModalSheetState
 import com.flxrs.dankchat.utils.compose.rememberWhileOpen
 import kotlinx.collections.immutable.ImmutableList
@@ -178,7 +179,7 @@ fun AddChannelSheet(
                 )
 
                 when (val content = state.content) {
-                    is AddChannelContent.Loading -> SheetPlaceholder { CircularProgressIndicator() }
+                    is AddChannelContent.Loading -> SheetPlaceholder { CircularWavyProgressIndicator() }
 
                     is AddChannelContent.NoFollowedChannels -> SheetPlaceholder {
                         Text(
@@ -355,7 +356,7 @@ private fun ChannelSections(
                         .padding(16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                    SmallCircularWavyProgressIndicator()
                 }
             }
 

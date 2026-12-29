@@ -32,7 +32,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -101,7 +101,7 @@ fun OnboardingScreen(
                     .safeDrawingPadding()
                     .padding(horizontal = 24.dp),
         ) {
-            LinearProgressIndicator(
+            LinearWavyProgressIndicator(
                 progress = { (pagerState.currentPage + 1).toFloat() / PAGE_COUNT },
                 modifier =
                     Modifier

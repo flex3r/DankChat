@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Error
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flxrs.dankchat.R
 import com.flxrs.dankchat.ui.theme.DankChatTheme
+import com.flxrs.dankchat.utils.compose.SmallCircularWavyProgressIndicator
 import com.flxrs.dankchat.utils.resolve
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -133,7 +133,7 @@ private fun LoadingContent() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        CircularProgressIndicator(modifier = Modifier.size(24.dp))
+        SmallCircularWavyProgressIndicator()
         Text(
             text = stringResource(R.string.uploading_image),
             style = MaterialTheme.typography.bodyMedium,
